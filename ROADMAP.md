@@ -23,7 +23,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Front page as a masonry grid of eight scenes that fit one screen, with opening and press animations
 - [x] Full redesign: Vesak thorana look, card front page with a greeting, new icon and splash
 - [x] Daily gatha and 6.30 am reminder
-- [x] AdMob test ad, styled as one of the app's cards
+- [x] AdMob test ads at the end of the front page, ගාථා, කවි බණ, පොත් and පෝය pages
 - [x] Firebase Analytics and Crashlytics added
 - [x] Analytics uploads accepted by Google
 - [ ] See the events in the Firebase dashboard

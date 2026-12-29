@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { ScrollView } from 'react-native';
 
+import { AdCard } from '@/components/ad-card';
 import { ArtCard, CardGrid } from '@/components/art-card';
 import { ART } from '@/data/art';
 import { TRACKS } from '@/data/kavi-bana';
@@ -36,6 +37,7 @@ export default function KaviBanaScreen() {
           );
         })}
       </CardGrid>
+      <AdCard />
     </ScrollView>
   );
 }

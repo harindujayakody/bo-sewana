@@ -17,7 +17,8 @@ import { Text } from './ui/text';
 
 /**
  * Google's test ad, drawn with our own card, fonts and colours. AdMob requires the ad label, so
- * keep it. Keep ads off the screens where people read, chant or listen.
+ * keep it. Put it last on a page, away from buttons, the bottom bar and other pictures. Keep ads off
+ * the screens where people read, chant or listen, and off settings and policy pages.
  */
 export function AdCard() {
   const [ad, setAd] = useState<NativeAd | null>(null);

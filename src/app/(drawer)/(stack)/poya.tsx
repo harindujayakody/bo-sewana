@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { ScrollView, View } from 'react-native';
 
+import { AdCard } from '@/components/ad-card';
 import { ReminderSwitch } from '@/components/reminder-switch';
 import { Text } from '@/components/ui/text';
 import { ART } from '@/data/art';
@@ -59,6 +60,7 @@ export default function PoyaScreen() {
           ))}
         </View>
       )}
+      <AdCard />
     </ScrollView>
   );
 }
