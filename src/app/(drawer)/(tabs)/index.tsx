@@ -1,131 +1,144 @@
-import { DrawerActions } from 'expo-router/react-navigation';
 import { router, useNavigation } from 'expo-router';
+import { DrawerActions } from 'expo-router/react-navigation';
 import Menu from 'lucide-react-native/icons/menu';
-import type { ComponentProps } from 'react';
+import { useState } from 'react';
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ArtCard } from '@/components/art-card';
+import { SceneCard, type Scene } from '@/components/scene-card';
 import { Text } from '@/components/ui/text';
-import { ART } from '@/data/art';
 import { BOOKS } from '@/data/books';
 import { ALL_GATHAS } from '@/data/gathas';
 import { TRACKS } from '@/data/kavi-bana';
 import { PLACES } from '@/data/places';
 import { WALLPAPERS } from '@/data/wallpapers';
 import { pickDaily } from '@/lib/daily';
-import { daysUntil, upcomingPoya } from '@/lib/poya';
+import { daysUntil, formatDay, upcomingPoya } from '@/lib/poya';
+import { useColors } from '@/lib/theme';
 import { useDailyGatha } from '@/lib/use-daily-gatha';
 import { useToday } from '@/lib/use-today';
 
 const GREETINGS = ['ඔබට තෙරුවන් සරණයි', 'ඔබට බුදු සරණයි'];
-const COLUMNS = 2;
 
 export default function HomeScreen() {
   const { fontScale } = useWindowDimensions();
-  const cards = useCards();
-  const rows = Array.from({ length: cards.length / COLUMNS }, (_, row) =>
-    cards.slice(row * COLUMNS, (row + 1) * COLUMNS)
-  );
+  const [screen, setScreen] = useState(0);
+  const columns = useScenes();
 
   return (
     <View className="flex-1 bg-background">
       <Greeting />
-      {/* The rows share the screen, so nothing scrolls unless a small phone or large text needs it. */}
-      <ScrollView contentContainerClassName="grow gap-2.5 p-3" alwaysBounceVertical={false}>
-        {rows.map((row) => (
-          <View
-            key={row[0].title}
-            className="flex-1 flex-row gap-2.5"
-            style={{ minHeight: 56 + 58 * fontScale }}>
-            {row.map((card) => (
-              <ArtCard key={card.title} fill {...card} />
-            ))}
-          </View>
-        ))}
+      <ScrollView onLayout={({ nativeEvent }) => setScreen(nativeEvent.layout.height)}>
+        {/* The cards share the screen. They scroll only when a small phone or large text needs it. */}
+        <View
+          className="flex-row gap-3 px-4 pb-3 pt-1"
+          style={{ height: Math.max(screen, 270 + 250 * fontScale) }}>
+          {columns.map((scenes, column) => (
+            <View key={column} className="flex-1 gap-3">
+              {scenes.map((scene, row) => (
+                <SceneCard key={scene.title} order={row * 2 + column} {...scene} />
+              ))}
+            </View>
+          ))}
+        </View>
       </ScrollView>
     </View>
   );
 }
 
-function useCards(): ComponentProps<typeof ArtCard>[] {
+/** Two columns. The weights in each add up to the same total and never line up across the gap. */
+function useScenes(): Scene[][] {
   const today = useToday();
   const gatha = useDailyGatha();
   const poya = upcomingPoya(today)[0];
   const days = poya && daysUntil(poya.date, today);
 
   return [
-    {
-      art: ART['home-gathas'],
-      title: 'ගාථා',
-      note: `ගාථා ${ALL_GATHAS.length}`,
-      audio: true,
-      onPress: () => router.navigate('/gathas'),
-    },
-    {
-      art: ART['home-kavi-bana'],
-      title: 'කවි බණ',
-      note: `හඬ පට ${TRACKS.length}`,
-      audio: true,
-      onPress: () => router.navigate('/kavi-bana'),
-    },
-    {
-      art: ART['home-books'],
-      title: 'පොත්',
-      note: `පොත් ${BOOKS.length}`,
-      onPress: () => router.navigate('/books'),
-    },
-    { art: ART['home-video'], title: 'වීඩියෝ', note: 'ළඟදීම', soon: true },
-    {
-      art: ART['home-poya'],
-      title: poya ? `${poya.name} පෝය` : 'පෝය දින',
-      note: days === 0 ? 'අද' : days === 1 ? 'හෙට' : days ? `තව දින ${days}` : undefined,
-      onPress: () => router.navigate('/poya'),
-    },
-    {
-      art: ART[gatha.id],
-      title: 'අද ගාථාව',
-      note: gatha.title,
-      onPress: () => router.navigate('/gatha'),
-    },
-    {
-      art: ART['home-places'],
-      title: 'පූජනීය ස්ථාන',
-      note: `ස්ථාන ${PLACES.length}`,
-      onPress: () => router.navigate('/places'),
-    },
-    {
-      art: ART['home-wallpapers'],
-      title: 'බිතුපත්',
-      note: `පින්තූර ${WALLPAPERS.length}`,
-      onPress: () => router.navigate('/wallpapers'),
-    },
+    [
+      {
+        image: require('@/assets/scenes/gathas.webp'),
+        title: 'ගාථා',
+        note: `ගාථා ${ALL_GATHAS.length}`,
+        weight: 1.4,
+        onPress: () => router.navigate('/gathas'),
+      },
+      {
+        image: require('@/assets/scenes/books.webp'),
+        title: 'පොත්',
+        note: `පොත් ${BOOKS.length}`,
+        weight: 0.95,
+        onPress: () => router.navigate('/books'),
+      },
+      {
+        image: require('@/assets/scenes/daily.webp'),
+        title: 'අද ගාථාව',
+        note: gatha.title,
+        weight: 1.05,
+        onPress: () => router.navigate('/gatha'),
+      },
+      {
+        image: require('@/assets/scenes/wallpapers.webp'),
+        title: 'බිතුපත්',
+        note: `පින්තූර ${WALLPAPERS.length}`,
+        weight: 0.7,
+        onPress: () => router.navigate('/wallpapers'),
+      },
+    ],
+    [
+      {
+        image: require('@/assets/scenes/kavi-bana.webp'),
+        title: 'කවි බණ',
+        note: `හඬ පට ${TRACKS.length}`,
+        weight: 0.95,
+        onPress: () => router.navigate('/kavi-bana'),
+      },
+      {
+        image: require('@/assets/scenes/poya.webp'),
+        title: poya ? `${poya.name} පෝය` : 'පෝය දින',
+        note: !poya ? 'දින දර්ශනය' : days === 0 ? 'අද' : days === 1 ? 'හෙට' : `තව දින ${days}`,
+        weight: 0.95,
+        onPress: () => router.navigate('/poya'),
+      },
+      {
+        image: require('@/assets/scenes/places.webp'),
+        title: 'පූජනීය ස්ථාන',
+        note: `ස්ථාන ${PLACES.length}`,
+        weight: 1.35,
+        onPress: () => router.navigate('/places'),
+      },
+      {
+        image: require('@/assets/scenes/video.webp'),
+        title: 'වීඩියෝ',
+        note: 'ළඟදීම',
+        weight: 0.85,
+      },
+    ],
   ];
 }
 
 function Greeting() {
   const { top } = useSafeAreaInsets();
   const navigation = useNavigation();
-  const greeting = pickDaily(GREETINGS, useToday());
+  const colors = useColors();
+  const today = useToday();
 
   return (
-    <View
-      className="flex-row items-center gap-1 pb-2 pl-2 pr-4"
-      style={{ paddingTop: top + 4, backgroundColor: ART['book-puja'].color }}>
+    <View className="flex-row items-center gap-3 px-4 pb-3" style={{ paddingTop: top + 10 }}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="මෙනුව"
         onPress={() => navigation.dispatch(DrawerActions.openDrawer())}
-        className="h-14 w-14 items-center justify-center rounded-full active:opacity-60">
-        <Menu size={28} color="#FFFFFF" />
+        className="h-14 w-14 items-center justify-center rounded-full bg-secondary active:opacity-60">
+        <Menu size={26} color={colors.foreground} />
       </Pressable>
-      <Text
-        variant="title"
-        accessibilityRole="header"
-        className="flex-1"
-        style={{ color: '#FFFFFF' }}>
-        {greeting}
-      </Text>
+      <View className="flex-1">
+        <Text variant="title" accessibilityRole="header" numberOfLines={1} adjustsFontSizeToFit>
+          {pickDaily(GREETINGS, today)}
+        </Text>
+        <Text variant="label" className="text-muted-foreground">
+          {formatDay(today)}
+        </Text>
+      </View>
     </View>
   );
 }

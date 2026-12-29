@@ -83,6 +83,5 @@ function NavigationEffects() {
     if (url === '/gatha' || url === '/poya') router.navigate(url);
   }, [response]);
 
-  // Home has a coloured header, so its status bar icons are always light.
-  return <StatusBar style={pathname === '/' ? 'light' : 'auto'} />;
+  return <StatusBar style="auto" />;
 }

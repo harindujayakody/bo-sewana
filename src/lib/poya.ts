@@ -21,7 +21,11 @@ export function upcomingPoya(now: Date): Poya[] {
 /** "ජනවාරි 22, සිකුරාදා" */
 export function formatPoyaDate(date: string) {
   const [year, month, day] = parts(date);
-  return `${MONTHS[month - 1]} ${day}, ${WEEKDAYS[new Date(year, month - 1, day).getDay()]}`;
+  return formatDay(new Date(year, month - 1, day));
+}
+
+export function formatDay(day: Date) {
+  return `${MONTHS[day.getMonth()]} ${day.getDate()}, ${WEEKDAYS[day.getDay()]}`;
 }
 
 /** Six in the evening of the day before. */
