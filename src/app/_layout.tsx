@@ -1,18 +1,75 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import '@/global.css';
+
+import { AbhayaLibre_600SemiBold } from '@expo-google-fonts/abhaya-libre/600SemiBold';
+import { NotoSansSinhala_400Regular } from '@expo-google-fonts/noto-sans-sinhala/400Regular';
+import { NotoSansSinhala_600SemiBold } from '@expo-google-fonts/noto-sans-sinhala/600SemiBold';
+import { useFonts } from 'expo-font';
+import { useLastNotificationResponse } from 'expo-notifications';
+import { router, Stack, usePathname } from 'expo-router';
+import { ThemeProvider } from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+import { AnimatedSplash } from '@/components/animated-splash';
+import { AppHeader } from '@/components/app-header';
+import { reportError, trackScreen } from '@/lib/firebase';
+import { NAV_THEME } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
+  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
+  const [loaded, fontError] = useFonts({
+    AbhayaLibre_600SemiBold,
+    NotoSansSinhala_400Regular,
+    NotoSansSinhala_600SemiBold,
+  });
+  // If fonts fail, carry on with the phone's own Sinhala font.
+  const ready = loaded || fontError !== null;
+
+  useEffect(() => {
+    if (fontError) reportError(fontError);
+    if (ready) SplashScreen.hide();
+  }, [ready, fontError]);
+
+  if (!ready) return null;
+
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
+    <ThemeProvider value={NAV_THEME[scheme]}>
+      <Stack
+        screenOptions={{
+          // The one place that sets page transitions for the whole app.
+          animation: 'ios_from_right',
+          header: ({ navigation, options }) => (
+            <AppHeader title={options.title ?? ''} action="back" onPress={navigation.goBack} />
+          ),
+        }}>
+        <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
+        <Stack.Screen name="gatha" options={{ title: 'අද දවසේ ගාථාව' }} />
+        <Stack.Screen name="gathas" options={{ title: 'ගාථා' }} />
+        <Stack.Screen name="kavi-bana" options={{ title: 'කවි බණ' }} />
+        <Stack.Screen name="poya" options={{ title: 'පෝය දින' }} />
+        <Stack.Screen name="settings" options={{ title: 'සැකසුම්' }} />
+      </Stack>
+      <NavigationEffects />
+      <AnimatedSplash />
+      <StatusBar style="auto" />
     </ThemeProvider>
   );
+}
+
+/** Records screen views, and opens the right page when a notification is tapped. */
+function NavigationEffects() {
+  const pathname = usePathname();
+  const response = useLastNotificationResponse();
+
+  useEffect(() => trackScreen(pathname), [pathname]);
+
+  useEffect(() => {
+    if (response?.notification.request.content.data?.url === '/gatha') router.navigate('/gatha');
+  }, [response]);
+
+  return null;
 }

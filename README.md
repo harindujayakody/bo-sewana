@@ -1,56 +1,41 @@
-# Welcome to your Expo app 👋
+# බෝ සෙවන (Bo Sewana)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A Sinhala Buddhist companion app, made easy to use for people aged 40 and over.
+Android first, built with Expo and React Native so iOS can follow.
 
-## Get started
+## Run it
 
-1. Install dependencies
+Needs Node 22+, the Android SDK and a JDK. Set `ANDROID_HOME` and `JAVA_HOME`.
+Expo Go will not work, because the app has its own native modules.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm install
+npm run android     # builds, installs and starts the app
+npm start           # later runs, when only TypeScript changed
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Checks: `npm run typecheck`, `npm run lint`, `npm test`.
 
-### Other setup steps
+## Firebase (Analytics and Crashlytics)
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+The app runs without Firebase until you add its config:
 
-## Learn more
+1. In the Firebase console, add an Android app with the package `com.infiax.bosewana`.
+2. Put `google-services.json` in the project root. It is git-ignored because this repo is public.
+3. Run `npx expo prebuild --clean`, then `npm run android`.
 
-To learn more about developing your project with Expo, look at the following resources:
+Crashlytics does not send reports from debug builds by default.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## AdMob
 
-## Join the community
+Only Google's test IDs are used. Before release, replace the app IDs in `app.config.ts`
+and the banner unit in `src/components/ad-banner.tsx`, and set up a consent message in AdMob.
+Ads stay off the reading screens.
 
-Join our community of developers creating universal apps.
+## Notifications
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+One daily local reminder at 6.30, turned on by the user in සැකසුම්. No server is needed.
+
+## Before release
+
+- `src/data/gathas.ts` must be checked by a monk or Pali scholar.
