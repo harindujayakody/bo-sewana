@@ -1,7 +1,6 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { ScrollView } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LinkRow } from '@/components/link-row';
 import { ReminderSwitch } from '@/components/reminder-switch';
@@ -9,11 +8,8 @@ import { Text } from '@/components/ui/text';
 import { INFO_PAGES } from '@/data/info-pages';
 
 export default function SettingsScreen() {
-  const { bottom } = useSafeAreaInsets();
   return (
-    <ScrollView
-      contentContainerClassName="px-6 pt-2"
-      contentContainerStyle={{ paddingBottom: bottom + 24 }}>
+    <ScrollView contentContainerClassName="px-6 pb-6 pt-2">
       <Text variant="title" accessibilityRole="header">
         සිහිකැඳවීම්
       </Text>

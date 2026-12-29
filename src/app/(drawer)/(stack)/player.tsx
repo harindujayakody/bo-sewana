@@ -8,7 +8,6 @@ import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import RotateCw from 'lucide-react-native/icons/rotate-cw';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DownloadButton } from '@/components/download-button';
 import { Text } from '@/components/ui/text';
@@ -21,23 +20,20 @@ export default function PlayerScreen() {
   const { track, position, duration, playing, loading, failed } = usePlayer();
   const [dragging, setDragging] = useState<number | null>(null);
   const colors = useColors();
-  const { bottom } = useSafeAreaInsets();
   if (!track) return <Redirect href="/kavi-bana" />;
 
   const shown = dragging ?? position;
   const PlayIcon = playing ? Pause : Play;
 
   return (
-    <ScrollView
-      contentContainerClassName="grow justify-between gap-6 px-6 pt-2"
-      contentContainerStyle={{ paddingBottom: bottom + 24 }}>
+    <ScrollView contentContainerClassName="grow justify-between gap-6 px-6 pb-6 pt-2">
       <Image
         source={ART[track.id].image}
         contentFit="cover"
         style={{
           width: '100%',
           maxWidth: 420,
-          aspectRatio: 1,
+          aspectRatio: 1.3,
           borderRadius: 20,
           alignSelf: 'center',
         }}

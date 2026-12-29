@@ -5,7 +5,7 @@ import { NotoSansSinhala_600SemiBold } from '@expo-google-fonts/noto-sans-sinhal
 import { NotoSerifSinhala_700Bold } from '@expo-google-fonts/noto-serif-sinhala/700Bold';
 import { useFonts } from 'expo-font';
 import { useLastNotificationResponse } from 'expo-notifications';
-import { router, Stack, usePathname } from 'expo-router';
+import { router, Slot, usePathname } from 'expo-router';
 import { ThemeProvider } from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -13,16 +13,12 @@ import { useEffect } from 'react';
 import { LogBox, useColorScheme } from 'react-native';
 
 import { AnimatedSplash } from '@/components/animated-splash';
-import { AppHeader } from '@/components/app-header';
 import { reportError, trackScreen } from '@/lib/firebase';
 import { extendPoyaReminders } from '@/lib/reminders';
 import { NAV_THEME } from '@/lib/theme';
 
 // NativeWind 4 touches this deprecated component; the app does not use it. Remove after upgrading.
 LogBox.ignoreLogs(['ImageBackground is deprecated']);
-
-// Keeps home underneath any page opened from a link, so Back always leads there.
-export const unstable_settings = { anchor: '(drawer)' };
 
 SplashScreen.preventAutoHideAsync();
 
@@ -45,22 +41,7 @@ export default function RootLayout() {
 
   return (
     <ThemeProvider value={NAV_THEME[scheme]}>
-      <Stack
-        screenOptions={{
-          // The one place that sets page transitions for the whole app.
-          animation: 'ios_from_right',
-          header: ({ navigation, options }) => (
-            <AppHeader title={options.title ?? ''} action="back" onPress={navigation.goBack} />
-          ),
-        }}>
-        <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
-        <Stack.Screen name="gatha" options={{ title: 'අද දවසේ ගාථාව' }} />
-        <Stack.Screen name="player" options={{ title: 'හඬ වාදකය' }} />
-        <Stack.Screen name="poya" options={{ title: 'පෝය දින' }} />
-        <Stack.Screen name="places" options={{ title: 'පූජනීය ස්ථාන' }} />
-        <Stack.Screen name="wallpapers" options={{ title: 'බිතුපත්' }} />
-        <Stack.Screen name="settings" options={{ title: 'සැකසුම්' }} />
-      </Stack>
+      <Slot />
       <NavigationEffects />
       <AnimatedSplash />
     </ThemeProvider>

@@ -9,7 +9,6 @@ import {
 import Navigation from 'lucide-react-native/icons/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Linking, Pressable, useColorScheme, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
@@ -63,7 +62,6 @@ function useMapOffline() {
 
 export default function PlacesScreen() {
   const colors = useColors();
-  const { bottom } = useSafeAreaInsets();
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const style = useMemo(() => mapStyle(scheme), [scheme]);
   const camera = useRef<CameraRef>(null);
@@ -148,7 +146,7 @@ export default function PlacesScreen() {
 
       <FlatList
         className="flex-[4] border-t border-border"
-        contentContainerStyle={{ paddingBottom: bottom + 16 }}
+        contentContainerClassName="pb-4"
         data={PLACES}
         keyExtractor={(place) => place.id}
         renderItem={({ item, index }) => (

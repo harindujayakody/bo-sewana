@@ -1,15 +1,13 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/text';
 import { WALLPAPERS } from '@/data/wallpapers';
 
 export default function WallpapersScreen() {
-  const { bottom } = useSafeAreaInsets();
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: bottom + 24 }}>
+    <ScrollView contentContainerClassName="pb-6">
       <View className="flex-row flex-wrap px-2 pt-2">
         {WALLPAPERS.map(({ id, title, image }) => (
           <Pressable

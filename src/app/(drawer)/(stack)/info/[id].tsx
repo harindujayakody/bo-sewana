@@ -5,7 +5,6 @@ import {
   AdsConsent,
   AdsConsentPrivacyOptionsRequirementStatus,
 } from 'react-native-google-mobile-ads';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
@@ -14,14 +13,11 @@ import { reportError } from '@/lib/firebase';
 
 export default function InfoScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { bottom } = useSafeAreaInsets();
   const page = INFO_PAGES.find((item) => item.id === id);
   if (!page) return <Redirect href="/settings" />;
 
   return (
-    <ScrollView
-      contentContainerClassName="gap-7 px-6 pt-2"
-      contentContainerStyle={{ paddingBottom: bottom + 32 }}>
+    <ScrollView contentContainerClassName="gap-7 px-6 pb-8 pt-2">
       <Stack.Screen options={{ title: 'යෙදුම ගැන' }} />
       <Text variant="display" accessibilityRole="header">
         {page.title}
