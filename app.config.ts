@@ -52,6 +52,7 @@ const config: ExpoConfig = {
       },
     ],
     '@maplibre/maplibre-react-native',
+    './plugins/with-widget-pictures',
     './plugins/with-widget-refresh',
     [
       'expo-widgets',

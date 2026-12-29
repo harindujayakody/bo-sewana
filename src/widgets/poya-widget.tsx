@@ -1,4 +1,4 @@
-import { Column, Text } from '@expo/ui/jetpack-compose';
+import { Box, Column, Image, Text } from '@expo/ui/jetpack-compose';
 import {
   background,
   cornerRadius,
@@ -8,10 +8,10 @@ import {
 } from '@expo/ui/jetpack-compose/modifiers';
 import { createWidget } from 'expo-widgets';
 
-import { POYA_DAYS } from '../data/poya';
+import { POYA_DAYS, poyaPicture } from '../data/poya';
 import { formatPoyaDate } from '../lib/poya';
 
-type Props = { days: { date: string; name: string; label: string }[] };
+type Props = { days: { date: string; name: string; label: string; picture: string }[] };
 
 // Runs on its own, outside the app, so it can only use its props and what it declares itself.
 // It redraws every hour (see plugins/with-widget-refresh.js) and finds the next Poya each time.
@@ -25,28 +25,44 @@ const PoyaWidget = ({ days }: Props) => {
   const count = next ? left(next.date) : 0;
 
   return (
-    <Column
-      verticalArrangement="center"
+    <Box
       modifiers={[
         fillMaxSize(),
-        background('#141A4A'),
+        background('#000225'),
         cornerRadius(20),
-        paddingAll(14),
         openURL('bosewana://poya'),
       ]}>
-      <Text color={ink} style={{ fontSize: 24, fontWeight: 'bold' }}>
-        {next ? `${next.name} පෝය` : 'පෝය දින'}
-      </Text>
-      <Text color={ink} style={{ fontSize: 34, fontWeight: 'bold' }}>
-        {!next ? 'යෙදුම යාවත්කාලීන කරන්න' : count === 0 ? 'අද' : count === 1 ? 'හෙට' : `තව දින ${count}`}
-      </Text>
-      <Text color={ink} style={{ fontSize: 18 }}>
-        {next ? next.label : ''}
-      </Text>
-    </Column>
+      {/* Drawables from assets/widget, already darkened where the text goes. */}
+      <Image
+        source={{ uri: next ? next.picture : 'poya_01' }}
+        contentScale="crop"
+        modifiers={[fillMaxSize()]}
+      />
+      <Column verticalArrangement="bottom" modifiers={[fillMaxSize(), paddingAll(14)]}>
+        <Text color={ink} style={{ fontSize: 24, fontWeight: 'bold' }}>
+          {next ? `${next.name} පෝය` : 'පෝය දින'}
+        </Text>
+        <Text color={ink} style={{ fontSize: 34, fontWeight: 'bold' }}>
+          {!next
+            ? 'යෙදුම යාවත්කාලීන කරන්න'
+            : count === 0
+              ? 'අද'
+              : count === 1
+                ? 'හෙට'
+                : `තව දින ${count}`}
+        </Text>
+        <Text color={ink} style={{ fontSize: 18 }}>
+          {next ? next.label : ''}
+        </Text>
+      </Column>
+    </Box>
   );
 };
 
 export default createWidget('PoyaWidget', PoyaWidget, {
-  days: POYA_DAYS.map((poya) => ({ ...poya, label: formatPoyaDate(poya.date) })),
+  days: POYA_DAYS.map((poya) => ({
+    ...poya,
+    label: formatPoyaDate(poya.date),
+    picture: `poya_${poyaPicture(poya.name)}`,
+  })),
 });

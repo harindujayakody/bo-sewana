@@ -16,3 +16,9 @@ export const POYA_DAYS: Poya[] = [
   { date: '2027-11-13', name: 'ඉල්' },
   { date: '2027-12-13', name: 'උඳුවප්' },
 ];
+
+/** Number of a Poya's picture, '01' to '12'. An extra (අධි) Poya has none, and gets '01'. */
+export function poyaPicture(name: string) {
+  const index = POYA_DAYS.findIndex((poya) => poya.name === name);
+  return String(Math.max(index, 0) + 1).padStart(2, '0');
+}
