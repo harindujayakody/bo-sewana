@@ -20,7 +20,7 @@ export function TrackGrid({ tracks, children }: { tracks: Track[]; children?: Re
       {children}
       <CardGrid>
         {tracks.map((track) => {
-          const saved = downloads[track.id]?.status === 'done' ? ' · බාගත කර ඇත' : '';
+          const saved = downloads[track.id]?.status === 'done' ? ' · බාගත විය' : '';
           return (
             <ArtCard
               key={track.id}

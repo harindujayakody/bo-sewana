@@ -17,7 +17,6 @@ export default function GathasScreen() {
               key={id}
               art={ART[id]}
               title={title}
-              audio
               onPress={() => router.navigate({ pathname: '/gatha/[id]', params: { id } })}
             />
           ))}
