@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import { ALL_GATHAS } from './gathas.ts';
 import { INFO_PAGES } from './info-pages.ts';
-import { POYA_DAYS } from './poya.ts';
+import { POYA_DAYS, poyaPicture } from './poya.ts';
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
 
@@ -29,6 +29,9 @@ test('every Poya has its picture', () => {
   for (const { name } of POYA_DAYS) {
     const file = art.match(new RegExp(`'?${name}'?: \\{\\s*image: require\\('@/(.+?)'\\)`))?.[1];
     assert.ok(file && existsSync(new URL(`../../${file}`, import.meta.url)), name);
+    assert.ok(file.endsWith(`/${poyaPicture(name)}.webp`), name);
+    const widget = `../../assets/widget/poya_${poyaPicture(name)}.webp`;
+    assert.ok(existsSync(new URL(widget, import.meta.url)), name);
   }
 });
 

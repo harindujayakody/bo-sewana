@@ -56,7 +56,7 @@ Update this file in every commit that moves a phase forward.
 
 - [x] 2027 Poya dates and next-Poya screen
 - [x] Reminder the evening before each Poya day
-- [x] Home-screen widget for Android
+- [x] Home-screen widget for Android, with the coming Poya's picture behind it
 - [ ] Compare the dates with the printed gazette (2493/05)
 - [ ] Add 2028 dates once they are gazetted, before December 2027
 
