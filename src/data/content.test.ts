@@ -14,9 +14,9 @@ test('every gatha, track and book has its picture', () => {
   const ids = [
     ...ALL_GATHAS.map((gatha) => gatha.id),
     ...[...read('./books.ts').matchAll(/id: '(book-[a-z]+)'/g)].map((match) => match[1]),
-    ...[...read('./kavi-bana.ts').matchAll(/'(sample-\d)',/g)].map((match) => match[1]),
+    ...[...read('./kavi-bana.ts').matchAll(/id: '(kavi-[a-z-]+)'/g)].map((match) => match[1]),
   ];
-  assert.ok(ids.length > ALL_GATHAS.length + 7);
+  assert.ok(ids.length > ALL_GATHAS.length + 6);
   for (const id of ids) {
     assert.match(art, new RegExp(`^  '?${id}'?: `, 'm'));
     assert.ok(existsSync(new URL(`../../assets/art/${id}.webp`, import.meta.url)), id);
