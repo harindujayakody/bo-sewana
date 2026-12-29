@@ -59,6 +59,8 @@ export default function RootLayout() {
         <Stack.Screen name="kavi-bana" options={{ title: 'කවි බණ' }} />
         <Stack.Screen name="player" options={{ title: 'කවි බණ' }} />
         <Stack.Screen name="poya" options={{ title: 'පෝය දින' }} />
+        <Stack.Screen name="places" options={{ title: 'පූජනීය ස්ථාන' }} />
+        <Stack.Screen name="wallpapers" options={{ title: 'බිතුපත්' }} />
         <Stack.Screen name="settings" options={{ title: 'සැකසුම්' }} />
       </Stack>
       <NavigationEffects />

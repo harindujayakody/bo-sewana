@@ -10,8 +10,8 @@ Update this file in every commit that moves a phase forward.
 | 2. Gathas | Done, text needs a monk's check |
 | 3. Kavi bana audio | Player done, needs real recordings |
 | 4. Poya days | Done for Android |
-| 5. Map and wallpapers | Next |
-| 6. Play Store release | Planned |
+| 5. Map and wallpapers | Done for Android |
+| 6. Play Store release | Next |
 | 7. iOS | Later |
 
 ## 1. Foundation
@@ -51,8 +51,9 @@ Update this file in every commit that moves a phase forward.
 
 ## 5. Map and wallpapers
 
-- [ ] OpenStreetMap of Sri Lanka with well-known Buddhist places
-- [ ] Wallpapers, with a button to set them
+- [x] OpenStreetMap of Sri Lanka with 30 well-known Buddhist places and directions
+- [x] Six original wallpapers, with buttons for the home and lock screens
+- [ ] Place descriptions checked by someone who knows the history
 
 ## 6. Play Store release
 

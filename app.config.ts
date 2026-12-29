@@ -20,6 +20,13 @@ const config: ExpoConfig = {
   },
   android: {
     package: 'com.infiax.bosewana',
+    // Added by the map and file libraries, but this app never uses location or shared storage.
+    blockedPermissions: [
+      'android.permission.ACCESS_COARSE_LOCATION',
+      'android.permission.ACCESS_FINE_LOCATION',
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+    ],
     adaptiveIcon: {
       backgroundColor: '#1F4A33',
       foregroundImage: './assets/images/adaptive-foreground.png',
@@ -44,6 +51,7 @@ const config: ExpoConfig = {
         microphonePermission: false,
       },
     ],
+    '@maplibre/maplibre-react-native',
     './plugins/with-widget-refresh',
     [
       'expo-widgets',

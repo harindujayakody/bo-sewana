@@ -43,6 +43,13 @@ Dates are in `src/data/poya.ts` and run to December 2027. Add each new year from
 release an update before the list ends. The Android widget (`src/widgets/poya-widget.tsx`) redraws
 every hour through `plugins/with-widget-refresh.js`. After changing the widget, rebuild the app.
 
+## Map and wallpapers
+
+Places are in `src/data/places.ts`. The map uses OpenStreetMap data from OpenFreeMap, which is free and
+needs no key but comes with no uptime guarantee. Its look is set in `src/lib/map-style.ts`.
+Wallpapers are original artwork in `assets/wallpapers`. `modules/wallpaper` is a small Android module
+that sets them; iOS does not allow this.
+
 ## Before release
 
 - `src/data/gathas.ts` must be checked by a monk or Pali scholar. The Pali was compared with published
