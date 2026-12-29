@@ -38,4 +38,5 @@ One daily local reminder at 6.30, turned on by the user in සැකසුම්
 
 ## Before release
 
-- `src/data/gathas.ts` must be checked by a monk or Pali scholar.
+- `src/data/gathas.ts` must be checked by a monk or Pali scholar. The Pali was compared with published
+  chanting books and SuttaCentral; the Sinhala meanings are our own.
