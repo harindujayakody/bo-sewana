@@ -46,7 +46,9 @@ Update this file in every commit that moves a phase forward.
 - [x] Player with play, pause, skip and seek
 - [x] Pirith section, opened from the front page: 15 main pirith and eight categories, 57 in all
 - [x] Supplied pictures for the 12 main pirith
-- [ ] First 12 pirith recordings, hosted on Cloudflare R2
+- [x] First 12 pirith recordings, evened out in volume and hosted on Cloudflare R2
+- [ ] Permission and credits for the 12 recordings
+- [ ] Custom domain for the audio in place of the r2.dev test address
 - [ ] Listening collections of 15 minutes to 8 hours
 - [x] Carry on from where the listener stopped
 - [x] Mini-player above the bottom bar, with a close button

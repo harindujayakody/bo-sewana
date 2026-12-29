@@ -1,26 +1,29 @@
-type Pirith = {
+export type Pirith = {
   title: string;
-  /** Whose picture it borrows, until it has its own. */ art?: string;
+  /** Whose picture it borrows, until it has its own. */
+  art?: string;
+  /** Length of its recording in R2. Without one it plays a sample tone. */
+  seconds?: number;
 };
 
 /** Every pirith once. Categories point here, so one recording serves them all. */
 export const PIRITH_LIST = {
   // The main fifteen, in the order they are shown.
-  'pirith-mangala': { title: 'මහා මංගල සූත්‍රය' },
-  'pirith-ratana': { title: 'රතන සූත්‍රය' },
-  'pirith-metta': { title: 'කරණීය මෙත්ත සූත්‍රය' },
-  'pirith-thun': { title: 'තුන් සූත්‍රය' },
-  'pirith-jaya': { title: 'ජය පිරිත' },
-  'pirith-maha-jayamangala': { title: 'මහා ජයමංගල ගාථා' },
-  'pirith-angulimala': { title: 'අංගුලිමාල පිරිත' },
-  'pirith-mora': { title: 'මෝර පිරිත' },
-  'pirith-dhajagga': { title: 'ධජග්ග පිරිත' },
-  'pirith-atanatiya': { title: 'ආටානාටිය පිරිත' },
+  'pirith-mangala': { title: 'මහා මංගල සූත්‍රය', seconds: 303 },
+  'pirith-ratana': { title: 'රතන සූත්‍රය', seconds: 630 },
+  'pirith-metta': { title: 'කරණීය මෙත්ත සූත්‍රය', seconds: 3395 },
+  'pirith-thun': { title: 'තුන් සූත්‍රය', seconds: 856 },
+  'pirith-jaya': { title: 'ජය පිරිත', seconds: 294 },
+  'pirith-maha-jayamangala': { title: 'මහා ජයමංගල ගාථා', seconds: 324 },
+  'pirith-angulimala': { title: 'අංගුලිමාල පිරිත', seconds: 3445 },
+  'pirith-mora': { title: 'මෝර පිරිත', seconds: 219 },
+  'pirith-dhajagga': { title: 'ධජග්ග පිරිත', seconds: 559 },
+  'pirith-atanatiya': { title: 'ආටානාටිය පිරිත', seconds: 6924 },
   'pirith-khandha': { title: 'ඛන්ධ පිරිත' },
   'pirith-vattaka': { title: 'වට්ටක පිරිත', art: 'book-angulimala' },
-  'pirith-bojjhanga': { title: 'බොජ්ඣංග පිරිත' },
+  'pirith-bojjhanga': { title: 'බොජ්ඣංග පිරිත', seconds: 4415 },
   'pirith-abhisambhidana': { title: 'අභිසම්භිදාන පිරිත', art: 'daham-guna' },
-  'pirith-jinapanjara': { title: 'ජිනපඤ්ජර පිරිත' },
+  'pirith-jinapanjara': { title: 'ජිනපඤ්ජර පිරිත', seconds: 425 },
 
   'pirith-udasana-seth': { title: 'උදෑසන සෙත් පිරිත', art: 'dewa-pin' },
   'pirith-jayamangala': { title: 'ජයමංගල ගාථා', art: 'book-puja' },
