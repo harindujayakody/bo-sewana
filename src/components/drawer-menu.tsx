@@ -1,20 +1,21 @@
 import { router, type Href } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
-import BookOpen from 'lucide-react-native/icons/book-open';
 import House from 'lucide-react-native/icons/house';
 import Settings from 'lucide-react-native/icons/settings';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ART } from '@/data/art';
 import { SECTIONS } from '@/lib/sections';
 import { useColors } from '@/lib/theme';
 
 import { BoLeaf } from './bo-leaf';
 import { Text } from './ui/text';
 
+const BAND = ART['book-puja'].color;
+
 export function DrawerMenu({ close }: { close: () => void }) {
   const insets = useSafeAreaInsets();
-  const colors = useColors();
 
   function open(href: Href) {
     close();
@@ -24,10 +25,10 @@ export function DrawerMenu({ close }: { close: () => void }) {
   return (
     <View className="flex-1 bg-card">
       <View
-        className="flex-row items-center gap-4 px-6 pb-3"
-        style={{ paddingTop: insets.top + 20 }}>
-        <BoLeaf height={56} color={colors.accent} vein={colors.card} />
-        <Text variant="display">
+        className="flex-row items-center gap-4 px-6 pb-5"
+        style={{ paddingTop: insets.top + 20, backgroundColor: BAND }}>
+        <BoLeaf height={56} color="#FFC21A" vein={BAND} />
+        <Text variant="display" style={{ color: '#FFFFFF' }}>
           බෝ සෙවන
         </Text>
       </View>
@@ -35,7 +36,6 @@ export function DrawerMenu({ close }: { close: () => void }) {
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
         className="px-3 pt-3">
         <Item icon={House} label="මුල් පිටුව" onPress={() => open('/')} />
-        <Item icon={BookOpen} label="අද දවසේ ගාථාව" onPress={() => open('/gatha')} />
         {SECTIONS.map(({ href, icon, label }) => (
           <Item key={label} icon={icon} label={label} onPress={() => open(href)} />
         ))}

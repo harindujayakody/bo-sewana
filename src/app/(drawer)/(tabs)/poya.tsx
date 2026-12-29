@@ -1,7 +1,9 @@
+import { Image } from 'expo-image';
 import { ScrollView, View } from 'react-native';
 
 import { ReminderSwitch } from '@/components/reminder-switch';
 import { Text } from '@/components/ui/text';
+import { ART } from '@/data/art';
 import { daysUntil, formatPoyaDate, upcomingPoya } from '@/lib/poya';
 import { useToday } from '@/lib/use-today';
 
@@ -17,22 +19,24 @@ export default function PoyaScreen() {
     );
   }
 
+  const art = ART['home-poya'];
   const days = daysUntil(next.date, today);
   return (
     <ScrollView contentContainerClassName="px-4 pb-6 pt-2">
-      <View className="rounded-2xl bg-primary px-6 py-6">
-        <Text className="text-primary-foreground">
-          {days === 0 ? 'අද පෝය දිනයයි' : 'ඊළඟ පෝය දිනය'}
-        </Text>
-        <Text variant="display" className="mt-1 text-primary-foreground">
-          {next.name} පෝය
-        </Text>
-        <Text className="text-primary-foreground">{formatPoyaDate(next.date)}</Text>
-        {days > 0 && (
-          <Text className="mt-4 font-sans-semibold text-[28px] leading-[44px] text-primary-foreground">
-            {days === 1 ? 'හෙට' : `තව දින ${days}`}
+      <View className="overflow-hidden rounded-2xl" style={{ backgroundColor: art.color }}>
+        <Image source={art.image} contentFit="cover" style={{ width: '100%', height: 180 }} />
+        <View className="px-6 pb-6">
+          <Text style={{ color: art.ink }}>{days === 0 ? 'අද පෝය දිනයයි' : 'ඊළඟ පෝය දිනය'}</Text>
+          <Text variant="display" style={{ color: art.ink }}>
+            {next.name} පෝය
           </Text>
-        )}
+          <Text style={{ color: art.ink }}>{formatPoyaDate(next.date)}</Text>
+          {days > 0 && (
+            <Text variant="display" className="mt-2" style={{ color: '#FFC21A' }}>
+              {days === 1 ? 'හෙට' : `තව දින ${days}`}
+            </Text>
+          )}
+        </View>
       </View>
 
       <View className="px-2 pt-2">

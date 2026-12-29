@@ -1,4 +1,11 @@
-import { Camera, GeoJSONSource, Layer, Map, Marker, type CameraRef } from '@maplibre/maplibre-react-native';
+import {
+  Camera,
+  GeoJSONSource,
+  Layer,
+  Map,
+  Marker,
+  type CameraRef,
+} from '@maplibre/maplibre-react-native';
 import Navigation from 'lucide-react-native/icons/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Linking, Pressable, useColorScheme, View } from 'react-native';

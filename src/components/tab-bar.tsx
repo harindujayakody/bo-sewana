@@ -1,5 +1,6 @@
 import type { Tabs } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
+import BookOpen from 'lucide-react-native/icons/book-open';
 import CalendarDays from 'lucide-react-native/icons/calendar-days';
 import Flower2 from 'lucide-react-native/icons/flower-2';
 import Headphones from 'lucide-react-native/icons/headphones';
@@ -9,6 +10,7 @@ import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useColors } from '@/lib/theme';
+import { cn } from '@/lib/utils';
 
 import { MiniPlayer } from './mini-player';
 import { Text } from './ui/text';
@@ -19,6 +21,7 @@ const TABS: Record<string, { label: string; icon: LucideIcon }> = {
   index: { label: 'මුල් පිටුව', icon: House },
   gathas: { label: 'ගාථා', icon: Flower2 },
   'kavi-bana': { label: 'කවි බණ', icon: Headphones },
+  books: { label: 'පොත්', icon: BookOpen },
   poya: { label: 'පෝය', icon: CalendarDays },
 };
 
@@ -52,18 +55,21 @@ export function TabBar({ state, emitter, navigateToTab }: Props) {
               }}
               className="min-h-16 flex-1 items-center active:opacity-70">
               {/* Always has a colour: Android drops the rounded corners when one is added later. */}
-              <View className={`rounded-2xl px-5 py-1 ${focused ? 'bg-primary' : 'bg-card'}`}>
+              <View className={`rounded-2xl px-4 py-1 ${focused ? 'bg-primary' : 'bg-card'}`}>
                 <Icon
                   size={26}
                   color={focused ? colors['primary-foreground'] : colors['muted-foreground']}
                 />
               </View>
-              {/* Capped so four labels still fit side by side at the largest phone text sizes. */}
+              {/* Capped so five labels still fit side by side at the largest phone text sizes. */}
               <Text
                 variant="label"
                 numberOfLines={1}
-                maxFontSizeMultiplier={1.2}
-                className={focused ? 'font-sans-semibold' : 'text-muted-foreground'}>
+                maxFontSizeMultiplier={1.15}
+                className={cn(
+                  'font-sans-semibold text-[12px] leading-[20px]',
+                  !focused && 'text-muted-foreground'
+                )}>
                 {label}
               </Text>
             </Pressable>

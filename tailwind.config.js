@@ -17,15 +17,16 @@ module.exports = {
       fontFamily: {
         sans: ['NotoSansSinhala_400Regular'],
         'sans-semibold': ['NotoSansSinhala_600SemiBold'],
-        verse: ['AbhayaLibre_600SemiBold'],
+        heading: ['NotoSansSinhala_800ExtraBold'],
       },
+      // Keep Noto: Yaldevi, Gemunu Libre and Stick No Bills drop the mark in "ෝ", so "පෝය" is misspelled.
       // Sinhala vowel signs sit above and below the line, so line heights are generous.
       fontSize: {
-        label: ['16px', '26px'],
+        label: ['15px', '24px'],
         body: ['18px', '30px'],
-        title: ['22px', '36px'],
-        verse: ['26px', '42px'],
-        display: ['30px', '48px'],
+        card: ['17px', '27px'],
+        title: ['21px', '34px'],
+        display: ['27px', '43px'],
       },
     },
   },

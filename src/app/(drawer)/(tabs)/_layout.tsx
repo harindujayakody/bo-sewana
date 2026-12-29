@@ -18,9 +18,10 @@ export default function TabsLayout() {
           />
         ),
       }}>
-      <Tabs.Screen name="index" options={{ title: 'බෝ සෙවන' }} />
+      <Tabs.Screen name="index" options={{ headerShown: false }} />
       <Tabs.Screen name="gathas" options={{ title: 'ගාථා' }} />
       <Tabs.Screen name="kavi-bana" options={{ title: 'කවි බණ' }} />
+      <Tabs.Screen name="books" options={{ title: 'පොත්' }} />
       <Tabs.Screen name="poya" options={{ title: 'පෝය දින' }} />
     </Tabs>
   );

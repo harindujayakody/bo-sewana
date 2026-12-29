@@ -11,16 +11,18 @@ Update this file in every commit that moves a phase forward.
 | 3. Kavi bana audio | Player done, needs real recordings |
 | 4. Poya days | Done for Android |
 | 5. Map and wallpapers | Done for Android |
-| 6. Play Store release | Next |
-| 7. iOS | Later |
+| 6. Books | Done, stories need a monk's check |
+| 7. Play Store release | Next |
+| 8. iOS | Later |
 
 ## 1. Foundation
 
 - [x] Expo app, theme, Sinhala fonts, light and dark mode
 - [x] Splash screen, drawer, page transitions, home screen
-- [x] Bottom bar with four labelled tabs
+- [x] Bottom bar with five labelled tabs
+- [x] Full redesign: Vesak thorana look, card front page with a greeting, new icon and splash
 - [x] Daily gatha and 6.30 am reminder
-- [x] AdMob test banner
+- [x] AdMob test ad, styled as one of the app's cards
 - [x] Firebase Analytics and Crashlytics added
 - [x] Analytics uploads accepted by Google
 - [ ] See the events in the Firebase dashboard
@@ -30,6 +32,8 @@ Update this file in every commit that moves a phase forward.
 
 - [x] 31 gathas in six groups, with Sinhala meanings, readable offline
 - [x] Text-size buttons that remember the choice
+- [x] Picture card and play button for every gatha
+- [ ] A real recording for each gatha (all play one sample tone now)
 - [ ] Pali and meanings checked by a monk or Pali scholar
 
 ## 3. Kavi bana audio
@@ -56,14 +60,23 @@ Update this file in every commit that moves a phase forward.
 - [x] Six original wallpapers, with buttons for the home and lock screens
 - [ ] Place descriptions checked by someone who knows the history
 
-## 6. Play Store release
+## 6. Books
 
+- [x] Three bana stories and two gatha books, with text-size buttons
+- [ ] Stories checked by a monk
+- [ ] More books
+
+## 7. Play Store release
+
+- [x] Privacy, ads, terms, data deletion, contact, credits and about pages in the app
+- [ ] Put the same pages (`docs/`) on a public web address for Play Console
+- [ ] Contact email address
 - [ ] Real AdMob IDs and consent message
-- [ ] Privacy policy and Play data-safety form
+- [ ] Play data-safety form
 - [ ] Test on real phones with people aged 40 and over
 - [ ] Signed release build and store listing
 
-## 7. iOS
+## 8. iOS
 
 - [ ] iOS Firebase and AdMob setup
 - [ ] iOS build, widget and App Store release

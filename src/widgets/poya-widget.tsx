@@ -17,7 +17,7 @@ type Props = { days: { date: string; name: string; label: string }[] };
 // It redraws every hour (see plugins/with-widget-refresh.js) and finds the next Poya each time.
 const PoyaWidget = ({ days }: Props) => {
   'widget';
-  const ink = '#F8ECD4';
+  const ink = '#FFFFFF';
   const now = new Date();
   const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const left = (date: string) => (Date.parse(`${date}T00:00:00Z`) - today) / 86400000;
@@ -29,7 +29,7 @@ const PoyaWidget = ({ days }: Props) => {
       verticalArrangement="center"
       modifiers={[
         fillMaxSize(),
-        background('#1F4A33'),
+        background('#141A4A'),
         cornerRadius(20),
         paddingAll(14),
         openURL('bosewana://poya'),

@@ -1,7 +1,7 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import Storage from 'expo-sqlite/kv-store';
 
-import { TRACKS, type Track } from '@/data/kavi-bana';
+import { ALL_TRACKS, type Track } from '@/data/kavi-bana';
 
 import { sourceFor } from './downloads';
 import { reportError } from './firebase';
@@ -24,7 +24,7 @@ type PlayerState = {
   failed: boolean;
 };
 
-const lastTrack = TRACKS.find((track) => track.id === Storage.getItemSync(LAST_TRACK_KEY)) ?? null;
+const lastTrack = ALL_TRACKS.find((track) => track.id === Storage.getItemSync(LAST_TRACK_KEY)) ?? null;
 
 const store = createStore<PlayerState>({
   track: lastTrack,

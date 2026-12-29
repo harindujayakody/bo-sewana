@@ -1,3 +1,5 @@
+import { ALL_GATHAS, type Gatha } from './gathas';
+
 export type Track = { id: string; title: string; theme: string; url: string; seconds: number };
 
 const SAMPLES = 'https://raw.githubusercontent.com/harindujayakody/bo-sewana/main/samples';
@@ -8,3 +10,14 @@ export const TRACKS: Track[] = [
   { id: 'sample-2', title: 'නියැදි හඬ 2', theme: 'සීනු හඬ', url: `${SAMPLES}/sample-2.mp3`, seconds: 180 },
   { id: 'sample-3', title: 'නියැදි හඬ 3', theme: 'සීනු හඬ', url: `${SAMPLES}/sample-3.mp3`, seconds: 120 },
 ];
+
+// shortcut: every gatha plays the same bell tone, until each has its own recording.
+export const gathaTrack = ({ id, title }: Gatha): Track => ({
+  id,
+  title,
+  theme: 'ගාථා · නියැදි හඬ',
+  url: `${SAMPLES}/sample-3.mp3`,
+  seconds: 120,
+});
+
+export const ALL_TRACKS = [...TRACKS, ...ALL_GATHAS.map(gathaTrack)];

@@ -1,27 +1,38 @@
+import { Image } from 'expo-image';
+import Pause from 'lucide-react-native/icons/pause';
+import Play from 'lucide-react-native/icons/play';
 import { ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ART } from '@/data/art';
 import type { Gatha } from '@/data/gathas';
-import { useTextSize } from '@/lib/text-size';
+import { gathaTrack } from '@/data/kavi-bana';
+import { play, togglePlay, usePlayer } from '@/lib/player';
+import { sized, useTextSize } from '@/lib/text-size';
+import { useColors } from '@/lib/theme';
 
+import { TextSizeBar } from './text-size-bar';
 import { Button } from './ui/button';
 import { Text } from './ui/text';
 
 export function GathaReader({ gatha }: { gatha: Gatha }) {
-  const { scale, smaller, larger } = useTextSize();
-  const { bottom } = useSafeAreaInsets();
-  const sized = (fontSize: number, lineHeight: number) => ({
-    fontSize: fontSize * scale,
-    lineHeight: lineHeight * scale,
-  });
+  const size = useTextSize();
+  const colors = useColors();
+  const { track, playing } = usePlayer();
+  const current = track?.id === gatha.id;
+  const active = current && playing;
+  const Icon = active ? Pause : Play;
+  const art = ART[gatha.id];
 
   return (
     <View className="flex-1">
-      <ScrollView className="flex-1" contentContainerClassName="gap-8 px-6 pb-10 pt-6">
-        <View className="gap-4">
+      <ScrollView className="flex-1" contentContainerClassName="gap-7 px-4 pb-10 pt-2">
+        <View className="overflow-hidden rounded-2xl" style={{ backgroundColor: art.color }}>
+          <Image source={art.image} contentFit="cover" style={{ width: '100%', height: 190 }} />
+        </View>
+        <View className="gap-3 px-2">
           {gatha.lines.map((line, index) =>
             line ? (
-              <Text key={index} variant="display" style={sized(28, 40)}>
+              <Text key={index} className="font-sans-semibold" style={sized(size.scale, 24, 42)}>
                 {line}
               </Text>
             ) : (
@@ -29,38 +40,29 @@ export function GathaReader({ gatha }: { gatha: Gatha }) {
             )
           )}
         </View>
-        <View className="gap-2 border-t border-border pt-6">
+        <View className="gap-2 rounded-2xl bg-secondary p-5">
           <Text variant="title" accessibilityRole="header">
             අර්ථය
           </Text>
-          <Text style={sized(20, 34)}>{gatha.meaning}</Text>
+          <Text style={sized(size.scale, 19, 33)}>{gatha.meaning}</Text>
+          {gatha.source && (
+            <Text variant="label" className="pt-2 text-muted-foreground">
+              {gatha.source}
+            </Text>
+          )}
         </View>
-        {gatha.source && (
-          <Text variant="label" className="text-muted-foreground">
-            {gatha.source}
-          </Text>
-        )}
       </ScrollView>
 
-      <View
-        className="flex-row items-center gap-3 border-t border-border bg-card px-6 pt-3"
-        style={{ paddingBottom: bottom + 12 }}>
-        <Text className="flex-1">අකුරු ප්‍රමාණය</Text>
-        <Button
-          variant="outline"
-          accessibilityLabel="අකුරු කුඩා කරන්න"
-          disabled={!smaller}
-          onPress={smaller}>
-          <Text className="text-[20px]">අ −</Text>
+      <TextSizeBar size={size}>
+        <Button onPress={() => (current ? togglePlay() : play(gathaTrack(gatha)))}>
+          <Icon
+            size={22}
+            color={colors['primary-foreground']}
+            fill={colors['primary-foreground']}
+          />
+          <Text>{active ? 'නවත්වන්න' : 'අසන්න'}</Text>
         </Button>
-        <Button
-          variant="outline"
-          accessibilityLabel="අකුරු විශාල කරන්න"
-          disabled={!larger}
-          onPress={larger}>
-          <Text className="text-[20px]">අ +</Text>
-        </Button>
-      </View>
+      </TextSizeBar>
     </View>
   );
 }

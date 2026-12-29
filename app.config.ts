@@ -28,7 +28,7 @@ const config: ExpoConfig = {
       'android.permission.WRITE_EXTERNAL_STORAGE',
     ],
     adaptiveIcon: {
-      backgroundColor: '#1F4A33',
+      backgroundColor: '#A8121C',
       foregroundImage: './assets/images/adaptive-foreground.png',
       monochromeImage: './assets/images/adaptive-monochrome.png',
     },
@@ -39,9 +39,9 @@ const config: ExpoConfig = {
     'expo-router',
     [
       'expo-splash-screen',
-      { backgroundColor: '#1F4A33', image: './assets/images/splash.png', imageWidth: 160 },
+      { backgroundColor: '#A8121C', image: './assets/images/splash.png', imageWidth: 160 },
     ],
-    ['expo-notifications', { icon: './assets/images/notification.png', color: '#1F4A33' }],
+    ['expo-notifications', { icon: './assets/images/notification.png', color: '#A8121C' }],
     [
       'expo-audio',
       {

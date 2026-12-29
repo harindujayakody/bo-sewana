@@ -9,9 +9,9 @@ const textVariants = cva('font-sans text-foreground', {
     variant: {
       label: 'text-label',
       body: 'text-body',
-      title: 'font-sans-semibold text-title',
-      verse: 'font-verse text-verse',
-      display: 'font-verse text-display',
+      card: 'font-heading text-card',
+      title: 'font-heading text-title',
+      display: 'font-heading text-display',
     },
   },
   defaultVariants: { variant: 'body' },

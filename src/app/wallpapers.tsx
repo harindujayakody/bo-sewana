@@ -17,7 +17,11 @@ export default function WallpapersScreen() {
             accessibilityRole="button"
             onPress={() => router.navigate({ pathname: '/wallpaper/[id]', params: { id } })}
             className="w-1/2 p-2 active:opacity-80">
-            <Image source={image} contentFit="cover" style={{ aspectRatio: 0.62, borderRadius: 14 }} />
+            <Image
+              source={image}
+              contentFit="cover"
+              style={{ aspectRatio: 0.62, borderRadius: 14 }}
+            />
             <Text className="pt-2">{title}</Text>
           </Pressable>
         ))}

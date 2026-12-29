@@ -26,3 +26,8 @@ export function useTextSize() {
     larger: step < SCALES.length - 1 ? () => change(1) : undefined,
   };
 }
+
+export const sized = (scale: number, fontSize: number, lineHeight: number) => ({
+  fontSize: fontSize * scale,
+  lineHeight: lineHeight * scale,
+});

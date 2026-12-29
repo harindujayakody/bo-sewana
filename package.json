@@ -3,7 +3,6 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
-    "@expo-google-fonts/abhaya-libre": "^0.4.1",
     "@expo-google-fonts/noto-sans-sinhala": "^0.4.2",
     "@expo/ui": "~58.2.1",
     "@maplibre/maplibre-react-native": "^11.5.2",
@@ -57,7 +56,8 @@
     "ios": "expo run:ios",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"src/**/*.test.ts\""
+    "test": "node --test \"src/**/*.test.ts\"",
+    "pages": "node scripts/build-pages.mjs"
   },
   "private": true
 }

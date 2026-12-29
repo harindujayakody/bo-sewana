@@ -1,6 +1,6 @@
 import { Directory, File, Paths, type DownloadTask } from 'expo-file-system';
 
-import { TRACKS, type Track } from '@/data/kavi-bana';
+import { ALL_TRACKS, type Track } from '@/data/kavi-bana';
 
 import { reportError } from './firebase';
 import { createStore } from './store';
@@ -16,7 +16,7 @@ const tasks = new Map<string, DownloadTask>();
 
 const store = createStore<Record<string, Download | undefined>>(
   Object.fromEntries(
-    TRACKS.filter((track) => fileFor(track).exists).map((track) => [track.id, { status: 'done' }])
+    ALL_TRACKS.filter((track) => fileFor(track).exists).map((track) => [track.id, { status: 'done' }])
   )
 );
 

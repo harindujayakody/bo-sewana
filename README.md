@@ -29,8 +29,8 @@ Crashlytics does not send reports from debug builds by default.
 ## AdMob
 
 Only Google's test IDs are used. Before release, replace the app IDs in `app.config.ts`
-and the banner unit in `src/components/ad-banner.tsx`, and set up a consent message in AdMob.
-Ads stay off the reading screens.
+and the native unit in `src/components/ad-card.tsx`, and set up a consent message in AdMob.
+The ad uses the app's own card, colours and fonts. Ads stay off the reading screens.
 
 ## Notifications
 
@@ -50,7 +50,21 @@ needs no key but comes with no uptime guarantee. Its look is set in `src/lib/map
 Wallpapers are original artwork in `assets/wallpapers`. `modules/wallpaper` is a small Android module
 that sets them; iOS does not allow this.
 
+## Design
+
+Vesak thorana colours on plain white (or near-black) screens. Colours are in `src/lib/palette.json`,
+the shared card is `src/components/art-card.tsx`, and pictures are in `assets/art`, listed in
+`src/data/art.ts`. All were drawn for this app. Use only Noto Sans Sinhala: other bold Sinhala fonts
+we tried drop the mark in "ෝ", which misspells words.
+
+## Policy pages
+
+Texts are in `src/data/info-pages.ts` and shown in the app under සැකසුම්. `npm run pages` writes the
+same texts to `docs/` as web pages. Google Play needs a public link to `privacy.html`.
+
 ## Before release
+
+- `src/data/books.ts` stories are our own retellings and also need checking by a monk.
 
 - `src/data/gathas.ts` must be checked by a monk or Pali scholar. The Pali was compared with published
   chanting books and SuttaCentral; the Sinhala meanings are our own.

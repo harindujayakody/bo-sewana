@@ -1,8 +1,8 @@
 import '@/global.css';
 
-import { AbhayaLibre_600SemiBold } from '@expo-google-fonts/abhaya-libre/600SemiBold';
 import { NotoSansSinhala_400Regular } from '@expo-google-fonts/noto-sans-sinhala/400Regular';
 import { NotoSansSinhala_600SemiBold } from '@expo-google-fonts/noto-sans-sinhala/600SemiBold';
+import { NotoSansSinhala_800ExtraBold } from '@expo-google-fonts/noto-sans-sinhala/800ExtraBold';
 import { useFonts } from 'expo-font';
 import { useLastNotificationResponse } from 'expo-notifications';
 import { router, Stack, usePathname } from 'expo-router';
@@ -29,9 +29,9 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const [loaded, fontError] = useFonts({
-    AbhayaLibre_600SemiBold,
     NotoSansSinhala_400Regular,
     NotoSansSinhala_600SemiBold,
+    NotoSansSinhala_800ExtraBold,
   });
   // If fonts fail, carry on with the phone's own Sinhala font.
   const ready = loaded || fontError !== null;
@@ -55,14 +55,13 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
         <Stack.Screen name="gatha" options={{ title: 'අද දවසේ ගාථාව' }} />
-        <Stack.Screen name="player" options={{ title: 'කවි බණ' }} />
+        <Stack.Screen name="player" options={{ title: 'හඬ වාදකය' }} />
         <Stack.Screen name="places" options={{ title: 'පූජනීය ස්ථාන' }} />
         <Stack.Screen name="wallpapers" options={{ title: 'බිතුපත්' }} />
         <Stack.Screen name="settings" options={{ title: 'සැකසුම්' }} />
       </Stack>
       <NavigationEffects />
       <AnimatedSplash />
-      <StatusBar style="auto" />
     </ThemeProvider>
   );
 }
@@ -83,5 +82,6 @@ function NavigationEffects() {
     if (url === '/gatha' || url === '/poya') router.navigate(url);
   }, [response]);
 
-  return null;
+  // Home has a coloured header, so its status bar icons are always light.
+  return <StatusBar style={pathname === '/' ? 'light' : 'auto'} />;
 }

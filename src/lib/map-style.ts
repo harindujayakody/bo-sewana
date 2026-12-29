@@ -10,8 +10,8 @@ export const TILES_URL = 'https://tiles.openfreemap.org/planet';
  */
 export function mapStyle(scheme: 'light' | 'dark'): StyleSpecification {
   const colors = palette[scheme];
-  const water = scheme === 'dark' ? '#0C2A33' : '#BCD3D1';
-  const wood = scheme === 'dark' ? '#18251C' : '#E2DFC3';
+  const water = scheme === 'dark' ? '#16243F' : '#BFE0F5';
+  const wood = scheme === 'dark' ? '#172119' : '#DDF0DA';
   const source = 'openmaptiles';
 
   return {

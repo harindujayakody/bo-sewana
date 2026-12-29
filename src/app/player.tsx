@@ -1,4 +1,5 @@
 import Slider from '@react-native-community/slider';
+import { Image } from 'expo-image';
 import { Redirect } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
 import Pause from 'lucide-react-native/icons/pause';
@@ -9,18 +10,11 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BoLeaf } from '@/components/bo-leaf';
 import { DownloadButton } from '@/components/download-button';
 import { Text } from '@/components/ui/text';
+import { ART } from '@/data/art';
 import { formatTime } from '@/lib/format-time';
-import {
-  BACK_SECONDS,
-  FORWARD_SECONDS,
-  seekTo,
-  skip,
-  togglePlay,
-  usePlayer,
-} from '@/lib/player';
+import { BACK_SECONDS, FORWARD_SECONDS, seekTo, skip, togglePlay, usePlayer } from '@/lib/player';
 import { useColors } from '@/lib/theme';
 
 export default function PlayerScreen() {
@@ -35,11 +29,19 @@ export default function PlayerScreen() {
 
   return (
     <ScrollView
-      contentContainerClassName="grow justify-between gap-8 px-6 pt-4"
+      contentContainerClassName="grow justify-between gap-6 px-6 pt-2"
       contentContainerStyle={{ paddingBottom: bottom + 24 }}>
-      <View className="min-h-56 flex-1 items-center justify-center rounded-2xl bg-primary py-8">
-        <BoLeaf height={170} color={colors['primary-foreground']} vein={colors.primary} />
-      </View>
+      <Image
+        source={ART[track.id].image}
+        contentFit="cover"
+        style={{
+          width: '100%',
+          maxWidth: 420,
+          aspectRatio: 1,
+          borderRadius: 20,
+          alignSelf: 'center',
+        }}
+      />
 
       <View>
         <Text variant="display">{track.title}</Text>
