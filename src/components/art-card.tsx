@@ -7,6 +7,9 @@ import type { Art } from '@/data/art';
 
 import { Text } from './ui/text';
 
+// The shadow keeps large text readable where it reaches up into the picture.
+const TITLE = { color: '#FFFFFF', textShadowColor: '#000000B3', textShadowRadius: 8 };
+
 /** The card used across the app: a picture that fills it, dark at the foot for the title. */
 export function ArtCard({
   art,
@@ -38,7 +41,7 @@ export function ArtCard({
       {/* Leaves the picture clear. The title starts below it, and a longer one makes the card taller. */}
       <View style={{ aspectRatio: 1.35 }} />
       <View className="px-4 pb-3">
-        <Text variant="card" style={{ color: '#FFFFFF' }}>
+        <Text variant="card" style={TITLE}>
           {title}
         </Text>
         {note && (
