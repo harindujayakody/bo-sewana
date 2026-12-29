@@ -9,7 +9,8 @@ export default function TabsLayout() {
     <Tabs
       tabBar={(props) => <TabBar {...props} />}
       screenOptions={{
-        animation: 'fade',
+        // Pages slide a little towards the tab that was tapped.
+        animation: 'shift',
         header: ({ navigation, options }) => (
           <AppHeader
             title={options.title ?? ''}
