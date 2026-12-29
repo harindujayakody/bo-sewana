@@ -64,7 +64,7 @@ export default function SettingsScreen() {
           <Switch
             value={on}
             trackColor={{ false: colors.border, true: colors.primary }}
-            thumbColor={colors.card}
+            thumbColor={on ? colors['primary-foreground'] : colors['muted-foreground']}
           />
         </View>
       </Pressable>

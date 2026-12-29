@@ -24,10 +24,10 @@ export function DrawerMenu({ close }: { close: () => void }) {
   return (
     <View className="flex-1 bg-card">
       <View
-        className="flex-row items-center gap-4 bg-primary px-6 pb-5"
+        className="flex-row items-center gap-4 px-6 pb-3"
         style={{ paddingTop: insets.top + 20 }}>
-        <BoLeaf height={56} color={colors['primary-foreground']} vein={colors.primary} />
-        <Text variant="display" className="text-primary-foreground">
+        <BoLeaf height={56} color={colors.accent} vein={colors.card} />
+        <Text variant="display">
           බෝ සෙවන
         </Text>
       </View>

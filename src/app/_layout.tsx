@@ -17,6 +17,9 @@ import { AppHeader } from '@/components/app-header';
 import { reportError, trackScreen } from '@/lib/firebase';
 import { NAV_THEME } from '@/lib/theme';
 
+// Keeps home underneath any page opened from a link, so Back always leads there.
+export const unstable_settings = { anchor: '(drawer)' };
+
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {

@@ -28,6 +28,7 @@ const config: ExpoConfig = {
     ...(hasFirebaseAndroid && { googleServicesFile: './google-services.json' }),
   },
   plugins: [
+    './plugins/with-short-object-paths',
     'expo-router',
     [
       'expo-splash-screen',

@@ -36,7 +36,7 @@ export function AdBanner() {
   return (
     <View className="items-center border-t border-border pt-2">
       <BannerAd
-        unitId={TestIds.BANNER}
+        unitId={TestIds.ADAPTIVE_BANNER}
         size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER}
         onAdFailedToLoad={() => setShow(false)}
       />
