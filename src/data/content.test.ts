@@ -4,6 +4,7 @@ import { test } from 'node:test';
 
 import { ALL_GATHAS } from './gathas.ts';
 import { INFO_PAGES } from './info-pages.ts';
+import { MAIN_PIRITH, PIRITH_CATEGORIES, PIRITH_LIST } from './pirith.ts';
 import { POYA_DAYS, poyaPicture } from './poya.ts';
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
@@ -13,15 +14,27 @@ test('every gatha, track and book has its picture', () => {
   const ids = [
     ...ALL_GATHAS.map((gatha) => gatha.id),
     ...[...read('./books.ts').matchAll(/id: '(book-[a-z]+)'/g)].map((match) => match[1]),
-    ...[...read('./kavi-bana.ts').matchAll(/'(sample-\d|pirith-[a-z]+)',/g)].map(
-      (match) => match[1]
-    ),
+    ...[...read('./kavi-bana.ts').matchAll(/'(sample-\d)',/g)].map((match) => match[1]),
   ];
-  assert.ok(ids.length > ALL_GATHAS.length + 17);
+  assert.ok(ids.length > ALL_GATHAS.length + 7);
   for (const id of ids) {
     assert.match(art, new RegExp(`^  '?${id}'?: `, 'm'));
     assert.ok(existsSync(new URL(`../../assets/art/${id}.webp`, import.meta.url)), id);
   }
+});
+
+test('every pirith has a picture, and is in the main list or a category', () => {
+  const art = read('./art.ts');
+  const listed = new Set<string>([
+    ...MAIN_PIRITH,
+    ...PIRITH_CATEGORIES.flatMap((item) => item.pirith),
+  ]);
+  for (const [id, pirith] of Object.entries(PIRITH_LIST)) {
+    const picture = 'art' in pirith ? pirith.art : id;
+    assert.ok(art.includes(`/${picture}.webp'`), id);
+    assert.ok(listed.delete(id), id);
+  }
+  assert.deepEqual([...listed], [], 'categories only name pirith that exist');
 });
 
 test('every Poya has its picture', () => {

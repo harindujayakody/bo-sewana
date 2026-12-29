@@ -44,7 +44,9 @@ Update this file in every commit that moves a phase forward.
 ## 3. Kavi bana and pirith audio
 
 - [x] Player with play, pause, skip and seek
-- [x] Pirith section with ten pirith, opened from the front page
+- [x] Pirith section, opened from the front page: 15 main pirith and eight categories, 57 in all
+- [ ] First 12 pirith recordings, hosted on Cloudflare R2
+- [ ] Listening collections of 15 minutes to 8 hours
 - [x] Carry on from where the listener stopped
 - [x] Mini-player above the bottom bar, with a close button
 - [x] Download for offline listening

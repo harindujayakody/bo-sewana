@@ -26,7 +26,7 @@ export function MiniPlayer() {
         accessibilityHint="වාදකය විවෘත කරයි"
         onPress={() => router.navigate('/player')}
         className="min-h-14 flex-1 flex-row items-center gap-3">
-        <Image source={ART[track.id].image} style={{ width: 48, height: 48, borderRadius: 10 }} />
+        <Image source={ART[track.art ?? track.id].image} style={{ width: 48, height: 48, borderRadius: 10 }} />
         <View className="flex-1">
           <Text numberOfLines={1} className="font-sans-semibold">
             {track.title}
