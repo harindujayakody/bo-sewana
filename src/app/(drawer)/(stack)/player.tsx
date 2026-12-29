@@ -1,102 +1,141 @@
 import Slider from '@react-native-community/slider';
 import { Image } from 'expo-image';
-import { Redirect } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
-import Pause from 'lucide-react-native/icons/pause';
-import Play from 'lucide-react-native/icons/play';
+import ArrowLeft from 'lucide-react-native/icons/arrow-left';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import RotateCw from 'lucide-react-native/icons/rotate-cw';
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { DownloadButton } from '@/components/download-button';
+import { PlayPauseIcon } from '@/components/play-pause-icon';
 import { Text } from '@/components/ui/text';
 import { ART } from '@/data/art';
 import { formatTime } from '@/lib/format-time';
 import { BACK_SECONDS, FORWARD_SECONDS, seekTo, skip, togglePlay, usePlayer } from '@/lib/player';
-import { useColors } from '@/lib/theme';
 
+const WHITE = { color: '#FFFFFF' };
+const SOFT = { color: '#FFFFFFD9' };
+
+/** One page that never scrolls: the controls keep their size and the picture takes what is left. */
 export default function PlayerScreen() {
   const { track, position, duration, playing, loading, failed } = usePlayer();
+  const { top } = useSafeAreaInsets();
   const [dragging, setDragging] = useState<number | null>(null);
-  const colors = useColors();
   if (!track) return <Redirect href="/kavi-bana" />;
 
+  const art = ART[track.art ?? track.id];
   const shown = dragging ?? position;
-  const PlayIcon = playing ? Pause : Play;
 
   return (
-    <ScrollView contentContainerClassName="grow justify-between gap-6 px-6 pb-6 pt-2">
-      <Image
-        source={ART[track.art ?? track.id].image}
-        contentFit="cover"
-        contentPosition="top"
-        style={{
-          width: '100%',
-          maxWidth: 420,
-          aspectRatio: 1.3,
-          borderRadius: 20,
-          alignSelf: 'center',
-        }}
-      />
-
-      <View>
-        <Text variant="display">{track.title}</Text>
-        <Text className="text-muted-foreground">{track.theme}</Text>
-      </View>
-
-      <View>
-        <Slider
-          accessibilityLabel="වාදන ස්ථානය"
-          accessibilityValue={{ text: `${formatTime(shown)} / ${formatTime(duration)}` }}
-          style={{ height: 48, marginHorizontal: -12 }}
-          minimumValue={0}
-          maximumValue={duration}
-          value={position}
-          onValueChange={setDragging}
-          onSlidingComplete={(value) => {
-            seekTo(value);
-            setDragging(null);
-          }}
-          minimumTrackTintColor={colors.accent}
-          maximumTrackTintColor={colors['muted-foreground']}
-          thumbTintColor={colors.accent}
+    <View className="flex-1" style={{ backgroundColor: art.color }}>
+      <View className="flex-1 justify-between">
+        <Image
+          source={art.image}
+          contentFit="cover"
+          contentPosition="top"
+          style={StyleSheet.absoluteFill}
         />
-        <View className="flex-row justify-between">
-          <Text variant="label">{formatTime(shown)}</Text>
-          <Text variant="label">{formatTime(duration)}</Text>
+        <Shade color={art.color} />
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+          className="min-h-14 flex-row items-center gap-2 self-start rounded-full px-4 active:opacity-60"
+          style={{ marginTop: top + 8, marginLeft: 16, backgroundColor: '#00000080' }}>
+          <ArrowLeft size={24} color="#FFFFFF" />
+          <Text maxFontSizeMultiplier={1.3} className="font-sans-semibold" style={WHITE}>
+            ආපසු
+          </Text>
+        </Pressable>
+
+        <View className="px-6">
+          <Text
+            variant="display"
+            accessibilityRole="header"
+            numberOfLines={2}
+            adjustsFontSizeToFit
+            maxFontSizeMultiplier={1.3}
+            style={WHITE}>
+            {track.title}
+          </Text>
+          <Text
+            accessibilityLiveRegion="polite"
+            numberOfLines={2}
+            maxFontSizeMultiplier={1.3}
+            style={SOFT}>
+            {failed ? 'වාදනය කළ නොහැකි විය. අන්තර්ජාලය පරීක්ෂා කරන්න.' : track.theme}
+          </Text>
         </View>
       </View>
 
-      <View className="flex-row items-start justify-center gap-6">
-        <SkipButton icon={RotateCcw} seconds={-BACK_SECONDS} label="ආපසු" />
-        <View className="items-center gap-1">
+      <View className="gap-4 px-6 pb-4 pt-2">
+        <View>
+          <Slider
+            accessibilityLabel="වාදන ස්ථානය"
+            accessibilityValue={{ text: `${formatTime(shown)} / ${formatTime(duration)}` }}
+            style={{ height: 44, marginHorizontal: -12 }}
+            minimumValue={0}
+            maximumValue={duration}
+            value={position}
+            onValueChange={setDragging}
+            onSlidingComplete={(value) => {
+              seekTo(value);
+              setDragging(null);
+            }}
+            minimumTrackTintColor="#FFFFFF"
+            maximumTrackTintColor="#FFFFFF"
+            thumbTintColor="#FFFFFF"
+          />
+          <View className="flex-row justify-between">
+            <Text variant="label" maxFontSizeMultiplier={1.3} style={SOFT}>
+              {formatTime(shown)}
+            </Text>
+            <Text variant="label" maxFontSizeMultiplier={1.3} style={SOFT}>
+              {formatTime(duration)}
+            </Text>
+          </View>
+        </View>
+
+        <View className="flex-row items-center justify-center gap-6">
+          <SkipButton icon={RotateCcw} seconds={-BACK_SECONDS} label="ආපසු" />
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={playing ? 'නවත්වන්න' : 'අසන්න'}
+            accessibilityState={{ busy: loading }}
             onPress={togglePlay}
-            className="h-24 w-24 items-center justify-center rounded-full bg-primary active:opacity-80">
-            <PlayIcon
-              size={44}
-              color={colors['primary-foreground']}
-              fill={colors['primary-foreground']}
-            />
+            className="items-center justify-center rounded-full bg-white active:opacity-80"
+            style={{ width: 84, height: 84 }}>
+            {loading ? (
+              <ActivityIndicator size="large" color={art.color} />
+            ) : (
+              <PlayPauseIcon playing={playing} size={38} color={art.color} />
+            )}
           </Pressable>
-          <Text className="font-sans-semibold" importantForAccessibility="no">
-            {loading ? 'සූදානම් වෙමින්…' : playing ? 'නවත්වන්න' : 'අසන්න'}
-          </Text>
+          <SkipButton icon={RotateCw} seconds={FORWARD_SECONDS} label="ඉදිරියට" />
         </View>
-        <SkipButton icon={RotateCw} seconds={FORWARD_SECONDS} label="ඉදිරියට" />
+
+        <DownloadButton track={track} />
       </View>
+    </View>
+  );
+}
 
-      {failed && (
-        <Text accessibilityLiveRegion="polite" className="text-center">
-          වාදනය කළ නොහැකි විය. අන්තර්ජාලය පරීක්ෂා කර නැවත “අසන්න” ඔබන්න.
-        </Text>
-      )}
-
-      <DownloadButton track={track} />
-    </ScrollView>
+/** Melts the picture into the page colour, wherever the screen's shape happens to crop it. */
+function Shade({ color }: { color: string }) {
+  return (
+    <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
+      <Defs>
+        <LinearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+          <Stop offset="0.45" stopColor={color} stopOpacity="0" />
+          <Stop offset="0.8" stopColor={color} stopOpacity="0.8" />
+          <Stop offset="1" stopColor={color} stopOpacity="1" />
+        </LinearGradient>
+      </Defs>
+      <Rect width="100%" height="100%" fill="url(#shade)" />
+    </Svg>
   );
 }
 
@@ -109,17 +148,20 @@ function SkipButton({
   seconds: number;
   label: string;
 }) {
-  const colors = useColors();
   const amount = Math.abs(seconds);
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={`තත්පර ${amount} ${label}`}
       onPress={() => skip(seconds)}
-      className="min-h-24 w-24 items-center justify-center gap-1 rounded-2xl active:bg-secondary">
-      <Icon size={34} color={colors.foreground} />
-      <Text variant="label" className="text-center">
-        {`තත්. ${amount}`}
+      className="items-center justify-center rounded-full active:opacity-60"
+      style={{ width: 76, height: 76 }}>
+      <Icon size={58} strokeWidth={1.4} color="#FFFFFF" />
+      <Text
+        allowFontScaling={false}
+        className="font-sans-semibold"
+        style={{ ...WHITE, position: 'absolute', fontSize: 16, lineHeight: 22 }}>
+        {amount}
       </Text>
     </Pressable>
   );

@@ -64,5 +64,6 @@ function NavigationEffects() {
     if (url === '/gatha' || url === '/poya') router.navigate(url);
   }, [response]);
 
-  return <StatusBar style="auto" />;
+  // The player is dark in both themes, so its clock and battery icons are always white.
+  return <StatusBar style={pathname === '/player' ? 'light' : 'auto'} />;
 }

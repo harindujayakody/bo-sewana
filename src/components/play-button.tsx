@@ -1,12 +1,10 @@
-import Pause from 'lucide-react-native/icons/pause';
-import Play from 'lucide-react-native/icons/play';
-import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
 import { togglePlay, usePlayer } from '@/lib/player';
 import { useColors } from '@/lib/theme';
+
+import { PlayPauseIcon } from './play-pause-icon';
 
 const SIZE = 66;
 const STROKE = 4;
@@ -18,20 +16,6 @@ export function PlayButton() {
   const { playing, loading, position, duration } = usePlayer();
   const colors = useColors();
   const done = duration > 0 ? position / duration : 0;
-
-  const icon = {
-    size: 26,
-    color: colors['primary-foreground'],
-    fill: colors['primary-foreground'],
-  };
-
-  // One icon shrinks away as the other grows in.
-  const swap = useSharedValue(playing ? 1 : 0);
-  const playStyle = useAnimatedStyle(() => ({ transform: [{ scale: 1 - swap.get() }] }));
-  const pauseStyle = useAnimatedStyle(() => ({ transform: [{ scale: swap.get() }] }));
-  useEffect(() => {
-    swap.set(withTiming(playing ? 1 : 0, { duration: 220 }));
-  }, [swap, playing]);
 
   return (
     <Pressable
@@ -63,12 +47,7 @@ export function PlayButton() {
         />
       </Svg>
       <View className="h-[52px] w-[52px] items-center justify-center rounded-full bg-primary">
-        <Animated.View style={[{ position: 'absolute' }, playStyle]}>
-          <Play {...icon} />
-        </Animated.View>
-        <Animated.View style={[{ position: 'absolute' }, pauseStyle]}>
-          <Pause {...icon} />
-        </Animated.View>
+        <PlayPauseIcon playing={playing} size={26} color={colors['primary-foreground']} />
       </View>
     </Pressable>
   );
