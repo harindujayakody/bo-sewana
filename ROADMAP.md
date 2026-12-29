@@ -68,8 +68,9 @@ Update this file in every commit that moves a phase forward.
 
 ## 7. Play Store release
 
-- [x] Privacy, ads, terms, data deletion, contact, credits and about pages in the app
-- [ ] Put the same pages (`docs/`) on a public web address for Play Console
+- [x] Privacy, ads, terms, data deletion, contact, credits and about pages in the app, stored on the phone
+- [x] Privacy, terms and about in the side menu
+- [ ] Put the same pages (`docs/`) on our own site for Play Console
 - [ ] Contact email address
 - [ ] Real AdMob IDs and consent message
 - [ ] Play data-safety form

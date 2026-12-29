@@ -9,10 +9,17 @@ export default function DrawerLayout() {
     <Drawer
       drawerContent={({ navigation }) => <DrawerMenu close={() => navigation.closeDrawer()} />}
       screenOptions={{
-        // Drag from anywhere, with the page sliding along. The edge itself belongs to system Back.
-        drawerType: 'slide',
+        // Slides over the page, which stays put behind a dark backdrop. Tap the backdrop to close.
+        drawerType: 'front',
+        overlayColor: 'rgba(0, 0, 0, 0.65)',
+        // Drag from anywhere. The edge itself belongs to system Back.
         swipeEdgeWidth: width,
-        drawerStyle: { width: Math.min(width * 0.82, 340) },
+        drawerStyle: {
+          width: Math.min(width * 0.82, 340),
+          borderTopRightRadius: 24,
+          borderBottomRightRadius: 24,
+          overflow: 'hidden',
+        },
         headerShown: false,
       }}>
       <Drawer.Screen name="(tabs)" />
