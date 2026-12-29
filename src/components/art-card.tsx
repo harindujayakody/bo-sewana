@@ -1,17 +1,14 @@
 import { Image } from 'expo-image';
 import Play from 'lucide-react-native/icons/play';
 import { Children, type ReactNode } from 'react';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
-import type { Art } from '@/data/art';
-import { cn } from '@/lib/utils';
+import { type Art, pictureShape } from '@/data/art';
+import { useColors } from '@/lib/theme';
 
 import { Text } from './ui/text';
 
-// The shadow keeps large text readable where it reaches up into the picture.
-const TITLE = { color: '#FFFFFF', textShadowColor: '#000000B3', textShadowRadius: 8 };
-
-/** The card used across the app: a picture that fills it, dark at the foot for the title. */
+/** The card used across the app: a picture, with its title on the page below. */
 export function ArtCard({
   art,
   title,
@@ -26,40 +23,30 @@ export function ArtCard({
   audio?: boolean;
   onPress: () => void;
 }) {
+  const colors = useColors();
   return (
-    <Pressable
-      accessibilityRole="button"
-      android_ripple={{ color: '#FFFFFF40', foreground: true }}
-      onPress={onPress}
-      className="flex-1 justify-end overflow-hidden rounded-3xl"
-      style={{ backgroundColor: art.color }}>
+    <Pressable accessibilityRole="button" onPress={onPress} className="flex-1 active:opacity-70">
       <Image
         source={art.image}
-        contentFit="cover"
-        contentPosition="bottom"
-        style={art.cover ? { width: '100%', aspectRatio: 1 } : StyleSheet.absoluteFill}
+        contentPosition="top"
+        style={{
+          width: '100%',
+          aspectRatio: pictureShape(art),
+          borderRadius: 16,
+          backgroundColor: art.color,
+        }}
       />
-      {/* Leaves the picture clear. The title starts below it, and a longer one makes the card taller. */}
-      {!art.cover && <View style={{ aspectRatio: 1.35 }} />}
-      <View className={cn('px-4 pb-3', art.cover && 'flex-1 justify-between pt-3')}>
-        <Text variant="card" style={TITLE}>
-          {title}
-        </Text>
+      <View className="px-1 pb-3 pt-2">
+        <Text variant="card">{title}</Text>
         {note && (
-          <Text variant="label" className={cn(art.cover && 'pr-10')} style={{ color: '#FFFFFFD9' }}>
-            {note}
-          </Text>
+          <View className="flex-row items-center gap-2">
+            {audio && <Play size={14} color={colors.accent} fill={colors.accent} />}
+            <Text variant="label" className="flex-1 text-muted-foreground">
+              {note}
+            </Text>
+          </View>
         )}
       </View>
-      {audio && (
-        <View
-          className={cn(
-            'absolute right-3 h-9 w-9 items-center justify-center rounded-full bg-white',
-            art.cover ? 'bottom-3' : 'top-3'
-          )}>
-          <Play size={16} color={art.color} fill={art.color} />
-        </View>
-      )}
     </Pressable>
   );
 }

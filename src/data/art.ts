@@ -1,10 +1,13 @@
-// One picture for every gatha, track and book, and the dark colour at its foot, where the title goes.
+// One picture for every gatha, track and book, and the dark colour at its foot.
 export type Art = {
   image: number;
   color: string;
-  /** Has its title painted in, so it is shown whole, with nothing on top of it. */
+  /** Has its title painted in, so it is shown whole. */
   cover?: boolean;
 };
+
+/** Width over height. The others end in a plain dark foot, which is left out. */
+export const pictureShape = (art: Art) => (art.cover ? 1 : 1.2);
 
 export const ART: Record<string, Art> = {
   namaskaraya: { image: require('@/assets/art/namaskaraya.webp'), color: '#1A0826' },
