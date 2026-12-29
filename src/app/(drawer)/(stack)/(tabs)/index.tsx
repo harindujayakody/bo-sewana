@@ -10,14 +10,13 @@ import { SceneCard, type Scene } from '@/components/scene-card';
 import { Text } from '@/components/ui/text';
 import { BOOKS } from '@/data/books';
 import { ALL_GATHAS } from '@/data/gathas';
-import { TRACKS } from '@/data/kavi-bana';
+import { PIRITH, TRACKS } from '@/data/kavi-bana';
 import { PLACES } from '@/data/places';
 import { poyaArt } from '@/data/poya-art';
 import { WALLPAPERS } from '@/data/wallpapers';
 import { pickDaily } from '@/lib/daily';
 import { daysUntil, formatDay, upcomingPoya } from '@/lib/poya';
 import { useColors } from '@/lib/theme';
-import { useDailyGatha } from '@/lib/use-daily-gatha';
 import { useToday } from '@/lib/use-today';
 
 const GREETINGS = ['ඔබට තෙරුවන් සරණයි', 'ඔබට බුදු සරණයි'];
@@ -55,7 +54,6 @@ export default function HomeScreen() {
 /** Two columns. The weights in each add up to the same total, so both end level. */
 function useScenes(): Scene[][] {
   const today = useToday();
-  const gatha = useDailyGatha();
   const poya = upcomingPoya(today)[0];
   const art = poyaArt(poya);
   const days = poya && daysUntil(poya.date, today);
@@ -81,10 +79,10 @@ function useScenes(): Scene[][] {
       {
         image: require('@/assets/scenes/pirith.webp'),
         color: '#1E0A06',
-        title: 'අද ගාථාව',
-        note: gatha.title,
+        title: 'පිරිත්',
+        note: `හඬ පට ${PIRITH.length}`,
         weight: 0.83,
-        onPress: () => router.navigate('/gatha'),
+        onPress: () => router.navigate('/pirith'),
       },
       {
         image: require('@/assets/scenes/wallpapers.webp'),

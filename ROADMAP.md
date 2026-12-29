@@ -8,7 +8,7 @@ Update this file in every commit that moves a phase forward.
 |---|---|
 | 1. Foundation | Done |
 | 2. Gathas | Done, text needs a monk's check |
-| 3. Kavi bana audio | Player done, needs real recordings |
+| 3. Kavi bana and pirith audio | Player done, needs real recordings |
 | 4. Poya days | Done for Android |
 | 5. Map and wallpapers | Done for Android |
 | 6. Books | Done, stories need a monk's check |
@@ -41,14 +41,15 @@ Update this file in every commit that moves a phase forward.
 - [ ] A real recording for each gatha (all play one sample tone now)
 - [ ] Pali and meanings checked by a monk or Pali scholar
 
-## 3. Kavi bana audio
+## 3. Kavi bana and pirith audio
 
 - [x] Player with play, pause, skip and seek
+- [x] Pirith section with ten pirith, opened from the front page
 - [x] Carry on from where the listener stopped
 - [x] Mini-player above the bottom bar, with a close button
 - [x] Download for offline listening
 - [x] Background play and lock-screen controls
-- [ ] Replace the sample tones with licensed recordings
+- [ ] Replace the sample tones with licensed recordings, for kavi bana and pirith
 - [ ] Move recordings from this repo to proper file hosting
 
 ## 4. Poya days
