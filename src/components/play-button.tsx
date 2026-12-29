@@ -1,7 +1,8 @@
 import Pause from 'lucide-react-native/icons/pause';
 import Play from 'lucide-react-native/icons/play';
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { ZoomIn, ZoomOut } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
 import { togglePlay, usePlayer } from '@/lib/player';
@@ -16,8 +17,21 @@ const LENGTH = 2 * Math.PI * RADIUS;
 export function PlayButton() {
   const { playing, loading, position, duration } = usePlayer();
   const colors = useColors();
-  const Icon = playing ? Pause : Play;
   const done = duration > 0 ? position / duration : 0;
+
+  const icon = {
+    size: 26,
+    color: colors['primary-foreground'],
+    fill: colors['primary-foreground'],
+  };
+
+  // One icon shrinks away as the other grows in.
+  const swap = useSharedValue(playing ? 1 : 0);
+  const playStyle = useAnimatedStyle(() => ({ transform: [{ scale: 1 - swap.get() }] }));
+  const pauseStyle = useAnimatedStyle(() => ({ transform: [{ scale: swap.get() }] }));
+  useEffect(() => {
+    swap.set(withTiming(playing ? 1 : 0, { duration: 220 }));
+  }, [swap, playing]);
 
   return (
     <Pressable
@@ -49,17 +63,11 @@ export function PlayButton() {
         />
       </Svg>
       <View className="h-[52px] w-[52px] items-center justify-center rounded-full bg-primary">
-        {/* A new key swaps the icon: the old one shrinks away as the new one grows in. */}
-        <Animated.View
-          key={playing ? 'pause' : 'play'}
-          entering={ZoomIn.duration(220)}
-          exiting={ZoomOut.duration(160)}
-          style={{ position: 'absolute' }}>
-          <Icon
-            size={26}
-            color={colors['primary-foreground']}
-            fill={colors['primary-foreground']}
-          />
+        <Animated.View style={[{ position: 'absolute' }, playStyle]}>
+          <Play {...icon} />
+        </Animated.View>
+        <Animated.View style={[{ position: 'absolute' }, pauseStyle]}>
+          <Pause {...icon} />
         </Animated.View>
       </View>
     </Pressable>
