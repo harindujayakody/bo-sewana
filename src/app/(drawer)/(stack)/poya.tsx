@@ -1,10 +1,9 @@
 import { Image } from 'expo-image';
-import { ScrollView, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AdCard } from '@/components/ad-card';
 import { ReminderSwitch } from '@/components/reminder-switch';
 import { Text } from '@/components/ui/text';
-import { ART } from '@/data/art';
 import { daysUntil, formatPoyaDate, upcomingPoya } from '@/lib/poya';
 import { useToday } from '@/lib/use-today';
 
@@ -20,23 +19,26 @@ export default function PoyaScreen() {
     );
   }
 
-  const art = ART['home-poya'];
   const days = daysUntil(next.date, today);
   return (
     <ScrollView contentContainerClassName="px-4 pb-6 pt-2">
-      <View className="overflow-hidden rounded-2xl" style={{ backgroundColor: art.color }}>
-        <Image source={art.image} contentFit="cover" style={{ width: '100%', height: 180 }} />
+      <View
+        className="justify-end overflow-hidden rounded-3xl bg-secondary"
+        style={{ minHeight: 390 }}>
+        <Image
+          source={require('@/assets/scenes/poya.webp')}
+          contentFit="cover"
+          contentPosition="bottom"
+          style={StyleSheet.absoluteFill}
+        />
         <View className="px-6 pb-6">
-          <Text style={{ color: art.ink }}>{days === 0 ? 'අද පෝය දිනයයි' : 'ඊළඟ පෝය දිනය'}</Text>
-          <Text variant="display" style={{ color: art.ink }}>
+          <Text variant="display" style={{ color: '#FFFFFF' }}>
             {next.name} පෝය
           </Text>
-          <Text style={{ color: art.ink }}>{formatPoyaDate(next.date)}</Text>
-          {days > 0 && (
-            <Text variant="display" className="mt-2" style={{ color: '#FFC21A' }}>
-              {days === 1 ? 'හෙට' : `තව දින ${days}`}
-            </Text>
-          )}
+          <Text style={{ color: '#FFFFFF' }}>{formatPoyaDate(next.date)}</Text>
+          <Text variant="display" className="mt-2" style={{ color: '#FFC21A' }}>
+            {days === 0 ? 'අද පෝය දිනයයි' : days === 1 ? 'හෙට' : `තව දින ${days}`}
+          </Text>
         </View>
       </View>
 

@@ -10,7 +10,6 @@ import ShieldCheck from 'lucide-react-native/icons/shield-check';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ART } from '@/data/art';
 import { INFO_PAGES } from '@/data/info-pages';
 import { SECTIONS } from '@/lib/sections';
 import { useColors } from '@/lib/theme';
@@ -18,7 +17,7 @@ import { useColors } from '@/lib/theme';
 import { BoLeaf } from './bo-leaf';
 import { Text } from './ui/text';
 
-const BAND = ART['book-puja'].color;
+const BAND = '#A8121C';
 
 const PAGES = [
   { id: 'privacy', icon: ShieldCheck },

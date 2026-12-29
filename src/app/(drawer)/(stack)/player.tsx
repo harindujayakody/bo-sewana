@@ -30,6 +30,7 @@ export default function PlayerScreen() {
       <Image
         source={ART[track.id].image}
         contentFit="cover"
+        contentPosition="top"
         style={{
           width: '100%',
           maxWidth: 420,
