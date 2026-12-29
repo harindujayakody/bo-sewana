@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { AdCard } from '@/components/ad-card';
 import { ReminderSwitch } from '@/components/reminder-switch';
 import { Text } from '@/components/ui/text';
+import { poyaArt } from '@/data/poya-art';
 import { daysUntil, formatPoyaDate, upcomingPoya } from '@/lib/poya';
 import { useToday } from '@/lib/use-today';
 
@@ -19,14 +20,15 @@ export default function PoyaScreen() {
     );
   }
 
+  const art = poyaArt(next);
   const days = daysUntil(next.date, today);
   return (
     <ScrollView contentContainerClassName="px-4 pb-6 pt-2">
       <View
-        className="justify-end overflow-hidden rounded-3xl bg-secondary"
-        style={{ minHeight: 390 }}>
+        className="justify-end overflow-hidden rounded-3xl"
+        style={{ minHeight: 390, backgroundColor: art.color }}>
         <Image
-          source={require('@/assets/scenes/poya.webp')}
+          source={art.image}
           contentFit="cover"
           contentPosition="bottom"
           style={StyleSheet.absoluteFill}
@@ -36,7 +38,7 @@ export default function PoyaScreen() {
             {next.name} පෝය
           </Text>
           <Text style={{ color: '#FFFFFF' }}>{formatPoyaDate(next.date)}</Text>
-          <Text variant="display" className="mt-2" style={{ color: '#FFC21A' }}>
+          <Text variant="display" className="mt-2" style={{ color: art.tint }}>
             {days === 0 ? 'අද පෝය දිනයයි' : days === 1 ? 'හෙට' : `තව දින ${days}`}
           </Text>
         </View>
@@ -55,9 +57,24 @@ export default function PoyaScreen() {
             <View
               key={poya.date}
               accessible
-              className={`min-h-20 justify-center py-3 ${index > 0 ? 'border-t border-border' : ''}`}>
-              <Text className="font-sans-semibold">{poya.name} පෝය</Text>
-              <Text className="text-muted-foreground">{formatPoyaDate(poya.date)}</Text>
+              className={`min-h-20 flex-row items-center gap-4 py-3 ${index > 0 ? 'border-t border-border' : ''}`}>
+              <Image
+                source={poyaArt(poya).image}
+                contentFit="cover"
+                contentPosition="top"
+                style={{
+                  width: 104,
+                  height: 68,
+                  borderRadius: 14,
+                  backgroundColor: poyaArt(poya).color,
+                }}
+              />
+              <View className="flex-1">
+                <Text className="font-sans-semibold">{poya.name} පෝය</Text>
+                <Text variant="label" className="text-muted-foreground">
+                  {formatPoyaDate(poya.date)}
+                </Text>
+              </View>
             </View>
           ))}
         </View>
