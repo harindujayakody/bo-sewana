@@ -21,6 +21,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Splash screen, drawer, page transitions, home screen
 - [x] Bottom bar with four labelled tabs and a play button in the middle, on every page
 - [x] Front page as a masonry grid of eight scenes that fit one screen, with opening and press animations
+- [x] Gatha, kavi bana and book pictures redrawn to match the front page
 - [x] Cards and the play icon stay visible even if an animation does not run
 - [x] Full redesign: Vesak thorana look, card front page with a greeting, new icon and splash
 - [x] Daily gatha and 6.30 am reminder

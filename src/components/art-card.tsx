@@ -1,13 +1,13 @@
 import { Image } from 'expo-image';
 import Play from 'lucide-react-native/icons/play';
 import { Children, type ReactNode } from 'react';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Art } from '@/data/art';
 
 import { Text } from './ui/text';
 
-/** The card used across the app: a picture whose ground colour carries on behind the title. */
+/** The card used across the app: a picture that fills it, dark at the foot for the title. */
 export function ArtCard({
   art,
   title,
@@ -27,23 +27,28 @@ export function ArtCard({
       accessibilityRole="button"
       android_ripple={{ color: '#FFFFFF40', foreground: true }}
       onPress={onPress}
-      className="flex-1 overflow-hidden rounded-2xl"
+      className="flex-1 justify-end overflow-hidden rounded-3xl"
       style={{ backgroundColor: art.color }}>
-      <Image source={art.image} contentFit="cover" style={{ width: '100%', aspectRatio: 1.1 }} />
-      <View className="flex-1 px-3 pb-3 pt-2">
-        <Text variant="card" style={{ color: art.ink }}>
+      <Image
+        source={art.image}
+        contentFit="cover"
+        contentPosition="bottom"
+        style={StyleSheet.absoluteFill}
+      />
+      {/* Leaves the picture clear. The title starts below it, and a longer one makes the card taller. */}
+      <View style={{ aspectRatio: 1.35 }} />
+      <View className="px-4 pb-3">
+        <Text variant="card" style={{ color: '#FFFFFF' }}>
           {title}
         </Text>
         {note && (
-          <Text variant="label" style={{ color: art.ink }}>
+          <Text variant="label" style={{ color: '#FFFFFFD9' }}>
             {note}
           </Text>
         )}
       </View>
       {audio && (
-        <View
-          className="absolute right-2 top-2 h-9 w-9 items-center justify-center rounded-full"
-          style={{ backgroundColor: art.ink }}>
+        <View className="absolute right-3 top-3 h-9 w-9 items-center justify-center rounded-full bg-white">
           <Play size={16} color={art.color} fill={art.color} />
         </View>
       )}

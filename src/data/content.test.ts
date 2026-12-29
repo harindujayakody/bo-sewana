@@ -16,7 +16,7 @@ test('every gatha, track and book has its picture', () => {
   ];
   assert.ok(ids.length > ALL_GATHAS.length + 7);
   for (const id of ids) {
-    assert.ok(art.includes(`'${id}':`), id);
+    assert.match(art, new RegExp(`^  '?${id}'?: `, 'm'));
     assert.ok(existsSync(new URL(`../../assets/art/${id}.webp`, import.meta.url)), id);
   }
 });

@@ -26,8 +26,13 @@ export function GathaReader({ gatha }: { gatha: Gatha }) {
   return (
     <View className="flex-1">
       <ScrollView className="flex-1" contentContainerClassName="gap-7 px-4 pb-10 pt-2">
-        <View className="overflow-hidden rounded-2xl" style={{ backgroundColor: art.color }}>
-          <Image source={art.image} contentFit="cover" style={{ width: '100%', height: 190 }} />
+        <View className="overflow-hidden rounded-3xl" style={{ backgroundColor: art.color }}>
+          <Image
+            source={art.image}
+            contentFit="cover"
+            contentPosition={{ top: '22%', left: '50%' }}
+            style={{ width: '100%', height: 190 }}
+          />
         </View>
         <View className="gap-3 px-2">
           {gatha.lines.map((line, index) =>

@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
-import { FlatList, View } from 'react-native';
+import { FlatList, StyleSheet, View } from 'react-native';
 
 import { TextSizeBar } from '@/components/text-size-bar';
 import { Text } from '@/components/ui/text';
@@ -24,13 +24,20 @@ export default function BookScreen() {
         extraData={size.scale}
         contentContainerClassName="px-4 pb-10 pt-2"
         ListHeaderComponent={
-          <View className="overflow-hidden rounded-2xl" style={{ backgroundColor: art.color }}>
-            <Image source={art.image} contentFit="cover" style={{ width: '100%', height: 220 }} />
+          <View
+            className="justify-end overflow-hidden rounded-3xl"
+            style={{ backgroundColor: art.color, minHeight: 330 }}>
+            <Image
+              source={art.image}
+              contentFit="cover"
+              contentPosition="bottom"
+              style={StyleSheet.absoluteFill}
+            />
             <View className="px-5 pb-5">
-              <Text variant="display" style={{ color: art.ink }}>
+              <Text variant="display" style={{ color: '#FFFFFF' }}>
                 {book.title}
               </Text>
-              <Text style={{ color: art.ink }}>{book.about}</Text>
+              <Text style={{ color: '#FFFFFFD9' }}>{book.about}</Text>
             </View>
           </View>
         }

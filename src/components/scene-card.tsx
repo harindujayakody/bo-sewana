@@ -1,6 +1,6 @@
 import { Image } from 'expo-image';
 import { useEffect } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -60,7 +60,7 @@ export function SceneCard({
           source={image}
           contentFit="cover"
           contentPosition="bottom"
-          style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
+          style={StyleSheet.absoluteFill}
         />
         <View className="px-4 pb-3">
           <Text variant="card" numberOfLines={2} style={{ color: '#FFFFFF' }}>
