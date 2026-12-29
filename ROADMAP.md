@@ -9,8 +9,8 @@ Update this file in every commit that moves a phase forward.
 | 1. Foundation | Done |
 | 2. Gathas | Done, text needs a monk's check |
 | 3. Kavi bana audio | Player done, needs real recordings |
-| 4. Poya days | Next |
-| 5. Map and wallpapers | Planned |
+| 4. Poya days | Done for Android |
+| 5. Map and wallpapers | Next |
 | 6. Play Store release | Planned |
 | 7. iOS | Later |
 
@@ -43,9 +43,11 @@ Update this file in every commit that moves a phase forward.
 
 ## 4. Poya days
 
-- [ ] Official Poya dates and next-Poya screen
-- [ ] Reminder before each Poya day
-- [ ] Home-screen widget
+- [x] 2027 Poya dates and next-Poya screen
+- [x] Reminder the evening before each Poya day
+- [x] Home-screen widget for Android
+- [ ] Compare the dates with the printed gazette (2493/05)
+- [ ] Add 2028 dates once they are gazetted, before December 2027
 
 ## 5. Map and wallpapers
 

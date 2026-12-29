@@ -34,7 +34,14 @@ Ads stay off the reading screens.
 
 ## Notifications
 
-One daily local reminder at 6.30, turned on by the user in සැකසුම්. No server is needed.
+Two local reminders, turned on by the user: the daily gatha at 6.30 am, and 6 pm on the evening
+before each Poya day. No server is needed.
+
+## Poya days and widget
+
+Dates are in `src/data/poya.ts` and run to December 2027. Add each new year from its gazette and
+release an update before the list ends. The Android widget (`src/widgets/poya-widget.tsx`) redraws
+every hour through `plugins/with-widget-refresh.js`. After changing the widget, rebuild the app.
 
 ## Before release
 

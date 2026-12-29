@@ -15,6 +15,7 @@ import { LogBox, useColorScheme } from 'react-native';
 import { AnimatedSplash } from '@/components/animated-splash';
 import { AppHeader } from '@/components/app-header';
 import { reportError, trackScreen } from '@/lib/firebase';
+import { extendPoyaReminders } from '@/lib/reminders';
 import { NAV_THEME } from '@/lib/theme';
 
 // NativeWind 4 touches this deprecated component; the app does not use it. Remove after upgrading.
@@ -75,7 +76,12 @@ function NavigationEffects() {
   useEffect(() => trackScreen(pathname), [pathname]);
 
   useEffect(() => {
-    if (response?.notification.request.content.data?.url === '/gatha') router.navigate('/gatha');
+    extendPoyaReminders().catch(reportError);
+  }, []);
+
+  useEffect(() => {
+    const url = response?.notification.request.content.data?.url;
+    if (url === '/gatha' || url === '/poya') router.navigate(url);
   }, [response]);
 
   return null;

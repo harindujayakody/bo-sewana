@@ -44,6 +44,27 @@ const config: ExpoConfig = {
         microphonePermission: false,
       },
     ],
+    './plugins/with-widget-refresh',
+    [
+      'expo-widgets',
+      {
+        enableAndroid: true,
+        widgets: [
+          {
+            name: 'PoyaWidget',
+            displayName: 'ඊළඟ පෝය දිනය',
+            description: 'ඊළඟ පෝය දිනයට තව දින කීයද කියා පෙන්වයි',
+            android: {
+              targetCellWidth: 3,
+              targetCellHeight: 2,
+              // Any shorter and the large text would be cut off.
+              resizeMode: 'horizontal',
+              initialLayout: './src/widgets/poya-widget.tsx',
+            },
+          },
+        ],
+      },
+    ],
     [
       'react-native-google-mobile-ads',
       {
