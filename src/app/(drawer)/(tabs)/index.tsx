@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdCard } from '@/components/ad-card';
 import { ArtCard, CardGrid, SectionTitle } from '@/components/art-card';
-import { Text } from '@/components/ui/text';
+import { HeadingFontContext, Text } from '@/components/ui/text';
 import { ART } from '@/data/art';
 import { BOOKS } from '@/data/books';
 import { ALL_GATHAS } from '@/data/gathas';
@@ -25,45 +25,47 @@ const GREETINGS = ['ඔබට තෙරුවන් සරණයි', 'ඔබට
 
 export default function HomeScreen() {
   return (
-    <View className="flex-1 bg-background">
-      <Greeting />
-      <ScrollView contentContainerClassName="pb-10 pt-2.5">
-        <CardGrid>
-          <ArtCard
-            art={ART['home-gathas']}
-            title="ගාථා"
-            note={`ගාථා ${ALL_GATHAS.length}`}
-            audio
-            onPress={() => router.navigate('/gathas')}
-          />
-          <ArtCard
-            art={ART['home-kavi-bana']}
-            title="කවි බණ"
-            note={`හඬ පට ${TRACKS.length}`}
-            audio
-            onPress={() => router.navigate('/kavi-bana')}
-          />
-        </CardGrid>
-        <PoyaCard />
-        <CardGrid>
-          <ArtCard
-            art={ART['home-books']}
-            title="පොත්"
-            note={`පොත් ${BOOKS.length}`}
-            onPress={() => router.navigate('/books')}
-          />
-          <ArtCard
-            art={ART['home-places']}
-            title="පූජනීය ස්ථාන"
-            note={`ස්ථාන ${PLACES.length}`}
-            onPress={() => router.navigate('/places')}
-          />
-        </CardGrid>
-        <DailyRow />
-        <Wallpapers />
-        <AdCard />
-      </ScrollView>
-    </View>
+    <HeadingFontContext.Provider value="font-serif">
+      <View className="flex-1 bg-background">
+        <Greeting />
+        <ScrollView contentContainerClassName="pb-10 pt-2.5">
+          <CardGrid>
+            <ArtCard
+              art={ART['home-gathas']}
+              title="ගාථා"
+              note={`ගාථා ${ALL_GATHAS.length}`}
+              audio
+              onPress={() => router.navigate('/gathas')}
+            />
+            <ArtCard
+              art={ART['home-kavi-bana']}
+              title="කවි බණ"
+              note={`හඬ පට ${TRACKS.length}`}
+              audio
+              onPress={() => router.navigate('/kavi-bana')}
+            />
+          </CardGrid>
+          <PoyaCard />
+          <CardGrid>
+            <ArtCard
+              art={ART['home-books']}
+              title="පොත්"
+              note={`පොත් ${BOOKS.length}`}
+              onPress={() => router.navigate('/books')}
+            />
+            <ArtCard
+              art={ART['home-places']}
+              title="පූජනීය ස්ථාන"
+              note={`ස්ථාන ${PLACES.length}`}
+              onPress={() => router.navigate('/places')}
+            />
+          </CardGrid>
+          <DailyRow />
+          <Wallpapers />
+          <AdCard />
+        </ScrollView>
+      </View>
+    </HeadingFontContext.Provider>
   );
 }
 

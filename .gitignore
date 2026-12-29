@@ -48,3 +48,6 @@ GoogleService-Info.plist
 
 # Build output of local native modules
 /modules/*/android/build/
+
+# Firebase deploy cache
+.firebase/

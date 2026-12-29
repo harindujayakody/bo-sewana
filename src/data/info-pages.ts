@@ -207,7 +207,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: 'අකුරු සහ පින්තූර',
         text: [
-          'අකුරු: Noto Sans Sinhala (SIL Open Font License). සියලු චිත්‍ර මෙම යෙදුම සඳහා ඇඳ ඇත.',
+          'අකුරු: Noto Sans Sinhala සහ Noto Serif Sinhala (SIL Open Font License). සියලු චිත්‍ර මෙම යෙදුම සඳහා ඇඳ ඇත.',
         ],
       },
     ],

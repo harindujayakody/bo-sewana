@@ -54,13 +54,15 @@ that sets them; iOS does not allow this.
 
 Vesak thorana colours on plain white (or near-black) screens. Colours are in `src/lib/palette.json`,
 the shared card is `src/components/art-card.tsx`, and pictures are in `assets/art`, listed in
-`src/data/art.ts`. All were drawn for this app. Use only Noto Sans Sinhala: other bold Sinhala fonts
+`src/data/art.ts`. All were drawn for this app. Use only Noto Sans Sinhala, or Noto Serif Sinhala
+for the front page headings: other bold Sinhala fonts
 we tried drop the mark in "ෝ", which misspells words.
 
 ## Policy pages
 
 Texts are in `src/data/info-pages.ts` and shown in the app under සැකසුම්. `npm run pages` writes the
-same texts to `docs/` as web pages. Google Play needs a public link to `privacy.html`.
+same texts to `docs/` as web pages, and `firebase deploy --only hosting --project bo-sewana` publishes
+them to https://bosewana.web.app. Google Play's privacy link is https://bosewana.web.app/privacy.
 
 ## Before release
 

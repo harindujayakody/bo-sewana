@@ -17,6 +17,7 @@ module.exports = {
       fontFamily: {
         sans: ['NotoSansSinhala_400Regular'],
         'sans-semibold': ['NotoSansSinhala_600SemiBold'],
+        serif: ['NotoSerifSinhala_700Bold'],
         heading: ['NotoSansSinhala_800ExtraBold'],
       },
       // Keep Noto: Yaldevi, Gemunu Libre and Stick No Bills drop the mark in "ෝ", so "පෝය" is misspelled.

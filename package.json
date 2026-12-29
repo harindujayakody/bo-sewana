@@ -4,6 +4,7 @@
   "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/noto-sans-sinhala": "^0.4.2",
+    "@expo-google-fonts/noto-serif-sinhala": "^0.4.2",
     "@expo/ui": "~58.2.1",
     "@maplibre/maplibre-react-native": "^11.5.2",
     "@react-native-community/slider": "5.2.1",
