@@ -1,6 +1,15 @@
 import { ALL_GATHAS, type Gatha } from './gathas';
+import { PIRITH_LIST, type PirithId } from './pirith';
 
-export type Track = { id: string; title: string; theme: string; url: string; seconds: number };
+export type Track = {
+  id: string;
+  title: string;
+  theme: string;
+  url: string;
+  seconds: number;
+  /** Whose picture it uses, when it has none of its own. */
+  art?: string;
+};
 
 const SAMPLES = 'https://raw.githubusercontent.com/harindujayakody/bo-sewana/main/samples';
 
@@ -30,24 +39,16 @@ export const TRACKS: Track[] = [
 ];
 
 // shortcut: every pirith plays the same bell tone, until each has its own recording.
-export const PIRITH: Track[] = [
-  ['pirith-mangala', 'මංගල සූත්‍රය'],
-  ['pirith-ratana', 'රතන සූත්‍රය'],
-  ['pirith-metta', 'කරණීය මෙත්ත සූත්‍රය'],
-  ['pirith-dhajagga', 'ධජග්ග සූත්‍රය'],
-  ['pirith-bojjhanga', 'බොජ්ඣංග පිරිත'],
-  ['pirith-khandha', 'ඛන්ධ පිරිත'],
-  ['pirith-mora', 'මෝර පිරිත'],
-  ['pirith-angulimala', 'අංගුලිමාල පිරිත'],
-  ['pirith-atanatiya', 'ආටානාටිය පිරිත'],
-  ['pirith-jaya', 'ජය පිරිත'],
-].map(([id, title]) => ({
-  id,
-  title,
-  theme: 'පිරිත් · නියැදි හඬ',
-  url: `${SAMPLES}/sample-1.mp3`,
-  seconds: 150,
-}));
+export const pirithTracks = (ids: readonly PirithId[]): Track[] =>
+  ids.map((id) => ({
+    id,
+    ...PIRITH_LIST[id],
+    theme: 'පිරිත් · නියැදි හඬ',
+    url: `${SAMPLES}/sample-1.mp3`,
+    seconds: 150,
+  }));
+
+export const PIRITH = pirithTracks(Object.keys(PIRITH_LIST) as PirithId[]);
 
 // shortcut: every gatha plays the same bell tone, until each has its own recording.
 export const gathaTrack = ({ id, title }: Gatha): Track => ({

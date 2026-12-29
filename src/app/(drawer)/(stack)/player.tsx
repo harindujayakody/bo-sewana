@@ -28,7 +28,7 @@ export default function PlayerScreen() {
   return (
     <ScrollView contentContainerClassName="grow justify-between gap-6 px-6 pb-6 pt-2">
       <Image
-        source={ART[track.id].image}
+        source={ART[track.art ?? track.id].image}
         contentFit="cover"
         contentPosition="top"
         style={{
