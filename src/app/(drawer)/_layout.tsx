@@ -1,7 +1,6 @@
 import { Drawer } from 'expo-router/drawer';
 import { useWindowDimensions } from 'react-native';
 
-import { AppHeader } from '@/components/app-header';
 import { DrawerMenu } from '@/components/drawer-menu';
 
 export default function DrawerLayout() {
@@ -14,11 +13,9 @@ export default function DrawerLayout() {
         drawerType: 'slide',
         swipeEdgeWidth: width,
         drawerStyle: { width: Math.min(width * 0.82, 340) },
-        header: ({ navigation }) => (
-          <AppHeader title="බෝ සෙවන" action="menu" onPress={() => navigation.openDrawer()} />
-        ),
+        headerShown: false,
       }}>
-      <Drawer.Screen name="index" />
+      <Drawer.Screen name="(tabs)" />
     </Drawer>
   );
 }

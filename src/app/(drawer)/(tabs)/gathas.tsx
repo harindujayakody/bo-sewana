@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/ui/text';
 import { GATHA_GROUPS } from '@/data/gathas';
@@ -9,10 +8,9 @@ import { useColors } from '@/lib/theme';
 
 export default function GathasScreen() {
   const colors = useColors();
-  const { bottom } = useSafeAreaInsets();
 
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: bottom + 24 }}>
+    <ScrollView contentContainerClassName="pb-6">
       {GATHA_GROUPS.map((group) => (
         <View key={group.title} className="px-4 pt-6">
           <Text

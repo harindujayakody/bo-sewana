@@ -55,10 +55,7 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
         <Stack.Screen name="gatha" options={{ title: 'අද දවසේ ගාථාව' }} />
-        <Stack.Screen name="gathas" options={{ title: 'ගාථා' }} />
-        <Stack.Screen name="kavi-bana" options={{ title: 'කවි බණ' }} />
         <Stack.Screen name="player" options={{ title: 'කවි බණ' }} />
-        <Stack.Screen name="poya" options={{ title: 'පෝය දින' }} />
         <Stack.Screen name="places" options={{ title: 'පූජනීය ස්ථාන' }} />
         <Stack.Screen name="wallpapers" options={{ title: 'බිතුපත්' }} />
         <Stack.Screen name="settings" options={{ title: 'සැකසුම්' }} />

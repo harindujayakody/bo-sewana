@@ -34,7 +34,7 @@ export function DrawerMenu({ close }: { close: () => void }) {
       <ScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
         className="px-3 pt-3">
-        <Item icon={House} label="මුල් පිටුව" onPress={close} />
+        <Item icon={House} label="මුල් පිටුව" onPress={() => open('/')} />
         <Item icon={BookOpen} label="අද දවසේ ගාථාව" onPress={() => open('/gatha')} />
         {SECTIONS.map(({ href, icon, label }) => (
           <Item key={label} icon={icon} label={label} onPress={() => open(href)} />

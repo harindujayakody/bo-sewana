@@ -1,5 +1,4 @@
 import { ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ReminderSwitch } from '@/components/reminder-switch';
 import { Text } from '@/components/ui/text';
@@ -8,7 +7,6 @@ import { useToday } from '@/lib/use-today';
 
 export default function PoyaScreen() {
   const today = useToday();
-  const { bottom } = useSafeAreaInsets();
   const [next, ...later] = upcomingPoya(today);
 
   if (!next) {
@@ -21,9 +19,11 @@ export default function PoyaScreen() {
 
   const days = daysUntil(next.date, today);
   return (
-    <ScrollView contentContainerClassName="px-4 pt-2" contentContainerStyle={{ paddingBottom: bottom + 24 }}>
+    <ScrollView contentContainerClassName="px-4 pb-6 pt-2">
       <View className="rounded-2xl bg-primary px-6 py-6">
-        <Text className="text-primary-foreground">{days === 0 ? 'අද පෝය දිනයයි' : 'ඊළඟ පෝය දිනය'}</Text>
+        <Text className="text-primary-foreground">
+          {days === 0 ? 'අද පෝය දිනයයි' : 'ඊළඟ පෝය දිනය'}
+        </Text>
         <Text variant="display" className="mt-1 text-primary-foreground">
           {next.name} පෝය
         </Text>

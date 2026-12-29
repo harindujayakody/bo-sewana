@@ -1,11 +1,9 @@
 import { router } from 'expo-router';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { Pressable, ScrollView, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '@/components/ad-banner';
 import { BoLeaf } from '@/components/bo-leaf';
-import { MiniPlayer } from '@/components/mini-player';
 import { Text } from '@/components/ui/text';
 import { usePlayer } from '@/lib/player';
 import { SECTIONS } from '@/lib/sections';
@@ -15,12 +13,11 @@ import { useDailyGatha } from '@/lib/use-daily-gatha';
 export default function HomeScreen() {
   const gatha = useDailyGatha();
   const colors = useColors();
-  const { bottom } = useSafeAreaInsets();
   const { track } = usePlayer();
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingBottom: bottom }}>
-      <ScrollView contentContainerClassName="px-4 pb-6 pt-2">
+    <ScrollView className="bg-background" contentContainerClassName="pb-12 pt-2">
+      <View className="px-4">
         <Pressable
           accessibilityRole="button"
           onPress={() => router.navigate('/gatha')}
@@ -65,9 +62,9 @@ export default function HomeScreen() {
             </Pressable>
           ))}
         </View>
-      </ScrollView>
-      {/* Never both: an ad beside the play button invites accidental taps. */}
-      {track ? <MiniPlayer /> : <AdBanner />}
-    </View>
+      </View>
+      {/* Clear of the bottom bar, and never with the mini-player: both invite accidental taps. */}
+      {!track && <AdBanner />}
+    </ScrollView>
   );
 }

@@ -18,6 +18,7 @@ Update this file in every commit that moves a phase forward.
 
 - [x] Expo app, theme, Sinhala fonts, light and dark mode
 - [x] Splash screen, drawer, page transitions, home screen
+- [x] Bottom bar with four labelled tabs
 - [x] Daily gatha and 6.30 am reminder
 - [x] AdMob test banner
 - [x] Firebase Analytics and Crashlytics added
@@ -35,7 +36,7 @@ Update this file in every commit that moves a phase forward.
 
 - [x] Player with play, pause, skip and seek
 - [x] Carry on from where the listener stopped
-- [x] Mini-player on the home and kavi bana screens
+- [x] Mini-player above the bottom bar
 - [x] Download for offline listening
 - [x] Background play and lock-screen controls
 - [ ] Replace the sample tones with licensed recordings
