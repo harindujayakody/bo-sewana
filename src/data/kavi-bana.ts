@@ -1,5 +1,5 @@
 import { ALL_GATHAS, type Gatha } from './gathas';
-import { PIRITH_LIST, type PirithId } from './pirith';
+import { PIRITH_LIST, type Pirith, type PirithId } from './pirith';
 
 export type Track = {
   id: string;
@@ -38,15 +38,22 @@ export const TRACKS: Track[] = [
   },
 ];
 
-// shortcut: every pirith plays the same bell tone, until each has its own recording.
+// shortcut: R2's test address, which Cloudflare limits. Move to a custom domain before release.
+const RECORDINGS = 'https://pub-bb82bec40ee04a9a86a1a7c9d8d5120a.r2.dev/pirith';
+
 export const pirithTracks = (ids: readonly PirithId[]): Track[] =>
-  ids.map((id) => ({
-    id,
-    ...PIRITH_LIST[id],
-    theme: 'පිරිත් · නියැදි හඬ',
-    url: `${SAMPLES}/sample-1.mp3`,
-    seconds: 150,
-  }));
+  ids.map((id) => {
+    const pirith: Pirith = PIRITH_LIST[id];
+    return pirith.seconds
+      ? { id, ...pirith, theme: 'පිරිත්', url: `${RECORDINGS}/${id}.m4a`, seconds: pirith.seconds }
+      : {
+          id,
+          ...pirith,
+          theme: 'පිරිත් · නියැදි හඬ',
+          url: `${SAMPLES}/sample-1.mp3`,
+          seconds: 150,
+        };
+  });
 
 export const PIRITH = pirithTracks(Object.keys(PIRITH_LIST) as PirithId[]);
 

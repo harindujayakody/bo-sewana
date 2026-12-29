@@ -6,17 +6,20 @@ import { reportError } from './firebase';
 import { createStore } from './store';
 
 type Download =
-  | { status: 'downloading'; progress: number }
-  | { status: 'done' }
-  | { status: 'failed' };
+  { status: 'downloading'; progress: number } | { status: 'done' } | { status: 'failed' };
 
 const folder = new Directory(Paths.document, 'kavi-bana');
-const fileFor = (track: Track) => new File(folder, `${track.id}.mp3`);
+// Keeps the file type, so a downloaded sample tone is never taken for the real recording.
+const fileFor = (track: Track) =>
+  new File(folder, `${track.id}${track.url.slice(track.url.lastIndexOf('.'))}`);
 const tasks = new Map<string, DownloadTask>();
 
 const store = createStore<Record<string, Download | undefined>>(
   Object.fromEntries(
-    ALL_TRACKS.filter((track) => fileFor(track).exists).map((track) => [track.id, { status: 'done' }])
+    ALL_TRACKS.filter((track) => fileFor(track).exists).map((track) => [
+      track.id,
+      { status: 'done' },
+    ])
   )
 );
 
