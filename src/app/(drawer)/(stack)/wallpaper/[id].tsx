@@ -3,14 +3,13 @@ import { Image } from 'expo-image';
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
 import { WALLPAPERS } from '@/data/wallpapers';
 import { reportError } from '@/lib/firebase';
 
-import wallpaperModule from '../../../modules/wallpaper';
+import wallpaperModule from '../../../../../modules/wallpaper';
 
 const MESSAGES = {
   home: 'මුල් තිරයට යෙදුවා.',
@@ -21,7 +20,6 @@ const MESSAGES = {
 
 export default function WallpaperScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { bottom } = useSafeAreaInsets();
   const [message, setMessage] = useState<keyof typeof MESSAGES | null>(null);
   const wallpaper = WALLPAPERS.find((item) => item.id === id);
   if (!wallpaper) return <Redirect href="/wallpapers" />;
@@ -45,7 +43,7 @@ export default function WallpaperScreen() {
       <Stack.Screen options={{ title: wallpaper.title }} />
       <Image source={wallpaper.image} contentFit="cover" style={{ flex: 1 }} />
       {wallpaperModule && (
-        <View className="gap-3 bg-card px-6 pt-4" style={{ paddingBottom: bottom + 12 }}>
+        <View className="gap-3 bg-card px-6 py-4">
           <Text accessibilityLiveRegion="polite">
             {message ? MESSAGES[message] : 'පින්තූරය යොදන්නේ කොතැනටද?'}
           </Text>

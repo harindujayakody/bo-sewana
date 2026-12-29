@@ -1,0 +1,35 @@
+import { Stack } from 'expo-router';
+import { View } from 'react-native';
+
+import { AppHeader } from '@/components/app-header';
+import { BottomBar } from '@/components/bottom-bar';
+
+// Keeps home underneath any page opened from a link, so Back always leads there.
+export const unstable_settings = { anchor: '(tabs)' };
+
+/** Every page of the app. They move above the bottom bar, which stays where it is. */
+export default function StackLayout() {
+  return (
+    <View className="flex-1">
+      <View className="flex-1 overflow-hidden">
+        <Stack
+          screenOptions={{
+            // The one place that sets page transitions for the whole app.
+            animation: 'ios_from_right',
+            header: ({ navigation, options }) => (
+              <AppHeader title={options.title ?? ''} action="back" onPress={navigation.goBack} />
+            ),
+          }}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="gatha" options={{ title: 'අද දවසේ ගාථාව' }} />
+          <Stack.Screen name="player" options={{ title: 'හඬ වාදකය' }} />
+          <Stack.Screen name="poya" options={{ title: 'පෝය දින' }} />
+          <Stack.Screen name="places" options={{ title: 'පූජනීය ස්ථාන' }} />
+          <Stack.Screen name="wallpapers" options={{ title: 'බිතුපත්' }} />
+          <Stack.Screen name="settings" options={{ title: 'සැකසුම්' }} />
+        </Stack>
+      </View>
+      <BottomBar />
+    </View>
+  );
+}

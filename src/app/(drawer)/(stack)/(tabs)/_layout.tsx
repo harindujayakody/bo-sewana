@@ -2,12 +2,12 @@ import { Tabs } from 'expo-router';
 import { DrawerActions } from 'expo-router/react-navigation';
 
 import { AppHeader } from '@/components/app-header';
-import { TabBar } from '@/components/tab-bar';
 
 export default function TabsLayout() {
   return (
     <Tabs
-      tabBar={(props) => <TabBar {...props} />}
+      // The bottom bar belongs to the whole app, not only to these pages.
+      tabBar={() => null}
       screenOptions={{
         // Pages slide a little towards the tab that was tapped.
         animation: 'shift',
