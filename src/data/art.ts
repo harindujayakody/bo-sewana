@@ -1,6 +1,10 @@
 // One picture for every gatha, track and book, and the dark colour at its foot, where the title goes.
-// All drawn for this app, so no licence is needed.
-export type Art = { image: number; color: string };
+export type Art = {
+  image: number;
+  color: string;
+  /** Has its title painted in, so it is shown whole, with nothing on top of it. */
+  cover?: boolean;
+};
 
 export const ART: Record<string, Art> = {
   namaskaraya: { image: require('@/assets/art/namaskaraya.webp'), color: '#1A0826' },
@@ -60,5 +64,15 @@ export const ART: Record<string, Art> = {
   'pirith-maha-jayamangala': {
     image: require('@/assets/art/pirith-maha-jayamangala.webp'),
     color: '#231008',
+  },
+  'kavi-yali-wadinna': {
+    image: require('@/assets/art/kavi-yali-wadinna.webp'),
+    color: '#130A2E',
+    cover: true,
+  },
+  'kavi-yashodhara': {
+    image: require('@/assets/art/kavi-yashodhara.webp'),
+    color: '#1C0D12',
+    cover: true,
   },
 };

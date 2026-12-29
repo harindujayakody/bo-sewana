@@ -6,7 +6,7 @@ import ArrowLeft from 'lucide-react-native/icons/arrow-left';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import RotateCw from 'lucide-react-native/icons/rotate-cw';
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -24,22 +24,28 @@ const SOFT = { color: '#FFFFFFD9' };
 export default function PlayerScreen() {
   const { track, position, duration, playing, loading, failed } = usePlayer();
   const { top } = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const [dragging, setDragging] = useState<number | null>(null);
   if (!track) return <Redirect href="/kavi-bana" />;
 
   const art = ART[track.art ?? track.id];
   const shown = dragging ?? position;
+  const short = height < 700;
 
   return (
     <View className="flex-1" style={{ backgroundColor: art.color }}>
       <View className="flex-1 justify-between">
-        <Image
-          source={art.image}
-          contentFit="cover"
-          contentPosition="top"
-          style={StyleSheet.absoluteFill}
-        />
-        <Shade color={art.color} />
+        {!art.cover && (
+          <>
+            <Image
+              source={art.image}
+              contentFit="cover"
+              contentPosition="top"
+              style={StyleSheet.absoluteFill}
+            />
+            <Shade color={art.color} />
+          </>
+        )}
         <Pressable
           accessibilityRole="button"
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
@@ -50,6 +56,19 @@ export default function PlayerScreen() {
             ආපසු
           </Text>
         </Pressable>
+
+        {art.cover && (
+          <View
+            pointerEvents="none"
+            className="flex-1 items-center justify-center px-6 py-4"
+            // On short screens it sits beside the back button, to be as large as it can.
+            style={short && { marginTop: -56, alignItems: 'flex-end' }}>
+            <Image
+              source={art.image}
+              style={{ aspectRatio: 1, maxWidth: '100%', height: '100%', borderRadius: 24 }}
+            />
+          </View>
+        )}
 
         <View className="px-6">
           <Text

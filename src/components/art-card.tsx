@@ -4,6 +4,7 @@ import { Children, type ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import type { Art } from '@/data/art';
+import { cn } from '@/lib/utils';
 
 import { Text } from './ui/text';
 
@@ -36,22 +37,26 @@ export function ArtCard({
         source={art.image}
         contentFit="cover"
         contentPosition="bottom"
-        style={StyleSheet.absoluteFill}
+        style={art.cover ? { width: '100%', aspectRatio: 1 } : StyleSheet.absoluteFill}
       />
       {/* Leaves the picture clear. The title starts below it, and a longer one makes the card taller. */}
-      <View style={{ aspectRatio: 1.35 }} />
-      <View className="px-4 pb-3">
+      {!art.cover && <View style={{ aspectRatio: 1.35 }} />}
+      <View className={cn('px-4 pb-3', art.cover && 'flex-1 justify-between pt-3')}>
         <Text variant="card" style={TITLE}>
           {title}
         </Text>
         {note && (
-          <Text variant="label" style={{ color: '#FFFFFFD9' }}>
+          <Text variant="label" className={cn(art.cover && 'pr-10')} style={{ color: '#FFFFFFD9' }}>
             {note}
           </Text>
         )}
       </View>
       {audio && (
-        <View className="absolute right-3 top-3 h-9 w-9 items-center justify-center rounded-full bg-white">
+        <View
+          className={cn(
+            'absolute right-3 h-9 w-9 items-center justify-center rounded-full bg-white',
+            art.cover ? 'bottom-3' : 'top-3'
+          )}>
           <Play size={16} color={art.color} fill={art.color} />
         </View>
       )}
