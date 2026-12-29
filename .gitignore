@@ -51,3 +51,7 @@ GoogleService-Info.plist
 
 # Firebase deploy cache
 .firebase/
+
+# Original artwork stays on this computer. The app uses the compressed copies in assets/scenes
+/assets/*.zip
+/assets/Home-Card-Artwork/

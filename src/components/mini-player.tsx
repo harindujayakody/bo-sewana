@@ -34,6 +34,12 @@ export function MiniPlayer() {
           <Text variant="label" numberOfLines={1} className="text-muted-foreground">
             {loading ? 'සූදානම් වෙමින්…' : `${formatTime(position)} / ${formatTime(duration)}`}
           </Text>
+          <View className="mt-1 h-1 overflow-hidden rounded-full bg-border">
+            <View
+              className="h-1 bg-primary"
+              style={{ width: `${duration > 0 ? (position / duration) * 100 : 0}%` }}
+            />
+          </View>
         </View>
       </Pressable>
       <Pressable
