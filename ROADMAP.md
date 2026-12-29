@@ -21,6 +21,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Splash screen, drawer, page transitions, home screen
 - [x] Bottom bar with four labelled tabs and a play button in the middle, on every page
 - [x] Front page as a masonry grid of eight scenes that fit one screen, with opening and press animations
+- [x] A picture for each Poya on the front page and Poya page, changing by date
 - [x] Supplied artwork on the front page, compressed from 12 MB to 0.2 MB
 - [x] Gatha, kavi bana and book pictures redrawn to match the front page
 - [x] Cards and the play icon stay visible even if an animation does not run

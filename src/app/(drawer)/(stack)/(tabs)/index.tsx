@@ -12,6 +12,7 @@ import { BOOKS } from '@/data/books';
 import { ALL_GATHAS } from '@/data/gathas';
 import { TRACKS } from '@/data/kavi-bana';
 import { PLACES } from '@/data/places';
+import { poyaArt } from '@/data/poya-art';
 import { WALLPAPERS } from '@/data/wallpapers';
 import { pickDaily } from '@/lib/daily';
 import { daysUntil, formatDay, upcomingPoya } from '@/lib/poya';
@@ -56,6 +57,7 @@ function useScenes(): Scene[][] {
   const today = useToday();
   const gatha = useDailyGatha();
   const poya = upcomingPoya(today)[0];
+  const art = poyaArt(poya);
   const days = poya && daysUntil(poya.date, today);
 
   return [
@@ -103,8 +105,8 @@ function useScenes(): Scene[][] {
         onPress: () => router.navigate('/kavi-bana'),
       },
       {
-        image: require('@/assets/scenes/poya.webp'),
-        color: '#000225',
+        image: art.image,
+        color: art.color,
         title: poya ? `${poya.name} පෝය` : 'පෝය දින',
         note: !poya ? 'දින දර්ශනය' : days === 0 ? 'අද' : days === 1 ? 'හෙට' : `තව දින ${days}`,
         weight: 1.04,
