@@ -51,7 +51,7 @@ export default function HomeScreen() {
   );
 }
 
-/** Two columns. The weights in each add up to the same total and never line up across the gap. */
+/** Two columns. The weights in each add up to the same total, so both end level. */
 function useScenes(): Scene[][] {
   const today = useToday();
   const gatha = useDailyGatha();
@@ -62,60 +62,69 @@ function useScenes(): Scene[][] {
     [
       {
         image: require('@/assets/scenes/gathas.webp'),
+        color: '#140A29',
         title: 'ගාථා',
         note: `ගාථා ${ALL_GATHAS.length}`,
-        weight: 1.4,
+        weight: 1.48,
         onPress: () => router.navigate('/gathas'),
       },
       {
         image: require('@/assets/scenes/books.webp'),
+        color: '#001B21',
         title: 'පොත්',
         note: `පොත් ${BOOKS.length}`,
-        weight: 0.95,
+        weight: 0.9,
         onPress: () => router.navigate('/books'),
       },
       {
-        image: require('@/assets/scenes/daily.webp'),
+        image: require('@/assets/scenes/pirith.webp'),
+        color: '#1E0A06',
         title: 'අද ගාථාව',
         note: gatha.title,
-        weight: 1.05,
+        weight: 0.83,
         onPress: () => router.navigate('/gatha'),
       },
       {
         image: require('@/assets/scenes/wallpapers.webp'),
+        color: '#022011',
         title: 'බිතුපත්',
         note: `පින්තූර ${WALLPAPERS.length}`,
-        weight: 0.7,
+        weight: 0.79,
         onPress: () => router.navigate('/wallpapers'),
       },
     ],
     [
       {
         image: require('@/assets/scenes/kavi-bana.webp'),
+        color: '#300105',
         title: 'කවි බණ',
         note: `හඬ පට ${TRACKS.length}`,
-        weight: 0.95,
+        weight: 0.91,
         onPress: () => router.navigate('/kavi-bana'),
       },
       {
         image: require('@/assets/scenes/poya.webp'),
+        color: '#000225',
         title: poya ? `${poya.name} පෝය` : 'පෝය දින',
         note: !poya ? 'දින දර්ශනය' : days === 0 ? 'අද' : days === 1 ? 'හෙට' : `තව දින ${days}`,
-        weight: 0.95,
+        weight: 1.04,
         onPress: () => router.navigate('/poya'),
       },
       {
         image: require('@/assets/scenes/places.webp'),
+        color: '#12230D',
         title: 'පූජනීය ස්ථාන',
         note: `ස්ථාන ${PLACES.length}`,
-        weight: 1.35,
+        weight: 1.26,
         onPress: () => router.navigate('/places'),
       },
       {
         image: require('@/assets/scenes/video.webp'),
+        color: '#0E0E2F',
         title: 'වීඩියෝ',
         note: 'ළඟදීම',
-        weight: 0.85,
+        video: true,
+        weight: 0.79,
       },
     ],
   ];

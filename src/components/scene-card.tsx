@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import Play from 'lucide-react-native/icons/play';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
@@ -17,10 +18,14 @@ const PRESS = { damping: 18, stiffness: 320 };
 
 export type Scene = {
   image: number;
+  /** The shade at the foot of the picture, shown until it loads. */
+  color: string;
   title: string;
   note: string;
   /** Share of the column's height. */
   weight: number;
+  /** Draws a play button over the picture. */
+  video?: boolean;
   /** Without it the card is shown but cannot be opened. */
   onPress?: () => void;
 };
@@ -28,9 +33,11 @@ export type Scene = {
 /** A front page card. The picture fills it, and is painted dark at the foot so the title is clear. */
 export function SceneCard({
   image,
+  color,
   title,
   note,
   weight,
+  video,
   onPress,
   order,
 }: Scene & { order: number }) {
@@ -55,13 +62,21 @@ export function SceneCard({
         onPress={onPress}
         onPressIn={() => scale.set(withSpring(0.96, PRESS))}
         onPressOut={() => scale.set(withSpring(1, PRESS))}
-        className="flex-1 justify-end overflow-hidden rounded-3xl bg-secondary">
+        className="flex-1 justify-end overflow-hidden rounded-3xl"
+        style={{ backgroundColor: color }}>
         <Image
           source={image}
           contentFit="cover"
           contentPosition="bottom"
           style={StyleSheet.absoluteFill}
         />
+        {video && (
+          <View className="absolute inset-x-0 top-3 items-center">
+            <View className="h-11 w-11 items-center justify-center rounded-full bg-white">
+              <Play size={18} color={color} fill={color} />
+            </View>
+          </View>
+        )}
         <View className="px-4 pb-3">
           <Text variant="card" numberOfLines={2} style={{ color: '#FFFFFF' }}>
             {title}
