@@ -22,6 +22,7 @@ export default function StackLayout() {
           }}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="gatha" options={{ title: 'අද දවසේ ගාථාව' }} />
+          <Stack.Screen name="pirith" options={{ title: 'පිරිත්' }} />
           <Stack.Screen name="player" options={{ title: 'හඬ වාදකය' }} />
           <Stack.Screen name="poya" options={{ title: 'පෝය දින' }} />
           <Stack.Screen name="places" options={{ title: 'පූජනීය ස්ථාන' }} />

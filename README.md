@@ -52,9 +52,10 @@ that sets them; iOS does not allow this.
 
 ## Design
 
-Vesak thorana colours on plain white (or near-black) screens. Colours are in `src/lib/palette.json`,
-the shared card is `src/components/art-card.tsx`, and pictures are in `assets/art`, listed in
-`src/data/art.ts`. All were drawn for this app. Headings use Noto Serif Sinhala and the
+Lit pictures on plain white (or near-black) screens. Colours are in `src/lib/palette.json` and the
+shared card is `src/components/art-card.tsx`. Pictures for gathas, audio and books are in `assets/art`,
+listed in `src/data/art.ts`. Front page and Poya pictures are in `assets/scenes`, compressed from
+the supplied artwork. Headings use Noto Serif Sinhala and the
 rest Noto Sans Sinhala: other bold Sinhala fonts
 we tried drop the mark in "ෝ", which misspells words.
 

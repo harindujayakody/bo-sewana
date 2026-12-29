@@ -29,6 +29,8 @@ export default function PoyaScreen() {
         style={{ minHeight: 390, backgroundColor: art.color }}>
         <Image
           source={art.image}
+          // Clears the last Poya's picture at once when the day changes.
+          recyclingKey={next.date}
           contentFit="cover"
           contentPosition="bottom"
           style={StyleSheet.absoluteFill}
