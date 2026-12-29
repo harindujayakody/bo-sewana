@@ -2,7 +2,6 @@ import '@/global.css';
 
 import { NotoSansSinhala_400Regular } from '@expo-google-fonts/noto-sans-sinhala/400Regular';
 import { NotoSansSinhala_600SemiBold } from '@expo-google-fonts/noto-sans-sinhala/600SemiBold';
-import { NotoSansSinhala_800ExtraBold } from '@expo-google-fonts/noto-sans-sinhala/800ExtraBold';
 import { NotoSerifSinhala_700Bold } from '@expo-google-fonts/noto-serif-sinhala/700Bold';
 import { useFonts } from 'expo-font';
 import { useLastNotificationResponse } from 'expo-notifications';
@@ -32,7 +31,6 @@ export default function RootLayout() {
   const [loaded, fontError] = useFonts({
     NotoSansSinhala_400Regular,
     NotoSansSinhala_600SemiBold,
-    NotoSansSinhala_800ExtraBold,
     NotoSerifSinhala_700Bold,
   });
   // If fonts fail, carry on with the phone's own Sinhala font.

@@ -20,21 +20,11 @@ const textVariants = cva('font-sans text-foreground', {
 /** Lets a container such as Button colour the text inside it. */
 export const TextClassContext = createContext<string | undefined>(undefined);
 
-/** Sets the heading font for the card, title and display text inside it. */
-export const HeadingFontContext = createContext<string | undefined>(undefined);
-
 export function Text({
   className,
   variant,
   ...props
 }: TextProps & VariantProps<typeof textVariants>) {
   const inherited = useContext(TextClassContext);
-  const headingFont = useContext(HeadingFontContext);
-  const isHeading = variant === 'card' || variant === 'title' || variant === 'display';
-  return (
-    <RNText
-      className={cn(textVariants({ variant }), isHeading && headingFont, inherited, className)}
-      {...props}
-    />
-  );
+  return <RNText className={cn(textVariants({ variant }), inherited, className)} {...props} />;
 }

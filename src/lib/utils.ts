@@ -6,7 +6,7 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       'font-size': [{ text: ['label', 'body', 'card', 'title', 'display'] }],
-      'font-family': [{ font: ['sans', 'sans-semibold', 'heading', 'serif'] }],
+      'font-family': [{ font: ['sans', 'sans-semibold', 'heading'] }],
     },
   },
 });
