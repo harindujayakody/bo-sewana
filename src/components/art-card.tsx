@@ -4,6 +4,7 @@ import { Children, type ReactNode } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import type { Art } from '@/data/art';
+import { cn } from '@/lib/utils';
 
 import { Text } from './ui/text';
 
@@ -13,6 +14,8 @@ export function ArtCard({
   title,
   note,
   audio,
+  soon,
+  fill,
   onPress,
 }: {
   art: Art;
@@ -20,22 +23,32 @@ export function ArtCard({
   note?: string;
   /** Marks cards that can be listened to. */
   audio?: boolean;
-  onPress: () => void;
+  /** Not ready yet: shown, but cannot be opened. */
+  soon?: boolean;
+  /** Takes the height it is given, instead of setting its own. */
+  fill?: boolean;
+  onPress?: () => void;
 }) {
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled: soon }}
+      disabled={soon}
       android_ripple={{ color: '#FFFFFF40', foreground: true }}
       onPress={onPress}
       className="flex-1 overflow-hidden rounded-2xl"
       style={{ backgroundColor: art.color }}>
-      <Image source={art.image} contentFit="cover" style={{ width: '100%', aspectRatio: 1.1 }} />
-      <View className="flex-1 px-3 pb-3 pt-2">
+      <Image
+        source={art.image}
+        contentFit="cover"
+        style={fill ? { flex: 1 } : { width: '100%', aspectRatio: 1.1 }}
+      />
+      <View className={cn('px-3 pb-3 pt-2', fill ? 'pt-0.5' : 'flex-1')}>
         <Text variant="card" style={{ color: art.ink }}>
           {title}
         </Text>
         {note && (
-          <Text variant="label" style={{ color: art.ink }}>
+          <Text variant="label" numberOfLines={fill ? 1 : undefined} style={{ color: art.ink }}>
             {note}
           </Text>
         )}

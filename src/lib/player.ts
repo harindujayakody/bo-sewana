@@ -1,13 +1,14 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 import Storage from 'expo-sqlite/kv-store';
 
-import { ALL_TRACKS, type Track } from '@/data/kavi-bana';
+import { ALL_TRACKS, TRACKS, type Track } from '@/data/kavi-bana';
 
 import { sourceFor } from './downloads';
 import { reportError } from './firebase';
 import { createStore } from './store';
 
 const LAST_TRACK_KEY = 'last-track';
+const CLOSED_KEY = 'mini-player-closed';
 const positionKey = (track: Track) => `position:${track.id}`;
 const savedPosition = (track: Track) => Number(Storage.getItemSync(positionKey(track))) || 0;
 
@@ -22,6 +23,8 @@ type PlayerState = {
   playing: boolean;
   loading: boolean;
   failed: boolean;
+  /** The listener closed the mini-player. Playing anything brings it back. */
+  closed: boolean;
 };
 
 const lastTrack = ALL_TRACKS.find((track) => track.id === Storage.getItemSync(LAST_TRACK_KEY)) ?? null;
@@ -33,6 +36,7 @@ const store = createStore<PlayerState>({
   playing: false,
   loading: false,
   failed: false,
+  closed: Storage.getItemSync(CLOSED_KEY) !== null,
 });
 
 export const usePlayer = store.use;
@@ -58,6 +62,7 @@ function unload() {
 function load(track: Track) {
   unload();
   Storage.setItemSync(LAST_TRACK_KEY, track.id);
+  Storage.removeItemSync(CLOSED_KEY);
   const start = savedPosition(track);
   lastSaved = start;
   store.set({
@@ -67,6 +72,7 @@ function load(track: Track) {
     playing: false,
     loading: true,
     failed: false,
+    closed: false,
   });
 
   const player = createAudioPlayer({ uri: sourceFor(track) }, { updateInterval: 500 });
@@ -146,7 +152,14 @@ export function play(track: Track) {
 export function togglePlay() {
   const { track, playing } = store.get();
   if (playing) audio?.pause();
-  else if (track) play(track);
+  else play(track ?? TRACKS[0]);
+}
+
+/** Stops the sound and hides the mini-player. The place in the track is kept. */
+export function closePlayer() {
+  unload();
+  Storage.setItemSync(CLOSED_KEY, '1');
+  store.set({ playing: false, loading: false, failed: false, closed: true });
 }
 
 export function seekTo(seconds: number) {

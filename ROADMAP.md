@@ -19,7 +19,8 @@ Update this file in every commit that moves a phase forward.
 
 - [x] Expo app, theme, Sinhala fonts, light and dark mode
 - [x] Splash screen, drawer, page transitions, home screen
-- [x] Bottom bar with five labelled tabs
+- [x] Bottom bar with four labelled tabs and a play button in the middle
+- [x] Front page with eight cards that fit one screen
 - [x] Full redesign: Vesak thorana look, card front page with a greeting, new icon and splash
 - [x] Daily gatha and 6.30 am reminder
 - [x] AdMob test ad, styled as one of the app's cards
@@ -40,7 +41,7 @@ Update this file in every commit that moves a phase forward.
 
 - [x] Player with play, pause, skip and seek
 - [x] Carry on from where the listener stopped
-- [x] Mini-player above the bottom bar
+- [x] Mini-player above the bottom bar, with a close button
 - [x] Download for offline listening
 - [x] Background play and lock-screen controls
 - [ ] Replace the sample tones with licensed recordings
@@ -65,6 +66,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Three bana stories and two gatha books, with text-size buttons
 - [ ] Stories checked by a monk
 - [ ] More books
+- [ ] Videos (the front page card says coming soon)
 
 ## 7. Play Store release
 

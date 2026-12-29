@@ -1,5 +1,6 @@
 import { Image } from 'expo-image';
 import { ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ReminderSwitch } from '@/components/reminder-switch';
 import { Text } from '@/components/ui/text';
@@ -9,6 +10,7 @@ import { useToday } from '@/lib/use-today';
 
 export default function PoyaScreen() {
   const today = useToday();
+  const { bottom } = useSafeAreaInsets();
   const [next, ...later] = upcomingPoya(today);
 
   if (!next) {
@@ -22,7 +24,9 @@ export default function PoyaScreen() {
   const art = ART['home-poya'];
   const days = daysUntil(next.date, today);
   return (
-    <ScrollView contentContainerClassName="px-4 pb-6 pt-2">
+    <ScrollView
+      contentContainerClassName="px-4 pt-2"
+      contentContainerStyle={{ paddingBottom: bottom + 24 }}>
       <View className="overflow-hidden rounded-2xl" style={{ backgroundColor: art.color }}>
         <Image source={art.image} contentFit="cover" style={{ width: '100%', height: 180 }} />
         <View className="px-6 pb-6">
