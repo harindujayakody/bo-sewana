@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import X from 'lucide-react-native/icons/x';
 import { Pressable, View } from 'react-native';
-import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
+import Animated, { FadeOutDown } from 'react-native-reanimated';
 
 import { ART } from '@/data/art';
 import { formatTime } from '@/lib/format-time';
@@ -19,7 +19,6 @@ export function MiniPlayer() {
 
   return (
     <Animated.View
-      entering={FadeInDown.duration(220)}
       exiting={FadeOutDown.duration(160)}
       className="flex-row items-center border-t border-border bg-card py-1.5 pl-4 pr-2">
       <Pressable
