@@ -6,9 +6,10 @@ import {
   AdsConsentPrivacyOptionsRequirementStatus,
 } from 'react-native-google-mobile-ads';
 
+import { LinkRow } from '@/components/link-row';
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
-import { CONTACT_URL, INFO_PAGES, UPDATED } from '@/data/info-pages';
+import { CONTACTS, INFO_PAGES, UPDATED } from '@/data/info-pages';
 import { reportError } from '@/lib/firebase';
 
 export default function InfoScreen() {
@@ -35,9 +36,15 @@ export default function InfoScreen() {
         </View>
       ))}
       {page.id === 'contact' && (
-        <Button onPress={() => Linking.openURL(CONTACT_URL).catch(reportError)}>
-          <Text>පණිවිඩයක් යවන්න</Text>
-        </Button>
+        <View>
+          {CONTACTS.map(({ label, value, url }) => (
+            <LinkRow
+              key={url}
+              label={`${label}\n${value}`}
+              onPress={() => Linking.openURL(url).catch(reportError)}
+            />
+          ))}
+        </View>
       )}
       {page.id === 'ads' && <AdChoices />}
       {page.id === 'privacy' && (

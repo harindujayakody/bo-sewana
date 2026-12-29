@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { ALL_GATHAS } from './gathas.ts';
-import { INFO_PAGES } from './info-pages.ts';
+import { CONTACTS, INFO_PAGES } from './info-pages.ts';
 import { MAIN_PIRITH, PIRITH_CATEGORIES, PIRITH_LIST } from './pirith.ts';
 import { POYA_DAYS, poyaPicture } from './poya.ts';
 
@@ -49,6 +49,9 @@ test('every Poya has its picture', () => {
 });
 
 test('the public web pages match the app', () => {
+  const contact = read('../../docs/contact.html');
+  for (const { value, url } of CONTACTS)
+    assert.ok(contact.includes(`<a href="${url}">${value}</a>`), value);
   for (const { id, title, sections } of INFO_PAGES) {
     const html = read(`../../docs/${id}.html`);
     assert.ok(html.includes(title) && html.includes(sections.at(-1)!.text.at(-1)!), id);

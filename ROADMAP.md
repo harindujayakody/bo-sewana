@@ -80,7 +80,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Privacy, ads, terms, data deletion, contact, credits and about pages in the app, stored on the phone
 - [x] Privacy, terms and about in the side menu
 - [x] Same pages published at https://bosewana.web.app for Play Console
-- [ ] Contact email address
+- [x] Contact email, phone and website
 - [ ] Real AdMob IDs and consent message
 - [ ] Play data-safety form
 - [ ] Test on real phones with people aged 40 and over

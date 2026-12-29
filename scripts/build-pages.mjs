@@ -1,10 +1,11 @@
 // Writes the app's policy pages to docs/ as public web pages. Run with `npm run pages`.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-import { CONTACT_URL, INFO_PAGES, UPDATED } from '../src/data/info-pages.ts';
+import { CONTACTS, INFO_PAGES, UPDATED } from '../src/data/info-pages.ts';
 
 const escape = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
-const link = (text) => escape(text).replace(/https:\/\/\S+/g, (url) => `<a href="${url}">${url}</a>`);
+const link = (text) =>
+  escape(text).replace(/https:\/\/\S+/g, (url) => `<a href="${url}">${url}</a>`);
 const body = (sections) =>
   sections
     .map(({ heading, text }) =>
@@ -39,16 +40,21 @@ ${content}
 </html>
 `;
 
+const contacts = CONTACTS.map(({ value, url }) => `<a href="${url}">${value}</a>`).join(' · ');
+
 mkdirSync('docs', { recursive: true });
 for (const { id, title, sections, english } of INFO_PAGES) {
   const contact =
-    id === 'credits' || id === 'about' ? '' : `<p>අප අමතන්න / Contact: <a href="${CONTACT_URL}">${CONTACT_URL}</a></p>`;
+    id === 'credits' || id === 'about' ? '' : `<p>අප අමතන්න / Contact: ${contacts}</p>`;
   const translated = english
     ? `<section lang="en"><h1>${english.title}</h1>\n${body(english.sections)}</section>`
     : '';
   writeFileSync(
     `docs/${id}.html`,
-    page(title, `<h1>${escape(title)}</h1>\n${body(sections)}\n${translated}\n${contact}\n<p>${UPDATED}</p>`)
+    page(
+      title,
+      `<h1>${escape(title)}</h1>\n${body(sections)}\n${translated}\n${contact}\n<p>${UPDATED}</p>`
+    )
   );
 }
 const list = INFO_PAGES.map(
