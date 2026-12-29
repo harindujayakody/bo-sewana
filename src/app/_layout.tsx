@@ -10,12 +10,15 @@ import { ThemeProvider } from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { useColorScheme } from 'react-native';
+import { LogBox, useColorScheme } from 'react-native';
 
 import { AnimatedSplash } from '@/components/animated-splash';
 import { AppHeader } from '@/components/app-header';
 import { reportError, trackScreen } from '@/lib/firebase';
 import { NAV_THEME } from '@/lib/theme';
+
+// NativeWind 4 touches this deprecated component; the app does not use it. Remove after upgrading.
+LogBox.ignoreLogs(['ImageBackground is deprecated']);
 
 // Keeps home underneath any page opened from a link, so Back always leads there.
 export const unstable_settings = { anchor: '(drawer)' };
