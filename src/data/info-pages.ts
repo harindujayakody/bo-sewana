@@ -8,7 +8,11 @@ export type InfoPage = {
 };
 
 export const UPDATED = '2026-12-29';
-export const CONTACT_URL = 'https://github.com/harindujayakody/bo-sewana/issues';
+export const CONTACTS = [
+  { label: 'ඊමේල්', value: 'apps@infiax.com', url: 'mailto:apps@infiax.com' },
+  { label: 'දුරකථන', value: '+94 70 2000 880', url: 'tel:+94702000880' },
+  { label: 'වෙබ් අඩවිය', value: 'infiax.com', url: 'https://infiax.com' },
+];
 
 // Shown in the app, and turned into public web pages by `npm run pages`. Keep these true: change
 // them whenever the app starts to collect, send or show something new.
@@ -185,7 +189,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         text: [
           'වැරදි අකුරක්, වැරදි අර්ථයක් හෝ යෙදුමේ දෝෂයක් දුටුවොත් අපට කියන්න.',
-          'දැනට පණිවිඩ ලැබෙන්නේ යෙදුමේ GitHub පිටුවෙනි. එහි ලියන දේ සැමට පෙනෙන බැවින්, පෞද්ගලික තොරතුරු නොලියන්න.',
+          'ඊමේල් පණිවිඩයක් එවන්න, නැත්නම් දුරකථනයෙන් අමතන්න.',
         ],
       },
     ],
