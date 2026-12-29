@@ -43,5 +43,5 @@ example
 /android
 
 # Firebase config (this repo is public)
-google-services.json
+google-services*.json
 GoogleService-Info.plist

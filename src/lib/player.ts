@@ -1,0 +1,163 @@
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import Storage from 'expo-sqlite/kv-store';
+
+import { TRACKS, type Track } from '@/data/kavi-bana';
+
+import { sourceFor } from './downloads';
+import { reportError } from './firebase';
+import { createStore } from './store';
+
+const LAST_TRACK_KEY = 'last-track';
+const positionKey = (track: Track) => `position:${track.id}`;
+const savedPosition = (track: Track) => Number(Storage.getItemSync(positionKey(track))) || 0;
+
+export const BACK_SECONDS = 15;
+export const FORWARD_SECONDS = 30;
+const SAVE_EVERY_SECONDS = 5;
+
+type PlayerState = {
+  track: Track | null;
+  position: number;
+  duration: number;
+  playing: boolean;
+  loading: boolean;
+  failed: boolean;
+};
+
+const lastTrack = TRACKS.find((track) => track.id === Storage.getItemSync(LAST_TRACK_KEY)) ?? null;
+
+const store = createStore<PlayerState>({
+  track: lastTrack,
+  position: lastTrack ? savedPosition(lastTrack) : 0,
+  duration: lastTrack?.seconds ?? 0,
+  playing: false,
+  loading: false,
+  failed: false,
+});
+
+export const usePlayer = store.use;
+
+// Lives outside React, so the sound carries on across screens. One audio object per track.
+let audio: AudioPlayer | null = null;
+let lastSaved = 0;
+
+function savePosition(track: Track, position: number) {
+  lastSaved = position;
+  Storage.setItemSync(positionKey(track), String(Math.floor(position)));
+}
+
+function unload() {
+  const { track, position } = store.get();
+  if (!audio) return;
+  if (track) savePosition(track, position);
+  audio.clearLockScreenControls();
+  audio.remove();
+  audio = null;
+}
+
+function load(track: Track) {
+  unload();
+  Storage.setItemSync(LAST_TRACK_KEY, track.id);
+  const start = savedPosition(track);
+  lastSaved = start;
+  store.set({
+    track,
+    position: start,
+    duration: track.seconds,
+    playing: false,
+    loading: true,
+    failed: false,
+  });
+
+  const player = createAudioPlayer({ uri: sourceFor(track) }, { updateInterval: 500 });
+  audio = player;
+  let ready = false;
+
+  player.addListener('playbackStatusUpdate', (status) => {
+    if (audio !== player) return;
+
+    if (status.error) {
+      reportError(new Error(`Playback failed: ${status.error}`));
+      unload();
+      store.set({ playing: false, loading: false, failed: true });
+      return;
+    }
+    if (!status.isLoaded) return;
+
+    // Go to the saved place before any sound is heard.
+    if (!ready) {
+      ready = true;
+      player
+        .seekTo(start)
+        .then(() => {
+          if (audio === player) player.play();
+        })
+        .catch(reportError);
+      return;
+    }
+
+    if (status.didJustFinish) {
+      player.pause();
+      player.seekTo(0).catch(reportError);
+      savePosition(track, 0);
+      store.set({ playing: false, loading: false, position: 0 });
+      return;
+    }
+
+    const wasPlaying = store.get().playing;
+    store.set({
+      position: status.currentTime,
+      duration: status.duration || track.seconds,
+      playing: status.playing,
+      loading: status.isBuffering && !status.playing,
+    });
+    const paused = wasPlaying && !status.playing;
+    if (paused || Math.abs(status.currentTime - lastSaved) >= SAVE_EVERY_SECONDS) {
+      savePosition(track, status.currentTime);
+    }
+  });
+
+  player.setActiveForLockScreen(
+    true,
+    { title: track.title, artist: 'බෝ සෙවන', albumTitle: track.theme },
+    {
+      showSeekBackward: true,
+      showSeekForward: true,
+      seekBackwardIntervalSeconds: BACK_SECONDS,
+      seekForwardIntervalSeconds: FORWARD_SECONDS,
+    }
+  );
+}
+
+/** Plays a track from where the listener last stopped. */
+export function play(track: Track) {
+  if (audio && store.get().track?.id === track.id) {
+    audio.play();
+    return;
+  }
+  setAudioModeAsync({
+    playsInSilentMode: true,
+    shouldPlayInBackground: true,
+    interruptionMode: 'doNotMix',
+  }).catch(reportError);
+  load(track);
+}
+
+export function togglePlay() {
+  const { track, playing } = store.get();
+  if (playing) audio?.pause();
+  else if (track) play(track);
+}
+
+export function seekTo(seconds: number) {
+  const { track, duration } = store.get();
+  if (!track) return;
+  const position = Math.min(Math.max(0, seconds), duration);
+  store.set({ position });
+  savePosition(track, position);
+  audio?.seekTo(position).catch(reportError);
+}
+
+export function skip(seconds: number) {
+  seekTo(store.get().position + seconds);
+}

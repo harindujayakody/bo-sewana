@@ -1,0 +1,71 @@
+import { Directory, File, Paths, type DownloadTask } from 'expo-file-system';
+
+import { TRACKS, type Track } from '@/data/kavi-bana';
+
+import { reportError } from './firebase';
+import { createStore } from './store';
+
+type Download =
+  | { status: 'downloading'; progress: number }
+  | { status: 'done' }
+  | { status: 'failed' };
+
+const folder = new Directory(Paths.document, 'kavi-bana');
+const fileFor = (track: Track) => new File(folder, `${track.id}.mp3`);
+const tasks = new Map<string, DownloadTask>();
+
+const store = createStore<Record<string, Download | undefined>>(
+  Object.fromEntries(
+    TRACKS.filter((track) => fileFor(track).exists).map((track) => [track.id, { status: 'done' }])
+  )
+);
+
+export const useDownloads = store.use;
+
+/** The saved file if there is one, otherwise the web address. */
+export function sourceFor(track: Track) {
+  const file = fileFor(track);
+  return file.exists ? file.uri : track.url;
+}
+
+export async function download(track: Track) {
+  if (tasks.has(track.id)) return;
+  store.set({ [track.id]: { status: 'downloading', progress: 0 } });
+
+  // Written under another name first, so a broken download is never mistaken for a finished one.
+  const partial = new File(folder, `${track.id}.part`);
+  let task: DownloadTask | undefined;
+  try {
+    folder.create({ intermediates: true, idempotent: true });
+    if (partial.exists) partial.delete();
+    task = File.createDownloadTask(track.url, partial, {
+      onProgress: ({ bytesWritten, totalBytes }) => {
+        if (totalBytes > 0) {
+          store.set({
+            [track.id]: { status: 'downloading', progress: bytesWritten / totalBytes },
+          });
+        }
+      },
+    });
+    tasks.set(track.id, task);
+    await task.downloadAsync();
+    await partial.move(fileFor(track));
+    store.set({ [track.id]: { status: 'done' } });
+  } catch (error) {
+    const cancelled = task?.state === 'cancelled';
+    store.set({ [track.id]: cancelled ? undefined : { status: 'failed' } });
+    if (!cancelled) reportError(error);
+  } finally {
+    tasks.delete(track.id);
+  }
+}
+
+export function cancelDownload(track: Track) {
+  tasks.get(track.id)?.cancel();
+}
+
+export function removeDownload(track: Track) {
+  const file = fileFor(track);
+  if (file.exists) file.delete();
+  store.set({ [track.id]: undefined });
+}

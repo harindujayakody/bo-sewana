@@ -5,7 +5,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '@/components/ad-banner';
 import { BoLeaf } from '@/components/bo-leaf';
+import { MiniPlayer } from '@/components/mini-player';
 import { Text } from '@/components/ui/text';
+import { usePlayer } from '@/lib/player';
 import { SECTIONS } from '@/lib/sections';
 import { useColors } from '@/lib/theme';
 import { useDailyGatha } from '@/lib/use-daily-gatha';
@@ -14,6 +16,7 @@ export default function HomeScreen() {
   const gatha = useDailyGatha();
   const colors = useColors();
   const { bottom } = useSafeAreaInsets();
+  const { track } = usePlayer();
 
   return (
     <View className="flex-1 bg-background" style={{ paddingBottom: bottom }}>
@@ -63,7 +66,8 @@ export default function HomeScreen() {
           ))}
         </View>
       </ScrollView>
-      <AdBanner />
+      {/* Never both: an ad beside the play button invites accidental taps. */}
+      {track ? <MiniPlayer /> : <AdBanner />}
     </View>
   );
 }

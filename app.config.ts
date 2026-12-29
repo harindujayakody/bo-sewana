@@ -36,6 +36,15 @@ const config: ExpoConfig = {
     ],
     ['expo-notifications', { icon: './assets/images/notification.png', color: '#1F4A33' }],
     [
+      'expo-audio',
+      {
+        enableBackgroundPlayback: true,
+        // The app only plays audio, so it must not ask for the microphone.
+        recordAudioAndroid: false,
+        microphonePermission: false,
+      },
+    ],
+    [
       'react-native-google-mobile-ads',
       {
         // Google's public sample app IDs. Replace before release.
