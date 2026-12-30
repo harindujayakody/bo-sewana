@@ -1,6 +1,7 @@
 const { withAppBuildGradle } = require('expo/config-plugins');
 
-const FLAG = '-DCMAKE_OBJECT_PATH_MAX=240';
+// Android's 32-bit folder has the longest name: at 240 there is no room left to shorten into.
+const FLAG = '-DCMAKE_OBJECT_PATH_MAX=250';
 
 /**
  * Lets Android builds work on Windows. Android's bundled Ninja fails on paths over 260

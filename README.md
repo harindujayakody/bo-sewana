@@ -30,6 +30,23 @@ label, and recordings can be saved to play without internet. There is no account
 The player remembers where you stopped and keeps playing with the screen off. Any recording, book,
 gatha or picture can be shared as a picture card with a link.
 
+## Screenshots
+
+<p align="center">
+  <img src="store/screenshots/01-home.png" alt="Home page" width="200">
+  <img src="store/screenshots/02-player.png" alt="Pirith player" width="200">
+  <img src="store/screenshots/03-pirith.png" alt="Pirith page" width="200">
+  <img src="store/screenshots/04-book.png" alt="Prayer book" width="200">
+</p>
+<p align="center">
+  <img src="store/screenshots/05-poya.png" alt="Poya days" width="200">
+  <img src="store/screenshots/06-places.png" alt="Map of sacred places" width="200">
+  <img src="store/screenshots/07-wallpapers.png" alt="4K pictures" width="200">
+  <img src="store/screenshots/08-share.png" alt="Share card" width="200">
+</p>
+
+The [30-second promo video](store/promo.mp4) shows the app in use.
+
 ## Project
 
 - [ROADMAP.md](ROADMAP.md): what is done and what comes next

@@ -105,7 +105,9 @@ Update this file in every commit that moves a phase forward.
 - [ ] After the closed test: real AdMob IDs and consent message, then ads back on
 - [ ] Play data-safety form
 - [ ] Test on real phones with people aged 40 and over
-- [ ] Signed release build and store listing
+- [x] Signed .aab and .apk, checked against Google Play's 16 KB rule
+- [x] Store screenshots, feature graphic and promo video, made from the signed app
+- [ ] Store listing: description, content rating, and the advertising ID and background audio declarations
 
 ## 8. iOS
 

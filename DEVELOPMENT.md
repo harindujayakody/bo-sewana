@@ -74,6 +74,22 @@ Texts are in `src/data/info-pages.ts` and shown in the app under සැකසු
 same texts to `docs/` as web pages, and `firebase deploy --only hosting --project bo-sewana` publishes
 them to https://bosewana.web.app. Google Play's privacy link is https://bosewana.web.app/privacy.
 
+## Signed builds
+
+The upload key and its password are kept outside this project and must never be committed. After
+`npx expo prebuild -p android`, run this in `android/` with your key's details:
+
+```bash
+./gradlew :app:bundleRelease :app:assembleRelease \
+  -Pandroid.injected.signing.store.file=<upload.jks> -Pandroid.injected.signing.store.password=<password> \
+  -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=<password>
+```
+
+The version code is 1 until `android.versionCode` is set in `app.config.ts`. Raise it for every upload
+to Google Play. For a smaller .apk for
+phones, add `-PreactNativeArchitectures=arm64-v8a,armeabi-v7a`. Finished files go in `release/`, which
+Git ignores.
+
 ## Before release
 
 - `src/data/gathas.ts` must be checked by a monk or Pali scholar. The Pali was compared with published
