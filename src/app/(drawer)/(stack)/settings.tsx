@@ -8,6 +8,7 @@ import { ReminderSwitch } from '@/components/reminder-switch';
 import { SavedFiles } from '@/components/saved-files';
 import { Text } from '@/components/ui/text';
 import { INFO_PAGES } from '@/data/info-pages';
+import { ADS_ON } from '@/lib/ads-on';
 
 export default function SettingsScreen() {
   return (
@@ -18,7 +19,7 @@ export default function SettingsScreen() {
       <ReminderSwitch reminder="daily-gatha" />
       <ReminderSwitch reminder="poya" />
 
-      <AdFree />
+      {ADS_ON && <AdFree />}
       <SavedFiles />
 
       <Text variant="title" accessibilityRole="header" className="pt-8">

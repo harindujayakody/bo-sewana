@@ -15,5 +15,5 @@ export const SECTIONS: Section[] = [
   { href: '/pirith', label: 'පිරිත්', icon: AudioLines },
   { href: '/books', label: 'පොත්', icon: BookOpen },
   { href: '/places', label: 'පූජනීය ස්ථාන', icon: MapPin },
-  { href: '/wallpapers', label: 'පින්තූර & බිතුපත්', icon: ImageIcon },
+  { href: '/wallpapers', label: 'පින්තූර', icon: ImageIcon },
 ];

@@ -14,7 +14,7 @@ export function AnimatedSplash() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => setVisible(false), 700);
+    const timer = setTimeout(() => setVisible(false), 400);
     return () => clearTimeout(timer);
   }, []);
 
@@ -22,11 +22,11 @@ export function AnimatedSplash() {
 
   return (
     <Animated.View
-      exiting={FadeOut.duration(250)}
+      exiting={FadeOut.duration(200)}
       style={[StyleSheet.absoluteFill, styles.center, { backgroundColor: GROUND }]}>
       <BoLeaf height={LEAF_HEIGHT} color="#FFC21A" vein="#2B0B14" />
       <View style={styles.name}>
-        <Animated.View entering={FadeInDown.duration(350)}>
+        <Animated.View entering={FadeInDown.duration(250)}>
           <Text variant="display" style={{ color: '#FFFFFF' }}>
             බෝ සෙවන
           </Text>

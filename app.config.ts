@@ -33,11 +33,14 @@ const config: ExpoConfig = {
         })),
       },
     ],
-    // Added by the map and file libraries, but this app never uses location or shared storage.
+    // The privacy policy promises that settings and downloads stay on the phone.
+    allowBackup: false,
+    // Added by libraries. This app never uses location or shared storage, or draws over other apps.
     blockedPermissions: [
       'android.permission.ACCESS_COARSE_LOCATION',
       'android.permission.ACCESS_FINE_LOCATION',
       'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.SYSTEM_ALERT_WINDOW',
       'android.permission.WRITE_EXTERNAL_STORAGE',
     ],
     adaptiveIcon: {

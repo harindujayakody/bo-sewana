@@ -31,7 +31,7 @@ export default function StackLayout() {
           <Stack.Screen name="player" options={{ title: 'දැන් අසමින්' }} />
           <Stack.Screen name="poya" options={{ title: 'පෝය දින' }} />
           <Stack.Screen name="places" options={{ title: 'පූජනීය ස්ථාන' }} />
-          <Stack.Screen name="wallpapers" options={{ title: 'පින්තූර & බිතුපත්' }} />
+          <Stack.Screen name="wallpapers" options={{ title: 'පින්තූර' }} />
           <Stack.Screen name="settings" options={{ title: 'සැකසුම්' }} />
         </Stack>
       </View>

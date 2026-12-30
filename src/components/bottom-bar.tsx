@@ -9,6 +9,7 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { usePlayer } from '@/lib/player';
+import { ADS_ON } from '@/lib/ads-on';
 import { hasBanner, isAudioPage, isTabPage, tabFor, trackTab, type TabPath } from '@/lib/tabs';
 import { useColors } from '@/lib/theme';
 
@@ -43,7 +44,7 @@ export function BottomBar() {
         <MiniPlayer playable={audioPage} />
       )}
       {/* On a short phone the player needs that room for its picture. */}
-      {hasBanner(pathname) && (pathname !== '/player' || height >= 700) && <AdBanner />}
+      {ADS_ON && hasBanner(pathname) && (pathname !== '/player' || height >= 700) && <AdBanner />}
       <View
         accessibilityRole="tablist"
         className="flex-row items-center border-t border-border px-1"
