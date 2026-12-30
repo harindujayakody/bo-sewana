@@ -107,7 +107,9 @@ Update this file in every commit that moves a phase forward.
 - [ ] Test on real phones with people aged 40 and over
 - [x] Signed .aab and .apk, checked against Google Play's 16 KB rule
 - [x] Store screenshots, feature graphic and promo video, made from the signed app
-- [ ] Store listing: description, content rating, and the advertising ID and background audio declarations
+- [x] Store listing drafted in Play Console in English and Sinhala, with phone and tablet screenshots (text in `store/listing`)
+- [ ] Upload the .aab to the closed test draft, then choose countries and testers
+- [ ] App content forms: content rating, advertising ID and background audio
 
 ## 8. iOS
 
