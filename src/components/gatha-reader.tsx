@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { Stack } from 'expo-router';
 import Pause from 'lucide-react-native/icons/pause';
 import Play from 'lucide-react-native/icons/play';
 import { ScrollView, View } from 'react-native';
@@ -10,6 +11,7 @@ import { play, togglePlay, usePlayer } from '@/lib/player';
 import { sized, useTextSize } from '@/lib/text-size';
 import { useColors } from '@/lib/theme';
 
+import { ShareButton } from './share-button';
 import { TextSizeBar } from './text-size-bar';
 import { Button } from './ui/button';
 import { Text } from './ui/text';
@@ -25,6 +27,11 @@ export function GathaReader({ gatha }: { gatha: Gatha }) {
 
   return (
     <View className="flex-1">
+      <Stack.Screen
+        options={{
+          headerRight: () => <ShareButton title={gatha.title} path={`gatha/${gatha.id}`} />,
+        }}
+      />
       <ScrollView className="flex-1" contentContainerClassName="gap-7 px-4 pb-10 pt-2">
         <View className="overflow-hidden rounded-3xl" style={{ backgroundColor: art.color }}>
           <Image

@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { AdCard } from '@/components/ad-card';
 import { SceneCard, type Scene } from '@/components/scene-card';
 import { Text } from '@/components/ui/text';
 import { BOOKS } from '@/data/books';
@@ -29,9 +28,7 @@ export default function HomeScreen() {
   return (
     <View className="flex-1 bg-background">
       <Greeting />
-      <ScrollView
-        contentContainerClassName="pb-8"
-        onLayout={({ nativeEvent }) => setScreen(nativeEvent.layout.height)}>
+      <ScrollView onLayout={({ nativeEvent }) => setScreen(nativeEvent.layout.height)}>
         {/* The cards share the screen. They scroll only when a small phone or large text needs it. */}
         <View
           className="flex-row gap-3 px-4 pb-3 pt-1"
@@ -44,8 +41,6 @@ export default function HomeScreen() {
             </View>
           ))}
         </View>
-        {/* Below the cards, never among them: AdMob does not allow ads that pass for app content. */}
-        <AdCard />
       </ScrollView>
     </View>
   );
@@ -87,7 +82,7 @@ function useScenes(): Scene[][] {
       {
         image: require('@/assets/scenes/wallpapers.webp'),
         color: '#022011',
-        title: 'බිතුපත්',
+        title: 'පින්තූර & බිතුපත්',
         note: `පින්තූර ${WALLPAPERS.length}`,
         weight: 0.79,
         onPress: () => router.navigate('/wallpapers'),

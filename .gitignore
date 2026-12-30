@@ -56,3 +56,11 @@ GoogleService-Info.plist
 /assets/*.zip
 /assets/Home-Card-Artwork/
 /assets/pirith-images/
+/assets/wallpapers/
+
+# Written by `npm run pages`, which also runs before each deploy
+/docs/listen/
+/docs/gatha/
+/docs/book/
+/docs/wallpaper/
+/docs/images/

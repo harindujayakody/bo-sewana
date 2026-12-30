@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { isAudioPage, isTabPage, tabFor, trackTab } from './tabs.ts';
+import { hasBanner, isAudioPage, isTabPage, tabFor, trackPath, trackTab } from './tabs.ts';
 
 test('pages light up the tab they belong to', () => {
   assert.equal(tabFor('/'), '/');
@@ -26,4 +26,15 @@ test('the middle button goes home on audio pages and plays on the others', () =>
   }
   for (const path of ['/', '/books', '/poya', '/settings'])
     assert.equal(isAudioPage(path), false, path);
+});
+
+test('ads stay off settings and policy pages', () => {
+  assert.equal(hasBanner('/pirith'), true);
+  assert.equal(hasBanner('/settings'), false);
+  assert.equal(hasBanner('/info/privacy'), false);
+});
+
+test('shared recordings open the player, and shared gathas their own page', () => {
+  assert.equal(trackPath('kavi-yashodhara'), 'listen');
+  assert.equal(trackPath('dhp-5'), 'gatha');
 });

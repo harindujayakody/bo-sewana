@@ -2,8 +2,10 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { ScrollView } from 'react-native';
 
+import { AdFree } from '@/components/ad-free';
 import { LinkRow } from '@/components/link-row';
 import { ReminderSwitch } from '@/components/reminder-switch';
+import { SavedFiles } from '@/components/saved-files';
 import { Text } from '@/components/ui/text';
 import { INFO_PAGES } from '@/data/info-pages';
 
@@ -15,6 +17,9 @@ export default function SettingsScreen() {
       </Text>
       <ReminderSwitch reminder="daily-gatha" />
       <ReminderSwitch reminder="poya" />
+
+      <AdFree />
+      <SavedFiles />
 
       <Text variant="title" accessibilityRole="header" className="pt-8">
         යෙදුම ගැන

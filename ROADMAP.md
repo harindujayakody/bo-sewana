@@ -30,7 +30,8 @@ Update this file in every commit that moves a phase forward.
 - [x] Cards and the play icon stay visible even if an animation does not run
 - [x] Full redesign: Vesak thorana look, card front page with a greeting, new icon and splash
 - [x] Daily gatha and 6.30 am reminder
-- [x] AdMob test ads at the end of the front page, ගාථා, කවි බණ, පොත් and පෝය pages
+- [x] AdMob test ads: a labelled banner above the bottom bar, one ad card among the කවි බණ and පිරිත් cards
+- [x] Optional video ad in settings that removes all ads for 3 hours
 - [x] Firebase Analytics and Crashlytics added
 - [x] Analytics uploads accepted by Google
 - [ ] See the events in the Firebase dashboard
@@ -74,7 +75,7 @@ Update this file in every commit that moves a phase forward.
 ## 5. Map and wallpapers
 
 - [x] OpenStreetMap of Sri Lanka with 30 well-known Buddhist places and directions
-- [x] Six original wallpapers, with buttons for the home and lock screens
+- [x] 13 wallpapers in 4K from R2, uncompressed, with buttons for the home and lock screens
 - [ ] Place descriptions checked by someone who knows the history
 
 ## 6. Books
@@ -86,6 +87,9 @@ Update this file in every commit that moves a phase forward.
 
 ## 7. Play Store release
 
+- [x] Share button for audio, gathas, books and wallpapers, with a web page behind every link
+- [ ] Play signing key in `docs/.well-known/assetlinks.json`, so shared links open straight in the app
+- [x] Clear downloads in settings
 - [x] Privacy, ads, terms, data deletion, contact, credits and about pages in the app, stored on the phone
 - [x] Privacy, terms and about in the side menu
 - [x] Same pages published at https://bosewana.web.app for Play Console

@@ -1,5 +1,6 @@
 import ArrowLeft from 'lucide-react-native/icons/arrow-left';
 import Menu from 'lucide-react-native/icons/menu';
+import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,10 +13,12 @@ export function AppHeader({
   title,
   action,
   onPress,
+  right,
 }: {
   title: string;
   action: 'menu' | 'back';
   onPress: () => void;
+  right?: ReactNode;
 }) {
   const { top } = useSafeAreaInsets();
   const colors = useColors();
@@ -38,6 +41,7 @@ export function AppHeader({
           className="flex-1 pr-3 text-right">
           {title}
         </Text>
+        {right}
       </View>
     </View>
   );

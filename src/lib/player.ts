@@ -157,11 +157,30 @@ export function play(track: Track) {
   load(track);
 }
 
+/** Gets a shared track ready without starting it. If it is the one playing, it plays on. */
+export function cue(track: Track) {
+  if (store.get().track?.id === track.id) return;
+  unload();
+  Storage.setItemSync(LAST_TRACK_KEY, track.id);
+  Storage.removeItemSync(CLOSED_KEY);
+  store.set({
+    track,
+    position: savedPosition(track),
+    duration: track.seconds,
+    playing: false,
+    loading: false,
+    failed: false,
+    closed: false,
+  });
+}
+
 export function togglePlay() {
   const { track, playing } = store.get();
   if (playing) audio?.pause();
   else play(track ?? TRACKS[0]);
 }
+
+export const pause = () => audio?.pause();
 
 /** Stops the sound and hides the mini-player. The place in the track is kept. */
 export function closePlayer() {

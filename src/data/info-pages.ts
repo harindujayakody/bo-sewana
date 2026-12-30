@@ -7,7 +7,7 @@ export type InfoPage = {
   english?: { title: string; sections: InfoSection[] };
 };
 
-export const UPDATED = '2026-12-29';
+export const UPDATED = '2026-12-30';
 export const CONTACTS = [
   { label: 'ඊමේල්', value: 'apps@infiax.com', url: 'mailto:apps@infiax.com' },
   { label: 'දුරකථන', value: '+94 70 2000 880', url: 'tel:+94702000880' },
@@ -106,12 +106,13 @@ export const INFO_PAGES: InfoPage[] = [
       {
         text: [
           'බෝ සෙවන නොමිලේ දීමට දැන්වීම් උපකාරී වේ. දැන්වීම් සපයන්නේ Google AdMob ආයතනයයි. සෑම දැන්වීමකම “දැන්වීම” යන ලේබලය ඇත.',
-          'ගාථා කියවන පිටුවල, පොත් තුළ සහ හඬ වාදකයේ දැන්වීම් නොපෙන්වමු.',
+          'පිටුවල පහළ තීරුවේ සහ කවි බණ, පිරිත් කාඩ්පත් අතර දැන්වීම් පෙන්වමු. සැකසුම් සහ ප්‍රතිපත්ති පිටුවල දැන්වීම් නැත.',
         ],
       },
       {
         heading: 'ඔබට කළ හැකි දේ',
         text: [
+          'කැමති නම්, සැකසුම් පිටුවෙන් කෙටි වීඩියෝ දැන්වීමක් බලා පැය 3ක් දැන්වීම් නැතිව යෙදුම භාවිත කළ හැකිය. එය අනිවාර්ය නොවේ.',
           'දුරකථනයේ සැකසුම් තුළ Google කොටසින් දැන්වීම් හඳුනාගැනීමේ අංකය මැකීමට හෝ අලුත් කිරීමට හැකිය.',
           'යුරෝපය වැනි සමහර ප්‍රදේශවල, දැන්වීම් සඳහා දුන් අවසරය පහත බොත්තමෙන් වෙනස් කළ හැකිය.',
         ],
@@ -206,7 +207,9 @@ export const INFO_PAGES: InfoPage[] = [
       },
       {
         heading: 'සිතියම',
-        text: ['© OpenStreetMap දායකයෝ. සිතියම් සේවාව: OpenFreeMap. ස්ථාන තොරතුරු: Wikipedia සහ Wikidata.'],
+        text: [
+          '© OpenStreetMap දායකයෝ. සිතියම් සේවාව: OpenFreeMap. ස්ථාන තොරතුරු: Wikipedia සහ Wikidata.',
+        ],
       },
       {
         heading: 'අකුරු සහ පින්තූර',

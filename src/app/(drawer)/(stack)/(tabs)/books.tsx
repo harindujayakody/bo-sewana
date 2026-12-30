@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import { ScrollView } from 'react-native';
 
-import { AdCard } from '@/components/ad-card';
 import { ArtCard, CardGrid, SectionTitle } from '@/components/art-card';
 import { ART } from '@/data/art';
 import { BOOK_SHELVES } from '@/data/books';
@@ -23,7 +22,6 @@ export default function BooksScreen() {
           ))}
         </CardGrid>,
       ])}
-      <AdCard />
     </ScrollView>
   );
 }

@@ -1,6 +1,6 @@
 import Slider from '@react-native-community/slider';
 import { Image } from 'expo-image';
-import { Redirect } from 'expo-router';
+import { Redirect, Stack } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
 import RotateCcw from 'lucide-react-native/icons/rotate-ccw';
 import RotateCw from 'lucide-react-native/icons/rotate-cw';
@@ -9,10 +9,12 @@ import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { DownloadButton } from '@/components/download-button';
 import { PlayPauseIcon } from '@/components/play-pause-icon';
+import { ShareButton } from '@/components/share-button';
 import { Text } from '@/components/ui/text';
 import { ART, pictureShape } from '@/data/art';
 import { formatTime } from '@/lib/format-time';
 import { BACK_SECONDS, FORWARD_SECONDS, seekTo, skip, togglePlay, usePlayer } from '@/lib/player';
+import { trackPath } from '@/lib/tabs';
 import { useColors } from '@/lib/theme';
 
 /** One page that never scrolls: the controls keep their size and the picture takes what is left. */
@@ -29,6 +31,13 @@ export default function PlayerScreen() {
 
   return (
     <View className="flex-1 gap-4 px-6 pb-4">
+      <Stack.Screen
+        options={{
+          headerRight: () => (
+            <ShareButton title={track.title} path={`${trackPath(track.id)}/${track.id}`} />
+          ),
+        }}
+      />
       <View
         className="flex-1 items-center justify-center"
         onLayout={({ nativeEvent }) => setArea(nativeEvent.layout)}>

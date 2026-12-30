@@ -11,7 +11,6 @@ import Sunrise from 'lucide-react-native/icons/sunrise';
 import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 
-import { AdCard } from '@/components/ad-card';
 import { SectionTitle } from '@/components/art-card';
 import { PlayPauseIcon } from '@/components/play-pause-icon';
 import { openTrack, TrackGrid } from '@/components/track-grid';
@@ -85,7 +84,6 @@ export default function PirithScreen() {
           </View>
         </>
       )}
-      <AdCard />
     </ScrollView>
   );
 }
