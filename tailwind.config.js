@@ -2,7 +2,7 @@ const plugin = require('tailwindcss/plugin');
 
 const palette = require('./src/lib/palette.json');
 
-const names = Object.keys(palette.light);
+const names = Object.keys(palette);
 const toVars = (colors) =>
   Object.fromEntries(Object.entries(colors).map(([name, hex]) => [`--${name}`, hex]));
 
@@ -33,8 +33,7 @@ module.exports = {
   plugins: [
     plugin(({ addBase }) =>
       addBase({
-        ':root': toVars(palette.light),
-        '@media (prefers-color-scheme: dark)': { ':root': toVars(palette.dark) },
+        ':root': toVars(palette),
       })
     ),
   ],

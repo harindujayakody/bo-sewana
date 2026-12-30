@@ -13,7 +13,7 @@ const config: ExpoConfig = {
   version: '1.0.0',
   orientation: 'portrait',
   icon: './assets/images/icon.png',
-  userInterfaceStyle: 'automatic',
+  userInterfaceStyle: 'light',
   ios: {
     bundleIdentifier: 'com.infiax.bosewana',
     ...(hasFirebaseIos && { googleServicesFile: './GoogleService-Info.plist' }),

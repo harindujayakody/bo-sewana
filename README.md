@@ -52,7 +52,7 @@ that sets them; iOS does not allow this.
 
 ## Design
 
-Lit pictures on plain white (or near-black) screens. Colours are in `src/lib/palette.json` and the
+Lit pictures on plain white screens. Colours are in `src/lib/palette.json` and the
 shared card is `src/components/art-card.tsx`. Pictures for gathas, audio and books are in `assets/art`,
 listed in `src/data/art.ts`. Front page and Poya pictures are in `assets/scenes`, compressed from
 the supplied artwork. Headings use Noto Serif Sinhala and the

@@ -8,10 +8,10 @@ export const TILES_URL = 'https://tiles.openfreemap.org/planet';
  * A plain base map in the app's colours: land, water, roads and towns.
  * Town names are in English because MapLibre cannot draw joined Sinhala letters.
  */
-export function mapStyle(scheme: 'light' | 'dark'): StyleSpecification {
-  const colors = palette[scheme];
-  const water = scheme === 'dark' ? '#16243F' : '#BFE0F5';
-  const wood = scheme === 'dark' ? '#172119' : '#DDF0DA';
+export function mapStyle(): StyleSpecification {
+  const colors = palette;
+  const water = '#BFE0F5';
+  const wood = '#DDF0DA';
   const source = 'openmaptiles';
 
   return {
@@ -48,7 +48,11 @@ export function mapStyle(scheme: 'light' | 'dark'): StyleSpecification {
         source,
         'source-layer': 'transportation',
         minzoom: 11,
-        filter: ['in', ['get', 'class'], ['literal', ['secondary', 'tertiary', 'minor', 'service']]],
+        filter: [
+          'in',
+          ['get', 'class'],
+          ['literal', ['secondary', 'tertiary', 'minor', 'service']],
+        ],
         paint: { 'line-color': colors.border, 'line-width': 1.2 },
       },
       {

@@ -1,32 +1,15 @@
 {
-  "light": {
-    "background": "#FFFFFF",
-    "foreground": "#1A1420",
-    "card": "#FFFFFF",
-    "card-foreground": "#1A1420",
-    "primary": "#A8121C",
-    "primary-foreground": "#FFFFFF",
-    "secondary": "#F1F1F6",
-    "secondary-foreground": "#1A1420",
-    "muted": "#F1F1F6",
-    "muted-foreground": "#575362",
-    "accent": "#A8121C",
-    "accent-foreground": "#FFFFFF",
-    "border": "#DEDDE6"
-  },
-  "dark": {
-    "background": "#100E15",
-    "foreground": "#F6F4FA",
-    "card": "#1C1A23",
-    "card-foreground": "#F6F4FA",
-    "primary": "#FFC21A",
-    "primary-foreground": "#2B0B14",
-    "secondary": "#292632",
-    "secondary-foreground": "#F6F4FA",
-    "muted": "#292632",
-    "muted-foreground": "#BBB6C8",
-    "accent": "#FFC21A",
-    "accent-foreground": "#2B0B14",
-    "border": "#393545"
-  }
+  "background": "#FFFFFF",
+  "foreground": "#1A1420",
+  "card": "#FFFFFF",
+  "card-foreground": "#1A1420",
+  "primary": "#A8121C",
+  "primary-foreground": "#FFFFFF",
+  "secondary": "#F1F1F6",
+  "secondary-foreground": "#1A1420",
+  "muted": "#F1F1F6",
+  "muted-foreground": "#575362",
+  "accent": "#A8121C",
+  "accent-foreground": "#FFFFFF",
+  "border": "#DEDDE6"
 }
