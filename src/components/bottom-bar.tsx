@@ -20,9 +20,9 @@ import { Text } from './ui/text';
 export function BottomBar() {
   const { bottom } = useSafeAreaInsets();
   const pathname = usePathname();
-  const { track } = usePlayer();
+  const playingId = usePlayer((state) => state.track?.id);
   const audioPage = isAudioPage(pathname);
-  const current = pathname === '/player' && track ? trackTab(track.id) : tabFor(pathname);
+  const current = pathname === '/player' && playingId ? trackTab(playingId) : tabFor(pathname);
 
   function open(href: TabPath) {
     if (pathname === href) return;

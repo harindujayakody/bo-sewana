@@ -13,7 +13,7 @@ import { Text } from './ui/text';
 /** Sits beside the title in the player. It keeps its size in every state. */
 export function DownloadButton({ track }: { track: Track }) {
   const colors = useColors();
-  const state = useDownloads()[track.id];
+  const state = useDownloads((all) => all[track.id]);
 
   function confirmRemove() {
     Alert.alert('බාගත කිරීම මකන්නද?', 'නැවත ඇසීමට අන්තර්ජාලය අවශ්‍ය වේ.', [

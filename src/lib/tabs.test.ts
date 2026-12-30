@@ -7,7 +7,7 @@ test('pages light up the tab they belong to', () => {
   assert.equal(tabFor('/'), '/');
   assert.equal(tabFor('/gatha'), '/gathas');
   assert.equal(tabFor('/gatha/dhp-5'), '/gathas');
-  assert.equal(tabFor('/pirith/morning'), '/pirith');
+  assert.equal(tabFor('/pirith'), '/pirith');
   assert.equal(trackTab('kavi-yashodhara'), '/kavi-bana');
   assert.equal(trackTab('pirith-ratana'), '/pirith');
   assert.equal(trackTab('dhp-5'), '/gathas');
@@ -21,14 +21,7 @@ test('only the four main pages count as tab pages', () => {
 });
 
 test('the middle button goes home on audio pages and plays on the others', () => {
-  for (const path of [
-    '/kavi-bana',
-    '/pirith',
-    '/pirith/morning',
-    '/gathas',
-    '/gatha/dhp-5',
-    '/player',
-  ]) {
+  for (const path of ['/kavi-bana', '/pirith', '/gathas', '/gatha/dhp-5', '/player']) {
     assert.equal(isAudioPage(path), true, path);
   }
   for (const path of ['/', '/books', '/poya', '/settings'])

@@ -17,8 +17,8 @@ import { Text } from './ui/text';
 export function GathaReader({ gatha }: { gatha: Gatha }) {
   const size = useTextSize();
   const colors = useColors();
-  const { track, playing } = usePlayer();
-  const current = track?.id === gatha.id;
+  const current = usePlayer((state) => state.track?.id === gatha.id);
+  const playing = usePlayer((state) => state.playing);
   const active = current && playing;
   const Icon = active ? Pause : Play;
   const art = ART[gatha.id];
