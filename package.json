@@ -61,5 +61,12 @@
     "test": "node --test \"src/**/*.test.ts\"",
     "pages": "node scripts/build-pages.mjs"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
+    "css-select": "^7.0.0",
+    "@expo/fingerprint": {
+      "minimatch": "^11.0.8"
+    }
+  }
 }

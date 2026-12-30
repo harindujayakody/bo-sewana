@@ -99,7 +99,8 @@ function load(track: Track) {
     if (!ready) {
       ready = true;
       player
-        .seekTo(start)
+        // The listener may have moved it while it was loading.
+        .seekTo(store.get().position)
         .then(() => {
           if (audio === player) player.play();
         })

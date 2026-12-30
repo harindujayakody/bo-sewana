@@ -21,6 +21,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Splash screen, drawer, page transitions, home screen
 - [x] Bottom bar with four labelled tabs and a play button in the middle, on every page
 - [x] Middle button goes home on gatha, kavi bana and pirith pages, where the mini-player has its own play button
+- [x] Speed: a shorter logo animation at start, and no ads to load
 - [x] Speed: only the cards that change redraw while audio plays, and less work at start
 - [x] Bottom bar redesigned: one red button, plain tabs with the open one in red, and a rounded mini-player
 - [x] Front page as a masonry grid of eight scenes that fit one screen, with opening and press animations
@@ -30,6 +31,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Cards and the play icon stay visible even if an animation does not run
 - [x] Full redesign: Vesak thorana look, card front page with a greeting, new icon and splash
 - [x] Daily gatha and 6.30 am reminder
+- [x] Ads turned off for the closed test, with one switch in `src/lib/ads-on.ts`
 - [x] AdMob test ads: a labelled banner above the bottom bar, one ad card among the කවි බණ and පිරිත් cards
 - [x] Optional video ad in settings that removes all ads for 3 hours
 - [x] Firebase Analytics and Crashlytics added
@@ -56,7 +58,6 @@ Update this file in every commit that moves a phase forward.
 - [x] Four more kavi bana, by Matale Sumangala, Nawagaththegama Siri Sugatha and Pannipitiye Suseela Theros
 - [ ] Permission and credits for the 12 pirith and 6 kavi bana recordings
 - [ ] Custom domain for the audio in place of the r2.dev test address
-- [ ] Listening collections of 15 minutes to 8 hours
 - [x] Carry on from where the listener stopped
 - [x] Mini-player above the bottom bar, with a close button
 - [x] Download for offline listening
@@ -95,7 +96,8 @@ Update this file in every commit that moves a phase forward.
 - [x] Privacy, terms and about in the side menu
 - [x] Same pages published at https://bosewana.web.app for Play Console
 - [x] Contact email, phone and website
-- [ ] Real AdMob IDs and consent message
+- [x] Security check: no keys in the Git history, no known vulnerable packages, no backup of app data to Google Drive, and no permission to draw over other apps
+- [ ] After the closed test: real AdMob IDs and consent message, then ads back on
 - [ ] Play data-safety form
 - [ ] Test on real phones with people aged 40 and over
 - [ ] Signed release build and store listing
@@ -104,3 +106,8 @@ Update this file in every commit that moves a phase forward.
 
 - [ ] iOS Firebase and AdMob setup
 - [ ] iOS build, widget and App Store release
+
+## Future updates
+
+- [ ] More places, with a detailed page for each: pictures, history and how to get there ([#60](https://github.com/harindujayakody/bo-sewana/issues/60))
+- [ ] Listening collections of 15 minutes to 8 hours ([#20](https://github.com/harindujayakody/bo-sewana/issues/20))

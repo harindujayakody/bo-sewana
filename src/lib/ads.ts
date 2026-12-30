@@ -7,6 +7,7 @@ import mobileAds, {
   TestIds,
 } from 'react-native-google-mobile-ads';
 
+import { ADS_ON } from './ads-on';
 import { createStore } from './store';
 
 // Google's test ads. Replace with our own unit IDs before release.
@@ -21,6 +22,7 @@ let ready: Promise<boolean> | undefined;
 /** Consent first, then the SDK. Runs once per launch. */
 export function prepareAds() {
   ready ??= (async () => {
+    if (!ADS_ON) return false;
     // Fails offline, or when no consent form is set up. Fall back to the last known answer.
     const { canRequestAds } = await AdsConsent.gatherConsent().catch(() =>
       AdsConsent.getConsentInfo()

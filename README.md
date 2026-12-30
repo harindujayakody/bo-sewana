@@ -28,6 +28,8 @@ Crashlytics does not send reports from debug builds by default.
 
 ## AdMob
 
+Ads are off until the closed test is over. The switch is `ADS_ON` in `src/lib/ads-on.ts`.
+
 Only Google's test IDs are used. Before release, replace the app IDs in `app.config.ts`
 and `AD_UNITS` in `src/lib/ads.ts`, and set up a consent message in AdMob.
 A banner stays above the bottom bar, with a labelled gap so nobody taps it by mistake. One ad card sits

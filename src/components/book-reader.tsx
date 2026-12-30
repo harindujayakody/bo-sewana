@@ -3,7 +3,7 @@ import { Stack } from 'expo-router';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { ART } from '@/data/art';
 import { type Book, bookPages } from '@/data/books';
@@ -19,6 +19,7 @@ import { Text } from './ui/text';
 export function BookReader({ book }: { book: Book }) {
   const size = useTextSize();
   const colors = useColors();
+  const { height } = useWindowDimensions();
   const [index, setIndex] = useState(0);
   const pages = bookPages(book);
   const open = pages[index];
@@ -31,7 +32,7 @@ export function BookReader({ book }: { book: Book }) {
         <ScrollView contentContainerClassName="gap-4 px-4 pb-6 pt-2">
           <View
             className="justify-end overflow-hidden rounded-3xl"
-            style={{ backgroundColor: art.color, minHeight: 220 }}>
+            style={{ backgroundColor: art.color, minHeight: height < 700 ? 200 : 280 }}>
             <Image
               source={art.image}
               contentFit="cover"

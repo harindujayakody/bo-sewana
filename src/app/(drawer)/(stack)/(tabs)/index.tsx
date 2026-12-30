@@ -81,7 +81,7 @@ function useScenes(): Scene[][] {
       {
         image: require('@/assets/scenes/wallpapers.webp'),
         color: '#022011',
-        title: 'පින්තූර & බිතුපත්',
+        title: 'පින්තූර',
         note: `පින්තූර ${WALLPAPERS.length}`,
         weight: 0.79,
         onPress: () => router.navigate('/wallpapers'),
