@@ -17,9 +17,10 @@ Update this file in every commit that moves a phase forward.
 
 ## 1. Foundation
 
-- [x] Expo app, theme, Sinhala fonts, light and dark mode
+- [x] Expo app, theme, Sinhala fonts, white for everyone (no dark mode)
 - [x] Splash screen, drawer, page transitions, home screen
 - [x] Bottom bar with four labelled tabs and a play button in the middle, on every page
+- [x] Middle button goes home on gatha, kavi bana and pirith pages, where the mini-player has its own play button
 - [x] Front page as a masonry grid of eight scenes that fit one screen, with opening and press animations
 - [x] A picture for each Poya on the front page and Poya page, changing by date
 - [x] Supplied artwork on the front page, compressed from 12 MB to 0.2 MB

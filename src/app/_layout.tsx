@@ -10,7 +10,7 @@ import { ThemeProvider } from 'expo-router/react-navigation';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { LogBox, useColorScheme } from 'react-native';
+import { LogBox } from 'react-native';
 
 import { AnimatedSplash } from '@/components/animated-splash';
 import { reportError, trackScreen } from '@/lib/firebase';
@@ -23,7 +23,6 @@ LogBox.ignoreLogs(['ImageBackground is deprecated']);
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
   const [loaded, fontError] = useFonts({
     NotoSansSinhala_400Regular,
     NotoSansSinhala_600SemiBold,
@@ -40,7 +39,7 @@ export default function RootLayout() {
   if (!ready) return null;
 
   return (
-    <ThemeProvider value={NAV_THEME[scheme]}>
+    <ThemeProvider value={NAV_THEME}>
       <Slot />
       <NavigationEffects />
       <AnimatedSplash />
@@ -64,5 +63,5 @@ function NavigationEffects() {
     if (url === '/gatha' || url === '/poya') router.navigate(url);
   }, [response]);
 
-  return <StatusBar style="auto" />;
+  return <StatusBar style="dark" />;
 }

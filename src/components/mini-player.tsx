@@ -6,14 +6,15 @@ import Animated, { FadeOutDown } from 'react-native-reanimated';
 
 import { ART } from '@/data/art';
 import { formatTime } from '@/lib/format-time';
-import { closePlayer, usePlayer } from '@/lib/player';
+import { closePlayer, togglePlay, usePlayer } from '@/lib/player';
 import { useColors } from '@/lib/theme';
 
+import { PlayPauseIcon } from './play-pause-icon';
 import { Text } from './ui/text';
 
-/** What is playing, or what to carry on with. The button below it, in the bottom bar, plays it. */
-export function MiniPlayer() {
-  const { track, loading, position, duration, closed } = usePlayer();
+/** What is playing, or what to carry on with. `playable` adds a play button, for pages whose bottom bar has none. */
+export function MiniPlayer({ playable }: { playable: boolean }) {
+  const { track, playing, loading, position, duration, closed } = usePlayer();
   const colors = useColors();
   if (!track || closed) return null;
 
@@ -26,7 +27,10 @@ export function MiniPlayer() {
         accessibilityHint="වාදකය විවෘත කරයි"
         onPress={() => router.navigate('/player')}
         className="min-h-14 flex-1 flex-row items-center gap-3">
-        <Image source={ART[track.art ?? track.id].image} style={{ width: 48, height: 48, borderRadius: 10 }} />
+        <Image
+          source={ART[track.art ?? track.id].image}
+          style={{ width: 48, height: 48, borderRadius: 10 }}
+        />
         <View className="flex-1">
           <Text numberOfLines={1} className="font-sans-semibold">
             {track.title}
@@ -42,6 +46,16 @@ export function MiniPlayer() {
           </View>
         </View>
       </Pressable>
+      {playable && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={playing ? 'නවත්වන්න' : 'අසන්න'}
+          accessibilityState={{ busy: loading }}
+          onPress={togglePlay}
+          className="h-12 w-12 items-center justify-center active:opacity-70">
+          <PlayPauseIcon playing={playing} size={28} color={colors.primary} />
+        </Pressable>
+      )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="වසන්න"

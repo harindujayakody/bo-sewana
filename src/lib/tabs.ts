@@ -15,6 +15,13 @@ export function tabFor(pathname: string): TabPath {
   return SECTIONS[pathname.split('/')[1]] ?? '/';
 }
 
+const AUDIO_SECTIONS = ['gathas', 'gatha', 'kavi-bana', 'pirith', 'player'];
+
+/** Pages about listening. They have play buttons of their own, so the middle button goes home. */
+export function isAudioPage(pathname: string) {
+  return AUDIO_SECTIONS.includes(pathname.split('/')[1]);
+}
+
 export function isTabPage(pathname: string) {
   return (TAB_PATHS as readonly string[]).includes(pathname);
 }

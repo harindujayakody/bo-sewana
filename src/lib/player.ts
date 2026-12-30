@@ -27,7 +27,8 @@ type PlayerState = {
   closed: boolean;
 };
 
-const lastTrack = ALL_TRACKS.find((track) => track.id === Storage.getItemSync(LAST_TRACK_KEY)) ?? null;
+const lastTrack =
+  ALL_TRACKS.find((track) => track.id === Storage.getItemSync(LAST_TRACK_KEY)) ?? null;
 
 const store = createStore<PlayerState>({
   track: lastTrack,
@@ -54,9 +55,13 @@ function unload() {
   const { track, position } = store.get();
   if (!audio) return;
   if (track) savePosition(track, position);
-  audio.clearLockScreenControls();
-  audio.remove();
+  const old = audio;
   audio = null;
+  old.clearLockScreenControls();
+  // remove() alone leaves the sound playing: only release() ends the native player.
+  old.pause();
+  old.remove();
+  old.release();
 }
 
 function load(track: Track) {
@@ -98,7 +103,10 @@ function load(track: Track) {
         .then(() => {
           if (audio === player) player.play();
         })
-        .catch(reportError);
+        .catch((error) => {
+          // Another track was chosen before this one was ready.
+          if (audio === player) reportError(error);
+        });
       return;
     }
 

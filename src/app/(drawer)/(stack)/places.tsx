@@ -8,7 +8,7 @@ import {
 } from '@maplibre/maplibre-react-native';
 import Navigation from 'lucide-react-native/icons/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { FlatList, Linking, Pressable, useColorScheme, View } from 'react-native';
+import { FlatList, Linking, Pressable, View } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { Text } from '@/components/ui/text';
@@ -62,8 +62,7 @@ function useMapOffline() {
 
 export default function PlacesScreen() {
   const colors = useColors();
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const style = useMemo(() => mapStyle(scheme), [scheme]);
+  const style = useMemo(() => mapStyle(), []);
   const camera = useRef<CameraRef>(null);
   const [selected, setSelected] = useState<Place | null>(null);
   const offline = useMapOffline();
