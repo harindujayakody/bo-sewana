@@ -49,7 +49,10 @@ export async function download(track: Track) {
       onProgress: ({ bytesWritten, totalBytes }) => {
         if (totalBytes > 0) {
           store.set({
-            [track.id]: { status: 'downloading', progress: bytesWritten / totalBytes },
+            [track.id]: {
+              status: 'downloading',
+              progress: bytesWritten / totalBytes,
+            },
           });
         }
       },
@@ -71,9 +74,23 @@ export function cancelDownload(track: Track) {
   tasks.get(track.id)?.cancel();
 }
 
-/** Everything saved on the phone, in bytes: recordings, and pictures kept after viewing. */
-export const downloadedBytes = () =>
-  [folder, WALLPAPER_FOLDER].reduce((sum, { exists, size }) => sum + (exists ? (size ?? 0) : 0), 0);
+/** Bytes saved on the phone, by kind. Pictures are the ones kept after viewing. */
+export function storageUse() {
+  const use = { pirith: 0, 'kavi-bana': 0, gatha: 0, pictures: 0 };
+  for (const file of folder.exists ? folder.list() : []) {
+    const kind = file.name.startsWith('pirith')
+      ? 'pirith'
+      : file.name.startsWith('gatha')
+        ? 'gatha'
+        : 'kavi-bana';
+    use[kind] += file.size ?? 0;
+  }
+  if (WALLPAPER_FOLDER.exists) use.pictures = WALLPAPER_FOLDER.size ?? 0;
+  return use;
+}
+
+/** Bytes still free on the phone. */
+export const freeSpace = () => Paths.availableDiskSpace;
 
 export function clearDownloads() {
   tasks.forEach((task) => task.cancel());

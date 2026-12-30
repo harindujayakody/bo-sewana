@@ -1,85 +1,42 @@
-# බෝ සෙවන (Bo Sewana)
+<p align="center">
+  <img src="brand/logo.svg" alt="බෝ සෙවණ (Bo Sewana)" width="460">
+</p>
 
-A Sinhala Buddhist companion app, made easy to use for people aged 40 and over.
-Android first, built with Expo and React Native so iOS can follow.
+<p align="center">
+  A Sinhala Buddhist app for listening, reading and remembering Poya days.<br>
+  Made for people aged 40 and over.
+</p>
 
-## Run it
+## What we do
 
-Needs Node 22+, the Android SDK and a JDK. Set `ANDROID_HOME` and `JAVA_HOME`.
-Expo Go will not work, because the app has its own native modules.
+Bo Sewana (බෝ සෙවණ, the shade of the Bo tree) puts pirith, kavi bana and gathas on a phone in a way
+that parents and grandparents can use without help. The text is large, every button has a Sinhala
+label, and recordings can be saved to play without internet. There is no account to create.
 
-```sh
-npm install
-npm run android     # builds, installs and starts the app
-npm start           # later runs, when only TypeScript changed
-```
+[Infiax](https://infiax.com) makes the app in Sri Lanka. Android comes first and iOS follows.
 
-Checks: `npm run typecheck`, `npm run lint`, `npm test`.
+## What the app covers
 
-## Firebase (Analytics and Crashlytics)
+| Section | What is in it |
+|---|---|
+| පිරිත් (pirith) | 12 recordings, from Mora Piritha at under 4 minutes to Atanatiya Piritha at almost 2 hours. Another 45 are listed as coming soon. |
+| කවි බණ (kavi bana) | 6 sermons in verse by four Theros |
+| ගාථා (gatha) | 4 recordings, including 108 rounds of Buddha Guna Vandana |
+| පොත් (books) | පූජා ගාථා පොත in five chapters and ධම්මපද ගාථා, with Sinhala meanings. Pages turn like paper. |
+| පෝය දින (Poya days) | Every date to December 2027, a reminder the evening before, and a home-screen widget |
+| පූජනීය ස්ථාන (sacred places) | 30 places on a map of Sri Lanka, with directions |
+| පින්තූර (pictures) | 13 wallpapers in 4K for the home and lock screens |
 
-The app runs without Firebase until you add its config:
+The player remembers where you stopped and keeps playing with the screen off. Any recording, book,
+gatha or picture can be shared as a picture card with a link.
 
-1. In the Firebase console, add an Android app with the package `com.infiax.bosewana`.
-2. Put `google-services.json` in the project root. It is git-ignored because this repo is public.
-3. Run `npx expo prebuild --clean`, then `npm run android`.
+## Project
 
-Crashlytics does not send reports from debug builds by default.
+- [ROADMAP.md](ROADMAP.md): what is done and what comes next
+- [BRAND.md](BRAND.md): logo, colour and type
+- [DEVELOPMENT.md](DEVELOPMENT.md): how to build and change the app
+- [Privacy policy](https://bosewana.web.app/privacy) and [terms](https://bosewana.web.app/terms)
 
-## AdMob
+## Contact
 
-Ads are off until the closed test is over. The switch is `ADS_ON` in `src/lib/ads-on.ts`.
-
-Only Google's test IDs are used. Before release, replace the app IDs in `app.config.ts`
-and `AD_UNITS` in `src/lib/ads.ts`, and set up a consent message in AdMob.
-A banner stays above the bottom bar, with a labelled gap so nobody taps it by mistake. One ad card sits
-among the කවි බණ and පිරිත් cards. A video in settings, played only when asked for, turns ads off for
-3 hours. Settings and policy pages have no ads.
-
-## Notifications
-
-Two local reminders, turned on by the user: the daily gatha at 6.30 am, and 6 pm on the evening
-before each Poya day. No server is needed.
-
-## Poya days and widget
-
-Dates are in `src/data/poya.ts` and run to December 2027. Add each new year from its gazette and
-release an update before the list ends. The Android widget (`src/widgets/poya-widget.tsx`) redraws
-every hour through `plugins/with-widget-refresh.js`. After changing the widget, rebuild the app.
-
-## Map and wallpapers
-
-Places are in `src/data/places.ts`. The map uses OpenStreetMap data from OpenFreeMap, which is free and
-needs no key but comes with no uptime guarantee. Its look is set in `src/lib/map-style.ts`.
-Wallpapers are 2160 × 3840 lossless WebP files in R2 (`wallpapers/<id>.webp`), made from the supplied
-artwork with Upscayl (High Fidelity). The app ships small previews. `modules/wallpaper` is a small Android module
-that sets them; iOS does not allow this.
-
-## Sharing
-
-Links look like `https://bosewana.web.app/listen/<id>`. `npm run pages` writes a page for each one,
-and runs before every `firebase deploy --only hosting`. For Android to open them straight in the app,
-add `docs/.well-known/assetlinks.json` with the SHA-256 of the Play signing key. Never add the debug
-key: it is public.
-
-## Design
-
-Lit pictures on plain white screens. Colours are in `src/lib/palette.json` and the
-shared card is `src/components/art-card.tsx`. Pictures for gathas, audio and books are in `assets/art`,
-listed in `src/data/art.ts`. Front page and Poya pictures are in `assets/scenes`, compressed from
-the supplied artwork (the Poya originals are in Git history, up to PR 44). Headings use Noto Serif Sinhala and the
-rest Noto Sans Sinhala: other bold Sinhala fonts
-we tried drop the mark in "ෝ", which misspells words.
-
-## Policy pages
-
-Texts are in `src/data/info-pages.ts` and shown in the app under සැකසුම්. `npm run pages` writes the
-same texts to `docs/` as web pages, and `firebase deploy --only hosting --project bo-sewana` publishes
-them to https://bosewana.web.app. Google Play's privacy link is https://bosewana.web.app/privacy.
-
-## Before release
-
-- `src/data/books.ts` stories are our own retellings and also need checking by a monk.
-
-- `src/data/gathas.ts` must be checked by a monk or Pali scholar. The Pali was compared with published
-  chanting books and SuttaCentral; the Sinhala meanings are our own.
+[apps@infiax.com](mailto:apps@infiax.com), +94 70 2000 880, [infiax.com](https://infiax.com)

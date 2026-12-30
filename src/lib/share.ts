@@ -9,7 +9,7 @@ import { reportError } from './firebase';
 /** The web pages written by `npm run pages`. They show the item and open it in the app. */
 const SITE = 'https://bosewana.web.app';
 
-const caption = (title: string, path: string) => `${title} · බෝ සෙවන\n${SITE}/${path}`;
+const caption = (title: string, path: string) => `${title} · බෝ සෙවණ\n${SITE}/${path}`;
 
 export async function shareLink(title: string, path: string) {
   await Share.share({ message: caption(title, path) }).catch(reportError);

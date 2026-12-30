@@ -4,7 +4,7 @@ import { type HostInstance, View } from 'react-native';
 
 import { type Art, pictureShape } from '@/data/art';
 
-import { BoLeaf } from './bo-leaf';
+import { BoLeaf, BoName } from './logo';
 import { Text } from './ui/text';
 
 export type ShareCardContent = {
@@ -37,7 +37,10 @@ export function ShareCard({
         contentFit="cover"
         contentPosition={verse ? { top: '30%', left: '50%' } : 'top'}
         onDisplay={onReady}
-        style={{ width: '100%', aspectRatio: verse ? 2 : (shape ?? pictureShape(art)) }}
+        style={{
+          width: '100%',
+          aspectRatio: verse ? 2 : (shape ?? pictureShape(art)),
+        }}
       />
       <View className="gap-5 px-7 pb-6 pt-5">
         {verse && (
@@ -67,10 +70,8 @@ export function ShareCard({
         <View
           className="flex-row items-center gap-3 border-t pt-4"
           style={{ borderColor: '#FFFFFF40' }}>
-          <BoLeaf height={32} color="#FFFFFF" vein={art.color} />
-          <Text allowFontScaling={false} variant="title" style={{ color: '#FFFFFF' }}>
-            බෝ සෙවන
-          </Text>
+          <BoLeaf height={32} color="#FFFFFF" />
+          <BoName height={22} color="#FFFFFF" />
           <Text
             allowFontScaling={false}
             variant="label"

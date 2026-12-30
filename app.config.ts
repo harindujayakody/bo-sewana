@@ -7,7 +7,7 @@ const hasFirebaseAndroid = existsSync('./google-services.json');
 const hasFirebaseIos = existsSync('./GoogleService-Info.plist');
 
 const config: ExpoConfig = {
-  name: 'බෝ සෙවන',
+  name: 'බෝ සෙවණ',
   slug: 'bo-sewana',
   scheme: 'bosewana',
   version: '1.0.0',
@@ -44,9 +44,9 @@ const config: ExpoConfig = {
       'android.permission.WRITE_EXTERNAL_STORAGE',
     ],
     adaptiveIcon: {
-      backgroundColor: '#A8121C',
+      backgroundColor: '#A8141C',
       foregroundImage: './assets/images/adaptive-foreground.png',
-      monochromeImage: './assets/images/adaptive-monochrome.png',
+      monochromeImage: './assets/images/adaptive-foreground.png',
     },
     ...(hasFirebaseAndroid && { googleServicesFile: './google-services.json' }),
   },
@@ -55,9 +55,13 @@ const config: ExpoConfig = {
     'expo-router',
     [
       'expo-splash-screen',
-      { backgroundColor: '#A8121C', image: './assets/images/splash.png', imageWidth: 160 },
+      {
+        backgroundColor: '#FFFFFF',
+        image: './assets/images/splash.png',
+        imageWidth: 267,
+      },
     ],
-    ['expo-notifications', { icon: './assets/images/notification.png', color: '#A8121C' }],
+    ['expo-notifications', { icon: './assets/images/notification.png', color: '#A8141C' }],
     [
       'expo-audio',
       {
