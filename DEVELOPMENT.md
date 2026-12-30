@@ -55,9 +55,9 @@ that sets them; iOS does not allow this.
 ## Sharing
 
 Links look like `https://bosewana.web.app/listen/<id>`. `npm run pages` writes a page for each one,
-and runs before every `firebase deploy --only hosting`. For Android to open them straight in the app,
-add `docs/.well-known/assetlinks.json` with the SHA-256 of the Play signing key. Never add the debug
-key: it is public.
+and runs before every `firebase deploy --only hosting`. Android opens them straight in the app
+because `docs/.well-known/assetlinks.json` lists the SHA-256 of all three Play signing keys (previous,
+current and post-quantum). Never add the debug key: it is public.
 
 ## Design
 

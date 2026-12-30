@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.infiax.bosewana",
+      "sha256_cert_fingerprints": [
+        "BE:09:DB:57:2B:DD:36:34:7E:C0:02:BA:7C:53:88:5E:62:3B:DF:CD:EE:22:A6:C5:F9:86:F6:2C:6D:C6:B7:41",
+        "21:0B:E5:1C:A1:9B:E8:71:1E:70:05:2B:C2:EE:15:AD:8A:5D:93:50:6A:AD:E8:A5:6C:47:5A:84:BF:34:02:59",
+        "7C:36:BA:B2:4C:65:B0:71:B9:83:8E:CB:F1:A5:D8:24:81:82:97:5B:B8:AE:14:20:02:0B:60:F6:90:18:F7:3C"
+      ]
+    }
+  }
+]
