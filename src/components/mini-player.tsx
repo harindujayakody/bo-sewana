@@ -21,7 +21,14 @@ export function MiniPlayer({ playable }: { playable: boolean }) {
   return (
     <Animated.View
       exiting={FadeOutDown.duration(160)}
-      className="flex-row items-center border-t border-border bg-card py-1.5 pl-4 pr-2">
+      className="flex-row items-center overflow-hidden rounded-xl bg-secondary"
+      style={{
+        marginHorizontal: 8,
+        marginBottom: 8,
+        marginTop: 4,
+        paddingLeft: 8,
+        paddingVertical: 6,
+      }}>
       <Pressable
         accessibilityRole="button"
         accessibilityHint="වාදකය විවෘත කරයි"
@@ -38,12 +45,6 @@ export function MiniPlayer({ playable }: { playable: boolean }) {
           <Text variant="label" numberOfLines={1} className="text-muted-foreground">
             {loading ? 'සූදානම් වෙමින්…' : `${formatTime(position)} / ${formatTime(duration)}`}
           </Text>
-          <View className="mt-1 h-1 overflow-hidden rounded-full bg-border">
-            <View
-              className="h-1 bg-primary"
-              style={{ width: `${duration > 0 ? (position / duration) * 100 : 0}%` }}
-            />
-          </View>
         </View>
       </Pressable>
       {playable && (
@@ -61,10 +62,18 @@ export function MiniPlayer({ playable }: { playable: boolean }) {
         accessibilityLabel="වසන්න"
         onPress={closePlayer}
         className="h-12 w-12 items-center justify-center">
-        <View className="h-8 w-8 items-center justify-center rounded-full bg-secondary">
-          <X size={18} color={colors.foreground} />
-        </View>
+        <X size={22} color={colors['muted-foreground']} />
       </Pressable>
+      <View
+        className="bg-primary"
+        style={{
+          position: 'absolute',
+          left: 0,
+          bottom: 0,
+          height: 3,
+          width: `${duration > 0 ? (position / duration) * 100 : 0}%`,
+        }}
+      />
     </Animated.View>
   );
 }
