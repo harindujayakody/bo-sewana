@@ -28,18 +28,18 @@ const page = (title, content, head = '') => `<!doctype html>
 ${head}
 <style>
 body { margin: 0; font: 18px/1.8 'Noto Sans Sinhala', system-ui, sans-serif; color: #1a1420; background: #fff; }
-header { background: #a8121c; padding: 20px; }
+header { background: #a8141c; padding: 20px; }
 header a { color: #fff; font-weight: 700; font-size: 22px; text-decoration: none; }
 main { max-width: 680px; margin: 0 auto; padding: 24px 20px 64px; }
 h1 { font-size: 30px; line-height: 1.4; } h2 { font-size: 21px; margin: 32px 0 0; } p { margin: 8px 0; }
-a { color: #a8121c; overflow-wrap: anywhere; } li { padding: 6px 0; }
+a { color: #a8141c; overflow-wrap: anywhere; } li { padding: 6px 0; }
 .share { text-align: center; } .share img { width: 100%; max-width: 340px; border-radius: 20px; }
-.open { display: inline-block; margin: 12px 0; padding: 14px 32px; border-radius: 14px; background: #a8121c; color: #fff; font-weight: 700; text-decoration: none; }
+.open { display: inline-block; margin: 12px 0; padding: 14px 32px; border-radius: 14px; background: #a8141c; color: #fff; font-weight: 700; text-decoration: none; }
 section[lang=en] { border-top: 1px solid #dedde6; margin-top: 48px; }
 </style>
 </head>
 <body>
-<header><a href="/">බෝ සෙවන</a></header>
+<header><a href="/">බෝ සෙවණ</a></header>
 <main>
 ${content}
 </main>
@@ -68,7 +68,7 @@ const list = INFO_PAGES.map(
   ({ id, title, english }) =>
     `<li><a href="${id}.html">${escape(title)}${english ? ` / ${english.title}` : ''}</a></li>`,
 ).join('\n');
-writeFileSync('docs/index.html', page('බෝ සෙවන', `<h1>බෝ සෙවන</h1>\n<ul>\n${list}\n</ul>`));
+writeFileSync('docs/index.html', page('බෝ සෙවණ', `<h1>බෝ සෙවණ</h1>\n<ul>\n${list}\n</ul>`));
 
 // The app's data files are written for Metro: resolve them, and read each picture as its path.
 registerHooks({
@@ -107,10 +107,10 @@ for (const [type, items] of Object.entries(shared)) {
 <img src="${image}" alt="">
 <h1>${escape(title)}</h1>
 <p>${escape(note)}</p>
-<a class="open" href="bosewana://${type}/${id}">බෝ සෙවන යෙදුමෙන් බලන්න</a>
+<a class="open" href="bosewana://${type}/${id}">බෝ සෙවණ යෙදුමෙන් බලන්න</a>
 </div>`,
         `<meta property="og:title" content="${escape(title)}">
-<meta property="og:description" content="${escape(note)} · බෝ සෙවන">
+<meta property="og:description" content="${escape(note)} · බෝ සෙවණ">
 <meta property="og:image" content="${SITE}${image}">
 <meta property="og:url" content="${SITE}/${type}/${id}">`,
       ),

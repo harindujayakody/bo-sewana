@@ -9,7 +9,7 @@ export type Track = {
 };
 
 // shortcut: R2's test address, which Cloudflare limits. Move to a custom domain before release.
-export const R2 = 'https://pub-bb82bec40ee04a9a86a1a7c9d8d5120a.r2.dev';
+export const R2 = 'https://bosewana.infiax.com';
 
 export const TRACKS: Track[] = [
   {

@@ -69,7 +69,7 @@ export function ReminderSwitch({ reminder }: { reminder: Reminder }) {
         <View pointerEvents="none" importantForAccessibility="no-hide-descendants">
           <Switch
             value={on}
-            trackColor={{ false: colors.border, true: colors.primary }}
+            trackColor={{ false: '#B4B0C0', true: colors.primary }}
             thumbColor={on ? colors['primary-foreground'] : colors['muted-foreground']}
           />
         </View>

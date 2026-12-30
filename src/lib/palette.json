@@ -3,13 +3,13 @@
   "foreground": "#1A1420",
   "card": "#FFFFFF",
   "card-foreground": "#1A1420",
-  "primary": "#A8121C",
+  "primary": "#A8141C",
   "primary-foreground": "#FFFFFF",
   "secondary": "#F1F1F6",
   "secondary-foreground": "#1A1420",
   "muted": "#F1F1F6",
   "muted-foreground": "#575362",
-  "accent": "#A8121C",
+  "accent": "#A8141C",
   "accent-foreground": "#FFFFFF",
   "border": "#DEDDE6"
 }

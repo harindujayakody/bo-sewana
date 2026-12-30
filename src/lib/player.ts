@@ -134,7 +134,7 @@ function load(track: Track) {
 
   player.setActiveForLockScreen(
     true,
-    { title: track.title, artist: 'බෝ සෙවන', albumTitle: track.theme },
+    { title: track.title, artist: 'බෝ සෙවණ', albumTitle: track.theme },
     {
       showSeekBackward: true,
       showSeekForward: true,

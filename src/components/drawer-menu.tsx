@@ -14,16 +14,19 @@ import { INFO_PAGES } from '@/data/info-pages';
 import { SECTIONS } from '@/lib/sections';
 import { useColors } from '@/lib/theme';
 
-import { BoLeaf } from './bo-leaf';
+import { BoLeaf, BoName } from './logo';
 import { Text } from './ui/text';
 
-const BAND = '#A8121C';
+const BAND = '#A8141C';
 
 const PAGES = [
   { id: 'privacy', icon: ShieldCheck },
   { id: 'terms', icon: FileText },
   { id: 'about', icon: Info },
-].map((link) => ({ ...link, label: INFO_PAGES.find(({ id }) => id === link.id)!.title }));
+].map((link) => ({
+  ...link,
+  label: INFO_PAGES.find(({ id }) => id === link.id)!.title,
+}));
 
 export function DrawerMenu({ close }: { close: () => void }) {
   const insets = useSafeAreaInsets();
@@ -40,10 +43,8 @@ export function DrawerMenu({ close }: { close: () => void }) {
       <View
         className="flex-row items-center gap-4 px-6 pb-5"
         style={{ paddingTop: insets.top + 20, backgroundColor: BAND }}>
-        <BoLeaf height={56} color="#FFC21A" vein={BAND} />
-        <Text variant="display" style={{ color: '#FFFFFF' }}>
-          බෝ සෙවන
-        </Text>
+        <BoLeaf height={60} color="#FFFFFF" />
+        <BoName height={32} color="#FFFFFF" />
       </View>
       <ScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}

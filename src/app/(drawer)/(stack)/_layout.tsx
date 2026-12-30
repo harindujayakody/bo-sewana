@@ -1,5 +1,7 @@
 import { Stack } from 'expo-router';
+import { useDrawerProgress } from 'expo-router/drawer';
 import { View } from 'react-native';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 
 import { AppHeader } from '@/components/app-header';
 import { BottomBar } from '@/components/bottom-bar';
@@ -9,8 +11,14 @@ export const unstable_settings = { anchor: '(tabs)' };
 
 /** Every page of the app. They move above the bottom bar, which stays where it is. */
 export default function StackLayout() {
+  const drawer = useDrawerProgress();
+  // The page softens behind the open menu. Phones before Android 12 only get the dark backdrop.
+  const behindMenu = useAnimatedStyle(() => ({
+    filter: drawer.get() > 0 ? [{ blur: drawer.get() * 8 }] : [],
+  }));
+
   return (
-    <View className="flex-1">
+    <Animated.View style={[{ flex: 1 }, behindMenu]}>
       <View className="flex-1 overflow-hidden">
         <Stack
           screenOptions={{
@@ -36,6 +44,6 @@ export default function StackLayout() {
         </Stack>
       </View>
       <BottomBar />
-    </View>
+    </Animated.View>
   );
 }

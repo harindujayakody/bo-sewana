@@ -1,6 +1,6 @@
 import Share2 from 'lucide-react-native/icons/share-2';
 import X from 'lucide-react-native/icons/x';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   type HostInstance,
   Modal,
@@ -9,7 +9,16 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
 import { shareCard, shareLink } from '@/lib/share';
 import { useColors } from '@/lib/theme';
@@ -33,15 +42,13 @@ export function ShareButton(props: Props) {
         className="h-12 w-12 items-center justify-center rounded-full bg-secondary active:opacity-60">
         <Share2 size={22} color={colors.primary} />
       </Pressable>
-      <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
-        <ShareSheet {...props} close={() => setOpen(false)} />
-      </Modal>
+      {open && <ShareSheet {...props} onClosed={() => setOpen(false)} />}
     </>
   );
 }
 
-/** Shows the card as it will be sent. */
-function ShareSheet({ path, close, ...card }: Props & { close: () => void }) {
+/** Shows the card as it will be sent. Drag it down, or tap outside, to close. */
+function ShareSheet({ path, onClosed, ...card }: Props & { onClosed: () => void }) {
   const colors = useColors();
   const { bottom } = useSafeAreaInsets();
   const window = useWindowDimensions();
@@ -52,57 +59,93 @@ function ShareSheet({ path, close, ...card }: Props & { close: () => void }) {
     ? Math.min(1, (window.width - 64) / CARD_WIDTH, (window.height * 0.56) / height)
     : 0;
 
+  // How far down the sheet is. It starts and ends below the screen.
+  const y = useSharedValue(window.height);
+  useEffect(() => {
+    y.set(withTiming(0, { duration: 320, easing: Easing.out(Easing.cubic) }));
+  }, [y]);
+
+  function close() {
+    y.set(
+      withTiming(window.height, { duration: 220, easing: Easing.in(Easing.quad) }, () =>
+        scheduleOnRN(onClosed)
+      )
+    );
+  }
+
+  const drag = Gesture.Pan()
+    .activeOffsetY(8)
+    .onUpdate(({ translationY }) => y.set(Math.max(0, translationY)))
+    .onEnd(({ translationY, velocityY }) => {
+      if (translationY > 140 || velocityY > 900) scheduleOnRN(close);
+      else y.set(withSpring(0, { damping: 26, stiffness: 260 }));
+    });
+
+  const sheetStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: Math.max(0, y.get()) }],
+  }));
+  const backdropStyle = useAnimatedStyle(() => ({ opacity: 1 - y.get() / window.height }));
+
   async function send(how: () => Promise<void>) {
     await how();
     close();
   }
 
   return (
-    <View className="flex-1 justify-end">
-      <Pressable
-        accessibilityLabel="වසන්න"
-        onPress={close}
-        style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0, 0, 0, 0.65)' }]}
-      />
-      <View
-        className="gap-4 rounded-t-3xl bg-background px-5 pt-3"
-        style={{ paddingBottom: bottom + 16 }}>
-        <View className="flex-row items-center">
-          <Text variant="title" accessibilityRole="header" className="flex-1">
-            බෙදාගන්න
-          </Text>
+    <Modal visible transparent animationType="none" onRequestClose={close}>
+      {/* A modal is a window of its own, so gestures need their own root in it. */}
+      <GestureHandlerRootView style={{ flex: 1, justifyContent: 'flex-end' }}>
+        <Animated.View style={[StyleSheet.absoluteFill, backdropStyle]}>
           <Pressable
-            accessibilityRole="button"
             accessibilityLabel="වසන්න"
             onPress={close}
-            className="h-12 w-12 items-center justify-center rounded-full active:bg-secondary">
-            <X size={26} color={colors.foreground} />
-          </Pressable>
-        </View>
-        <View
-          className="self-center overflow-hidden rounded-2xl"
-          style={{ width: CARD_WIDTH * scale, height: height * scale }}>
-          <View
-            onLayout={({ nativeEvent }) => setHeight(nativeEvent.layout.height)}
-            style={{
-              position: 'absolute',
-              width: CARD_WIDTH,
-              transform: [{ scale: scale || 1 }],
-              transformOrigin: 'top left',
-            }}>
-            <ShareCard ref={view} {...card} onReady={() => setReady(true)} />
-          </View>
-        </View>
-        <Button
-          disabled={!ready || !height}
-          onPress={() => send(() => shareCard(view, card.title, path))}>
-          <Share2 size={22} color={colors['primary-foreground']} />
-          <Text>පින්තූරය බෙදාගන්න</Text>
-        </Button>
-        <Button variant="outline" onPress={() => send(() => shareLink(card.title, path))}>
-          <Text>සබැඳිය පමණක්</Text>
-        </Button>
-      </View>
-    </View>
+            className="flex-1"
+            style={{ backgroundColor: 'rgba(0, 0, 0, 0.65)' }}
+          />
+        </Animated.View>
+        <GestureDetector gesture={drag}>
+          <Animated.View
+            className="gap-4 rounded-t-3xl bg-background px-5 pt-3"
+            style={[{ paddingBottom: bottom + 16 }, sheetStyle]}>
+            <View className="h-1.5 w-12 self-center rounded-full bg-border" />
+            <View className="flex-row items-center">
+              <Text variant="title" accessibilityRole="header" className="flex-1">
+                බෙදාගන්න
+              </Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="වසන්න"
+                onPress={close}
+                className="h-12 w-12 items-center justify-center rounded-full active:bg-secondary">
+                <X size={26} color={colors.foreground} />
+              </Pressable>
+            </View>
+            <View
+              className="self-center overflow-hidden rounded-2xl"
+              style={{ width: CARD_WIDTH * scale, height: height * scale }}>
+              <View
+                onLayout={({ nativeEvent }) => setHeight(nativeEvent.layout.height)}
+                style={{
+                  position: 'absolute',
+                  width: CARD_WIDTH,
+                  transform: [{ scale: scale || 1 }],
+                  transformOrigin: 'top left',
+                }}>
+                <ShareCard ref={view} {...card} onReady={() => setReady(true)} />
+              </View>
+            </View>
+            <Button
+              disabled={!ready || !height}
+              onPress={() => send(() => shareCard(view, card.title, path))}>
+              <Share2 size={22} color={colors['primary-foreground']} />
+              <Text>පින්තූරය බෙදාගන්න</Text>
+            </Button>
+            <Button variant="outline" onPress={() => send(() => shareLink(card.title, path))}>
+              <Text>සබැඳිය පමණක්</Text>
+            </Button>
+          </Animated.View>
+        </GestureDetector>
+      </GestureHandlerRootView>
+    </Modal>
   );
 }

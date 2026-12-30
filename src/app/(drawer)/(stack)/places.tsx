@@ -85,6 +85,7 @@ export default function PlacesScreen() {
           mapStyle={style}
           touchPitch={false}
           touchRotate={false}
+          attribution={false}
           logo={false}>
           <Camera ref={camera} initialViewState={{ bounds: SRI_LANKA }} minZoom={5} maxZoom={16} />
           <GeoJSONSource
@@ -116,6 +117,20 @@ export default function PlacesScreen() {
             </Marker>
           )}
         </Map>
+        {/* The credit the map data asks for, in place of the map's own 21 dp button. */}
+        <Pressable
+          accessibilityRole="link"
+          onPress={() =>
+            Linking.openURL('https://www.openstreetmap.org/copyright').catch(reportError)
+          }
+          className="absolute bottom-0 right-0 min-h-12 justify-end active:opacity-60">
+          <Text
+            className="bg-card px-2"
+            maxFontSizeMultiplier={1.2}
+            style={{ fontSize: 12, lineHeight: 20 }}>
+            © OpenMapTiles © OpenStreetMap
+          </Text>
+        </Pressable>
         {offline && (
           <View className="absolute inset-x-4 top-4 rounded-xl bg-card p-4">
             <Text>සිතියම පෙන්වීමට අන්තර්ජාලය අවශ්‍යයි. ස්ථාන ලැයිස්තුව පහතින් බලන්න.</Text>

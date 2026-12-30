@@ -10,7 +10,7 @@ import { type Book, bookPages } from '@/data/books';
 import { sized, useTextSize } from '@/lib/text-size';
 import { useColors } from '@/lib/theme';
 
-import { BoLeaf } from './bo-leaf';
+import { BoLeaf } from './logo';
 import { PageTurn } from './page-turn';
 import { ShareButton } from './share-button';
 import { Button } from './ui/button';
@@ -32,7 +32,10 @@ export function BookReader({ book }: { book: Book }) {
         <ScrollView contentContainerClassName="gap-4 px-4 pb-6 pt-2">
           <View
             className="justify-end overflow-hidden rounded-3xl"
-            style={{ backgroundColor: art.color, minHeight: height < 700 ? 200 : 280 }}>
+            style={{
+              backgroundColor: art.color,
+              minHeight: height < 700 ? 200 : 280,
+            }}>
             <Image
               source={art.image}
               contentFit="cover"
@@ -62,13 +65,16 @@ export function BookReader({ book }: { book: Book }) {
       return (
         <ScrollView contentContainerClassName="gap-6 px-4 pb-6 pt-8">
           <View className="items-center gap-4 px-4">
-            <BoLeaf height={72} color={colors.primary} vein={colors.background} />
+            <BoLeaf height={72} color={colors.primary} />
             <Text variant="display" accessibilityRole="header" className="text-center">
               {page.chapter.title}
             </Text>
           </View>
           <Contents
-            items={page.chapter.gathas.map(({ title }, step) => ({ title, at: number + 1 + step }))}
+            items={page.chapter.gathas.map(({ title }, step) => ({
+              title,
+              at: number + 1 + step,
+            }))}
             onOpen={setIndex}
           />
         </ScrollView>

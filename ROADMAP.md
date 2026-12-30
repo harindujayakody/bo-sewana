@@ -1,4 +1,4 @@
-# Bo Sewana (බෝ සෙවන) roadmap
+# Bo Sewana (බෝ සෙවණ) roadmap
 
 An easy-to-use Sinhala Buddhist app for people aged 40 and over. Android first, iOS later.
 
@@ -18,6 +18,10 @@ Update this file in every commit that moves a phase forward.
 ## 1. Foundation
 
 - [x] Expo app, theme, Sinhala fonts, white for everyone (no dark mode)
+- [x] New logo, app icon and white splash screen from the brand kit, with the leaf lifting off the page
+- [x] Settings redesigned in cards, with the space each kind of download uses
+- [x] The page blurs and darkens behind the open side menu
+- [x] Every button at least 48 dp
 - [x] Splash screen, drawer, page transitions, home screen
 - [x] Bottom bar with four labelled tabs and a play button in the middle, on every page
 - [x] Middle button goes home on gatha, kavi bana and pirith pages, where the mini-player has its own play button
@@ -57,7 +61,7 @@ Update this file in every commit that moves a phase forward.
 - [x] First two kavi bana, by Badulle Samitha Thero, with their own pictures
 - [x] Four more kavi bana, by Matale Sumangala, Nawagaththegama Siri Sugatha and Pannipitiye Suseela Theros
 - [ ] Permission and credits for the 12 pirith and 6 kavi bana recordings
-- [ ] Custom domain for the audio in place of the r2.dev test address
+- [x] Audio and wallpapers from our own address, bosewana.infiax.com
 - [x] Carry on from where the listener stopped
 - [x] Mini-player above the bottom bar, with a close button
 - [x] Download for offline listening
@@ -90,6 +94,7 @@ Update this file in every commit that moves a phase forward.
 
 - [x] Share button for audio, gathas, books and wallpapers, with a web page behind every link
 - [ ] Play signing key in `docs/.well-known/assetlinks.json`, so shared links open straight in the app
+- [x] Share screen closes with a drag down
 - [x] Picture cards for sharing, with the verse, the app's name and the link
 - [x] Clear downloads in settings
 - [x] Privacy, ads, terms, data deletion, contact, credits and about pages in the app, stored on the phone
@@ -100,7 +105,9 @@ Update this file in every commit that moves a phase forward.
 - [ ] After the closed test: real AdMob IDs and consent message, then ads back on
 - [ ] Play data-safety form
 - [ ] Test on real phones with people aged 40 and over
-- [ ] Signed release build and store listing
+- [x] Signed .aab and .apk, checked against Google Play's 16 KB rule
+- [x] Store screenshots, feature graphic and promo video, made from the signed app
+- [ ] Store listing: description, content rating, and the advertising ID and background audio declarations
 
 ## 8. iOS
 
