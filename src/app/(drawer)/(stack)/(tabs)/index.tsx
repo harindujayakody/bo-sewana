@@ -8,8 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { SceneCard, type Scene } from '@/components/scene-card';
 import { Text } from '@/components/ui/text';
 import { BOOKS } from '@/data/books';
-import { ALL_GATHAS } from '@/data/gathas';
-import { PIRITH, TRACKS } from '@/data/kavi-bana';
+import { GATHA_TRACKS, PIRITH, TRACKS } from '@/data/kavi-bana';
 import { PLACES } from '@/data/places';
 import { poyaArt } from '@/data/poya-art';
 import { WALLPAPERS } from '@/data/wallpapers';
@@ -59,7 +58,7 @@ function useScenes(): Scene[][] {
         image: require('@/assets/scenes/gathas.webp'),
         color: '#140A29',
         title: 'ගාථා',
-        note: `ගාථා ${ALL_GATHAS.length}`,
+        note: `ගාථා ${GATHA_TRACKS.length}`,
         weight: 1.48,
         onPress: () => router.navigate('/gathas'),
       },

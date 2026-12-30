@@ -1,26 +1,12 @@
-import { router } from 'expo-router';
 import { ScrollView } from 'react-native';
 
-import { ArtCard, CardGrid, SectionTitle } from '@/components/art-card';
-import { ART } from '@/data/art';
-import { GATHA_GROUPS } from '@/data/gathas';
+import { TrackGrid } from '@/components/track-grid';
+import { GATHA_TRACKS } from '@/data/kavi-bana';
 
 export default function GathasScreen() {
   return (
-    <ScrollView contentContainerClassName="pb-8">
-      {GATHA_GROUPS.flatMap((group) => [
-        <SectionTitle key={group.title}>{group.title}</SectionTitle>,
-        <CardGrid key={`${group.title}-cards`}>
-          {group.gathas.map(({ id, title }) => (
-            <ArtCard
-              key={id}
-              art={ART[id]}
-              title={title}
-              onPress={() => router.navigate({ pathname: '/gatha/[id]', params: { id } })}
-            />
-          ))}
-        </CardGrid>,
-      ])}
+    <ScrollView contentContainerClassName="pb-8 pt-1">
+      <TrackGrid tracks={GATHA_TRACKS} />
     </ScrollView>
   );
 }

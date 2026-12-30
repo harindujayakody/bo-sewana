@@ -7,7 +7,7 @@ Update this file in every commit that moves a phase forward.
 | Phase | Status |
 |---|---|
 | 1. Foundation | Done |
-| 2. Gathas | Done, text needs a monk's check |
+| 2. Gathas | 4 recordings in, text needs a monk's check |
 | 3. Kavi bana and pirith audio | 18 recordings in, more needed |
 | 4. Poya days | Done for Android |
 | 5. Map and wallpapers | Done for Android |
@@ -39,10 +39,10 @@ Update this file in every commit that moves a phase forward.
 
 ## 2. Gathas
 
-- [x] 31 gathas in six groups, with Sinhala meanings, readable offline
+- [x] ගාථා page shows only supplied recordings, like කවි බණ: 4 so far, enhanced and compressed, streamed from R2
+- [x] Gatha texts with Sinhala meanings, in the two gatha books and the daily gatha
 - [x] Text-size buttons that remember the choice
-- [x] Picture card and play button for every gatha
-- [ ] A real recording for each gatha (all play one sample tone now)
+- [x] Sample tone removed
 - [ ] Pali and meanings checked by a monk or Pali scholar
 
 ## 3. Kavi bana and pirith audio
@@ -62,7 +62,6 @@ Update this file in every commit that moves a phase forward.
 - [x] Download for offline listening
 - [x] Background play and lock-screen controls
 - [ ] Add licensed recordings of the other 45 pirith
-- [ ] Move recordings from this repo to proper file hosting
 
 ## 4. Poya days
 

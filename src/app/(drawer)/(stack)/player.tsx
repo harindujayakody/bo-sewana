@@ -14,7 +14,6 @@ import { Text } from '@/components/ui/text';
 import { ART, pictureShape } from '@/data/art';
 import { formatTime } from '@/lib/format-time';
 import { BACK_SECONDS, FORWARD_SECONDS, seekTo, skip, togglePlay, usePlayer } from '@/lib/player';
-import { trackPath } from '@/lib/tabs';
 import { useColors } from '@/lib/theme';
 
 /** One page that never scrolls: the controls keep their size and the picture takes what is left. */
@@ -33,9 +32,7 @@ export default function PlayerScreen() {
     <View className="flex-1 gap-4 px-6 pb-4">
       <Stack.Screen
         options={{
-          headerRight: () => (
-            <ShareButton title={track.title} path={`${trackPath(track.id)}/${track.id}`} />
-          ),
+          headerRight: () => <ShareButton title={track.title} path={`listen/${track.id}`} />,
         }}
       />
       <View

@@ -1,6 +1,6 @@
 // Writes the app's policy pages, and a page for everything that can be shared, to docs/.
 // Run with `npm run pages`.
-import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { basename } from 'node:path';
 
@@ -76,7 +76,7 @@ registerHooks({
     next(/^\.\.?\/[^.]+$/.test(name) ? `${name}.ts` : name, context),
 });
 globalThis.require = (path) => path.replace('@/', '');
-const [{ ALL_GATHAS }, { TRACKS, PIRITH }, { BOOKS }, { WALLPAPERS }, { ART }] = await Promise.all(
+const [{ DAILY_GATHAS }, { ALL_TRACKS }, { BOOKS }, { WALLPAPERS }, { ART }] = await Promise.all(
   ['gathas', 'kavi-bana', 'books', 'wallpapers', 'art'].map(
     (name) => import(`../src/data/${name}.ts`),
   ),
@@ -84,11 +84,15 @@ const [{ ALL_GATHAS }, { TRACKS, PIRITH }, { BOOKS }, { WALLPAPERS }, { ART }] =
 
 const SITE = 'https://bosewana.web.app';
 const shared = {
-  listen: [...TRACKS, ...PIRITH].map(({ id, title, theme }) => [id, title, theme, ART[id].image]),
-  gatha: ALL_GATHAS.map(({ id, title }) => [id, title, 'ගාථාව සහ තේරුම', ART[id].image]),
+  listen: ALL_TRACKS.map(({ id, title, theme }) => [id, title, theme, ART[id].image]),
+  gatha: DAILY_GATHAS.map(({ id, title }) => [id, title, 'ගාථාව සහ තේරුම', ART[id].image]),
   book: BOOKS.map(({ id, title, about }) => [id, title, about, ART[id].image]),
   wallpaper: WALLPAPERS.map(({ id, title, preview }) => [id, title, '4K බිතුපත', preview]),
 };
+// Start clean, so removed items do not keep their old pages.
+for (const folder of ['images', ...Object.keys(shared)]) {
+  rmSync(`docs/${folder}`, { recursive: true, force: true });
+}
 mkdirSync('docs/images', { recursive: true });
 for (const [type, items] of Object.entries(shared)) {
   mkdirSync(`docs/${type}`, { recursive: true });

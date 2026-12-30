@@ -43,7 +43,7 @@ export const INFO_PAGES: InfoPage[] = [
       {
         heading: 'සිතියම සහ හඬ පට',
         text: [
-          'සිතියම OpenFreeMap වෙතින්ද, හඬ පට GitHub සහ Cloudflare වෙතින්ද ලැබේ. එවිට ඔබගේ IP ලිපිනය එම සේවාවලට පෙනේ. ඔබ සිටින ස්ථානය අපි නොවිමසමු.',
+          'සිතියම OpenFreeMap වෙතින්ද, හඬ පට Cloudflare වෙතින්ද ලැබේ. එවිට ඔබගේ IP ලිපිනය එම සේවාවලට පෙනේ. ඔබ සිටින ස්ථානය අපි නොවිමසමු.',
         ],
       },
       {
@@ -81,7 +81,7 @@ export const INFO_PAGES: InfoPage[] = [
         {
           heading: 'Map and audio',
           text: [
-            'Map images come from OpenFreeMap and audio files from GitHub and Cloudflare. These services see your IP address when they deliver them.',
+            'Map images come from OpenFreeMap and audio files from Cloudflare. These services see your IP address when they deliver them.',
           ],
         },
         {
