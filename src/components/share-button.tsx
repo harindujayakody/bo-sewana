@@ -94,7 +94,7 @@ function ShareSheet({ path, onClosed, ...card }: Props & { onClosed: () => void 
   return (
     <Modal visible transparent animationType="none" onRequestClose={close}>
       {/* A modal is a window of its own, so gestures need their own root in it. */}
-      <GestureHandlerRootView className="flex-1 justify-end">
+      <GestureHandlerRootView style={{ flex: 1, justifyContent: 'flex-end' }}>
         <Animated.View style={[StyleSheet.absoluteFill, backdropStyle]}>
           <Pressable
             accessibilityLabel="වසන්න"

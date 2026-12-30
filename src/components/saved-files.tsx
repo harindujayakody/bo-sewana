@@ -1,9 +1,10 @@
+import { useFocusEffect } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
 import AudioLines from 'lucide-react-native/icons/audio-lines';
 import Flower2 from 'lucide-react-native/icons/flower-2';
 import Headphones from 'lucide-react-native/icons/headphones';
 import ImageIcon from 'lucide-react-native/icons/image';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Alert, View } from 'react-native';
 
 import { clearDownloads, freeSpace, storageUse } from '@/lib/downloads';
@@ -31,6 +32,12 @@ export function SavedFiles() {
   const colors = useColors();
   const [use, setUse] = useState(storageUse);
   const [free, setFree] = useState(freeSpace);
+  const refresh = useCallback(() => {
+    setUse(storageUse());
+    setFree(freeSpace());
+  }, []);
+  // The page stays open underneath while more is downloaded elsewhere.
+  useFocusEffect(refresh);
   const total = Object.values(use).reduce((sum, bytes) => sum + bytes, 0);
 
   function confirm() {
@@ -44,8 +51,7 @@ export function SavedFiles() {
           style: 'destructive',
           onPress: () => {
             clearDownloads();
-            setUse(storageUse());
-            setFree(freeSpace());
+            refresh();
           },
         },
       ]
