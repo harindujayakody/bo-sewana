@@ -2,6 +2,7 @@
   "hosting": {
     "site": "bosewana",
     "public": "docs",
-    "cleanUrls": true
+    "cleanUrls": true,
+    "predeploy": "npm run pages"
   }
 }

@@ -20,6 +20,19 @@ const config: ExpoConfig = {
   },
   android: {
     package: 'com.infiax.bosewana',
+    // Shared links open the app once docs/.well-known/assetlinks.json holds the Play signing key.
+    intentFilters: [
+      {
+        action: 'VIEW',
+        autoVerify: true,
+        category: ['BROWSABLE', 'DEFAULT'],
+        data: ['/listen', '/gatha', '/book', '/wallpaper'].map((pathPrefix) => ({
+          scheme: 'https',
+          host: 'bosewana.web.app',
+          pathPrefix: `${pathPrefix}/`,
+        })),
+      },
+    ],
     // Added by the map and file libraries, but this app never uses location or shared storage.
     blockedPermissions: [
       'android.permission.ACCESS_COARSE_LOCATION',

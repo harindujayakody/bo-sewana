@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { Redirect, Stack, useLocalSearchParams } from 'expo-router';
 import { FlatList, StyleSheet, View } from 'react-native';
 
+import { ShareButton } from '@/components/share-button';
 import { TextSizeBar } from '@/components/text-size-bar';
 import { Text } from '@/components/ui/text';
 import { ART } from '@/data/art';
@@ -17,7 +18,12 @@ export default function BookScreen() {
   const art = ART[book.id];
   return (
     <View className="flex-1">
-      <Stack.Screen options={{ title: book.title }} />
+      <Stack.Screen
+        options={{
+          title: book.title,
+          headerRight: () => <ShareButton title={book.title} path={`book/${book.id}`} />,
+        }}
+      />
       <FlatList
         data={book.chapters}
         keyExtractor={(chapter) => chapter.title}

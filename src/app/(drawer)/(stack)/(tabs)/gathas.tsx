@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
 import { ScrollView } from 'react-native';
 
-import { AdCard } from '@/components/ad-card';
 import { ArtCard, CardGrid, SectionTitle } from '@/components/art-card';
 import { ART } from '@/data/art';
 import { GATHA_GROUPS } from '@/data/gathas';
@@ -22,7 +21,6 @@ export default function GathasScreen() {
           ))}
         </CardGrid>,
       ])}
-      <AdCard />
     </ScrollView>
   );
 }

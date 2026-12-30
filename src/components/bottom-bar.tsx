@@ -5,13 +5,14 @@ import BookOpen from 'lucide-react-native/icons/book-open';
 import Flower2 from 'lucide-react-native/icons/flower-2';
 import Headphones from 'lucide-react-native/icons/headphones';
 import House from 'lucide-react-native/icons/house';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { usePlayer } from '@/lib/player';
-import { isAudioPage, isTabPage, tabFor, trackTab, type TabPath } from '@/lib/tabs';
+import { hasBanner, isAudioPage, isTabPage, tabFor, trackTab, type TabPath } from '@/lib/tabs';
 import { useColors } from '@/lib/theme';
 
+import { AdBanner } from './ad-banner';
 import { MiniPlayer } from './mini-player';
 import { MIDDLE_SIZE, PlayButton } from './play-button';
 import { Text } from './ui/text';
@@ -20,6 +21,7 @@ import { Text } from './ui/text';
 export function BottomBar() {
   const { bottom } = useSafeAreaInsets();
   const pathname = usePathname();
+  const { height } = useWindowDimensions();
   const playingId = usePlayer((state) => state.track?.id);
   const audioPage = isAudioPage(pathname);
   const current = pathname === '/player' && playingId ? trackTab(playingId) : tabFor(pathname);
@@ -40,6 +42,8 @@ export function BottomBar() {
       {(isTabPage(pathname) || audioPage) && pathname !== '/player' && (
         <MiniPlayer playable={audioPage} />
       )}
+      {/* On a short phone the player needs that room for its picture. */}
+      {hasBanner(pathname) && (pathname !== '/player' || height >= 700) && <AdBanner />}
       <View
         accessibilityRole="tablist"
         className="flex-row items-center border-t border-border px-1"

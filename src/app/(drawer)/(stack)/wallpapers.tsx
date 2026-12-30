@@ -1,29 +1,41 @@
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, View } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 
 import { Text } from '@/components/ui/text';
 import { WALLPAPERS } from '@/data/wallpapers';
 
 export default function WallpapersScreen() {
   return (
-    <ScrollView contentContainerClassName="pb-6">
-      <View className="flex-row flex-wrap px-2 pt-2">
-        {WALLPAPERS.map(({ id, title, image }) => (
-          <Pressable
-            key={id}
-            accessibilityRole="button"
-            onPress={() => router.navigate({ pathname: '/wallpaper/[id]', params: { id } })}
-            className="w-1/2 p-2 active:opacity-80">
-            <Image
-              source={image}
-              contentFit="cover"
-              style={{ aspectRatio: 0.62, borderRadius: 14 }}
-            />
-            <Text className="pt-2">{title}</Text>
-          </Pressable>
-        ))}
-      </View>
-    </ScrollView>
+    <FlatList
+      data={WALLPAPERS}
+      numColumns={2}
+      keyExtractor={({ id }) => id}
+      contentContainerClassName="px-2.5 pb-6 pt-1"
+      renderItem={({ item: { id, title, preview } }) => (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.navigate({ pathname: '/wallpaper/[id]', params: { id } })}
+          className="w-1/2 p-1.5 active:opacity-70">
+          <Image source={preview} style={{ aspectRatio: 9 / 16, borderRadius: 16 }} />
+          <View className="flex-row items-center gap-2 px-1 pb-3 pt-2">
+            <Text variant="card" className="flex-1">
+              {title}
+            </Text>
+            <Badge4K />
+          </View>
+        </Pressable>
+      )}
+    />
+  );
+}
+
+function Badge4K() {
+  return (
+    <View className="rounded-md bg-secondary px-2">
+      <Text variant="label" className="font-sans-semibold text-muted-foreground">
+        4K
+      </Text>
+    </View>
   );
 }

@@ -22,12 +22,18 @@ export function trackTab(id: string): TabPath {
   return id.startsWith('pirith-') ? '/pirith' : '/gathas';
 }
 
+/** Where a shared recording opens. Gathas have a page of their own to read. */
+export const trackPath = (id: string) => (trackTab(id) === '/gathas' ? 'gatha' : 'listen');
+
 const AUDIO_SECTIONS = ['gathas', 'gatha', 'kavi-bana', 'pirith', 'player'];
 
 /** Pages about listening. They have play buttons of their own, so the middle button goes home. */
 export function isAudioPage(pathname: string) {
   return AUDIO_SECTIONS.includes(pathname.split('/')[1]);
 }
+
+/** Every page but settings and the policy texts, which have no content of their own to fund. */
+export const hasBanner = (pathname: string) => !/^\/(settings|info)(\/|$)/.test(pathname);
 
 export function isTabPage(pathname: string) {
   return (TAB_PATHS as readonly string[]).includes(pathname);

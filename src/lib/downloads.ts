@@ -2,6 +2,7 @@ import { Directory, File, Paths, type DownloadTask } from 'expo-file-system';
 
 import { ALL_TRACKS, type Track } from '@/data/kavi-bana';
 
+import { WALLPAPER_FOLDER } from './wallpaper-file';
 import { reportError } from './firebase';
 import { createStore } from './store';
 
@@ -68,6 +69,16 @@ export async function download(track: Track) {
 
 export function cancelDownload(track: Track) {
   tasks.get(track.id)?.cancel();
+}
+
+/** Everything saved on the phone, in bytes: recordings, and pictures kept after viewing. */
+export const downloadedBytes = () =>
+  [folder, WALLPAPER_FOLDER].reduce((sum, { exists, size }) => sum + (exists ? (size ?? 0) : 0), 0);
+
+export function clearDownloads() {
+  tasks.forEach((task) => task.cancel());
+  for (const saved of [folder, WALLPAPER_FOLDER]) if (saved.exists) saved.delete();
+  store.set(Object.fromEntries(Object.keys(store.get()).map((id) => [id, undefined])));
 }
 
 export function removeDownload(track: Track) {

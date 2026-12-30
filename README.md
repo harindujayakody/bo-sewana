@@ -29,8 +29,10 @@ Crashlytics does not send reports from debug builds by default.
 ## AdMob
 
 Only Google's test IDs are used. Before release, replace the app IDs in `app.config.ts`
-and the native unit in `src/components/ad-card.tsx`, and set up a consent message in AdMob.
-The ad uses the app's own card, colours and fonts. Ads stay off the reading screens.
+and `AD_UNITS` in `src/lib/ads.ts`, and set up a consent message in AdMob.
+A banner stays above the bottom bar, with a labelled gap so nobody taps it by mistake. One ad card sits
+among the කවි බණ and පිරිත් cards. A video in settings, played only when asked for, turns ads off for
+3 hours. Settings and policy pages have no ads.
 
 ## Notifications
 
@@ -47,8 +49,16 @@ every hour through `plugins/with-widget-refresh.js`. After changing the widget, 
 
 Places are in `src/data/places.ts`. The map uses OpenStreetMap data from OpenFreeMap, which is free and
 needs no key but comes with no uptime guarantee. Its look is set in `src/lib/map-style.ts`.
-Wallpapers are original artwork in `assets/wallpapers`. `modules/wallpaper` is a small Android module
+Wallpapers are 2160 × 3840 lossless WebP files in R2 (`wallpapers/<id>.webp`), made from the supplied
+artwork with Upscayl (High Fidelity). The app ships small previews. `modules/wallpaper` is a small Android module
 that sets them; iOS does not allow this.
+
+## Sharing
+
+Links look like `https://bosewana.web.app/listen/<id>`. `npm run pages` writes a page for each one,
+and runs before every `firebase deploy --only hosting`. For Android to open them straight in the app,
+add `docs/.well-known/assetlinks.json` with the SHA-256 of the Play signing key. Never add the debug
+key: it is public.
 
 ## Design
 

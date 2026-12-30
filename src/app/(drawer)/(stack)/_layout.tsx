@@ -17,7 +17,12 @@ export default function StackLayout() {
             // The one place that sets page transitions for the whole app.
             animation: 'ios_from_right',
             header: ({ navigation, options }) => (
-              <AppHeader title={options.title ?? ''} action="back" onPress={navigation.goBack} />
+              <AppHeader
+                title={options.title ?? ''}
+                action="back"
+                onPress={navigation.goBack}
+                right={options.headerRight?.({})}
+              />
             ),
           }}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
@@ -26,7 +31,7 @@ export default function StackLayout() {
           <Stack.Screen name="player" options={{ title: 'දැන් අසමින්' }} />
           <Stack.Screen name="poya" options={{ title: 'පෝය දින' }} />
           <Stack.Screen name="places" options={{ title: 'පූජනීය ස්ථාන' }} />
-          <Stack.Screen name="wallpapers" options={{ title: 'බිතුපත්' }} />
+          <Stack.Screen name="wallpapers" options={{ title: 'පින්තූර & බිතුපත්' }} />
           <Stack.Screen name="settings" options={{ title: 'සැකසුම්' }} />
         </Stack>
       </View>
