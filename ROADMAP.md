@@ -109,8 +109,10 @@ Update this file in every commit that moves a phase forward.
 - [x] Store screenshots, feature graphic and promo video, made from the signed app
 - [x] Store listing drafted in Play Console in English and Sinhala, with phone and tablet screenshots (text in `store/listing`)
 - [x] Upload the .aab to the closed test draft
-- [ ] Choose countries and testers for the closed test
-- [ ] App content forms: content rating, advertising ID and background audio
+- [x] Choose countries and testers for the closed test
+- [ ] Send the closed test for review, then run it with at least 12 testers for 14 days
+- [x] App content forms: content rating (3+), data safety, advertising ID and the rest
+- [ ] When ads are turned on: update the Ads, Advertising ID and Data safety forms
 
 ## 8. iOS
 
