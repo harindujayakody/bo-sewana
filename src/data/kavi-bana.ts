@@ -32,6 +32,34 @@ export const TRACKS: Track[] = [
     url: `${RECORDINGS}/kavi-bana/kavi-yashodhara.m4a`,
     seconds: 1033,
   },
+  {
+    id: 'kavi-saman-deva',
+    title: 'සමන් දේව කරුණාව',
+    theme: 'පූජ්‍ය මාතලේ සුමංගල හිමි',
+    url: `${RECORDINGS}/kavi-bana/kavi-saman-deva.m4a`,
+    seconds: 1251,
+  },
+  {
+    id: 'kavi-siddhartha',
+    title: 'සිද්ධාර්ථාවර්ජනය',
+    theme: 'පූජ්‍ය නවගත්තේගම සිරි සුගත හිමි',
+    url: `${RECORDINGS}/kavi-bana/kavi-siddhartha.m4a`,
+    seconds: 2175,
+  },
+  {
+    id: 'kavi-budu-hamuduruwane',
+    title: 'බුදු හාමුදුරුවනේ',
+    theme: 'පූජ්‍ය පන්නිපිටියේ සුසීල හිමි',
+    url: `${RECORDINGS}/kavi-bana/kavi-budu-hamuduruwane.m4a`,
+    seconds: 1938,
+  },
+  {
+    id: 'kavi-sasaraka-duka',
+    title: 'සසරක දුක දැකලා',
+    theme: 'පූජ්‍ය මාතලේ සුමංගල හිමි',
+    url: `${RECORDINGS}/kavi-bana/kavi-sasaraka-duka.m4a`,
+    seconds: 1218,
+  },
 ];
 
 export const pirithTracks = (ids: readonly PirithId[]): Track[] =>

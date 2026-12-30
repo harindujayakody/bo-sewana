@@ -78,4 +78,24 @@ export const ART: Record<string, Art> = {
     color: '#1C0D12',
     cover: true,
   },
+  'kavi-saman-deva': {
+    image: require('@/assets/art/kavi-saman-deva.webp'),
+    color: '#5F4F55',
+    cover: true,
+  },
+  'kavi-siddhartha': {
+    image: require('@/assets/art/kavi-siddhartha.webp'),
+    color: '#2D4E41',
+    cover: true,
+  },
+  'kavi-budu-hamuduruwane': {
+    image: require('@/assets/art/kavi-budu-hamuduruwane.webp'),
+    color: '#3A4F21',
+    cover: true,
+  },
+  'kavi-sasaraka-duka': {
+    image: require('@/assets/art/kavi-sasaraka-duka.webp'),
+    color: '#31384E',
+    cover: true,
+  },
 };

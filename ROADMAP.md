@@ -8,7 +8,7 @@ Update this file in every commit that moves a phase forward.
 |---|---|
 | 1. Foundation | Done |
 | 2. Gathas | Done, text needs a monk's check |
-| 3. Kavi bana and pirith audio | 14 recordings in, more needed |
+| 3. Kavi bana and pirith audio | 18 recordings in, more needed |
 | 4. Poya days | Done for Android |
 | 5. Map and wallpapers | Done for Android |
 | 6. Books | Done, stories need a monk's check |
@@ -50,7 +50,8 @@ Update this file in every commit that moves a phase forward.
 - [x] Supplied pictures for the 12 main pirith
 - [x] First 12 pirith recordings, evened out in volume and hosted on Cloudflare R2
 - [x] First two kavi bana, by Badulle Samitha Thero, with their own pictures
-- [ ] Permission and credits for the 12 pirith and 2 kavi bana recordings
+- [x] Four more kavi bana, by Matale Sumangala, Nawagaththegama Siri Sugatha and Pannipitiye Suseela Theros
+- [ ] Permission and credits for the 12 pirith and 6 kavi bana recordings
 - [ ] Custom domain for the audio in place of the r2.dev test address
 - [ ] Listening collections of 15 minutes to 8 hours
 - [x] Carry on from where the listener stopped
