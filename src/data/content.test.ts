@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { ALL_GATHAS } from './gathas.ts';
+import { DAILY_GATHAS } from './gathas.ts';
 import { CONTACTS, INFO_PAGES } from './info-pages.ts';
 import { PIRITH_CATEGORIES, PIRITH_LIST } from './pirith.ts';
 import { POYA_DAYS, poyaPicture } from './poya.ts';
@@ -12,11 +12,13 @@ const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf
 test('every gatha, track and book has its picture', () => {
   const art = read('./art.ts');
   const ids = [
-    ...ALL_GATHAS.map((gatha) => gatha.id),
+    ...DAILY_GATHAS.map((gatha) => gatha.id),
     ...[...read('./books.ts').matchAll(/id: '(book-[a-z]+)'/g)].map((match) => match[1]),
-    ...[...read('./kavi-bana.ts').matchAll(/id: '(kavi-[a-z-]+)'/g)].map((match) => match[1]),
+    ...[...read('./kavi-bana.ts').matchAll(/id: '((?:kavi|gatha)-[a-z-]+)'/g)].map(
+      (match) => match[1]
+    ),
   ];
-  assert.ok(ids.length > ALL_GATHAS.length + 6);
+  assert.ok(ids.length > DAILY_GATHAS.length + 10);
   for (const id of ids) {
     assert.match(art, new RegExp(`^  '?${id}'?: `, 'm'));
     assert.ok(existsSync(new URL(`../../assets/art/${id}.webp`, import.meta.url)), id);

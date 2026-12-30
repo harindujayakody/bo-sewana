@@ -1,28 +1,17 @@
 import { Image } from 'expo-image';
 import { Stack } from 'expo-router';
-import Pause from 'lucide-react-native/icons/pause';
-import Play from 'lucide-react-native/icons/play';
 import { ScrollView, View } from 'react-native';
 
 import { ART } from '@/data/art';
 import type { Gatha } from '@/data/gathas';
-import { gathaTrack } from '@/data/kavi-bana';
-import { play, togglePlay, usePlayer } from '@/lib/player';
 import { sized, useTextSize } from '@/lib/text-size';
-import { useColors } from '@/lib/theme';
 
 import { ShareButton } from './share-button';
 import { TextSizeBar } from './text-size-bar';
-import { Button } from './ui/button';
 import { Text } from './ui/text';
 
 export function GathaReader({ gatha }: { gatha: Gatha }) {
   const size = useTextSize();
-  const colors = useColors();
-  const current = usePlayer((state) => state.track?.id === gatha.id);
-  const playing = usePlayer((state) => state.playing);
-  const active = current && playing;
-  const Icon = active ? Pause : Play;
   const art = ART[gatha.id];
 
   return (
@@ -65,16 +54,7 @@ export function GathaReader({ gatha }: { gatha: Gatha }) {
         </View>
       </ScrollView>
 
-      <TextSizeBar size={size}>
-        <Button onPress={() => (current ? togglePlay() : play(gathaTrack(gatha)))}>
-          <Icon
-            size={22}
-            color={colors['primary-foreground']}
-            fill={colors['primary-foreground']}
-          />
-          <Text>{active ? 'නවත්වන්න' : 'අසන්න'}</Text>
-        </Button>
-      </TextSizeBar>
+      <TextSizeBar size={size} />
     </View>
   );
 }

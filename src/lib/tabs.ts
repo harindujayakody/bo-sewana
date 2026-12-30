@@ -22,10 +22,7 @@ export function trackTab(id: string): TabPath {
   return id.startsWith('pirith-') ? '/pirith' : '/gathas';
 }
 
-/** Where a shared recording opens. Gathas have a page of their own to read. */
-export const trackPath = (id: string) => (trackTab(id) === '/gathas' ? 'gatha' : 'listen');
-
-const AUDIO_SECTIONS = ['gathas', 'gatha', 'kavi-bana', 'pirith', 'player'];
+const AUDIO_SECTIONS = ['gathas', 'kavi-bana', 'pirith', 'player'];
 
 /** Pages about listening. They have play buttons of their own, so the middle button goes home. */
 export function isAudioPage(pathname: string) {

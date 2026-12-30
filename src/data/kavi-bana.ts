@@ -1,4 +1,3 @@
-import { ALL_GATHAS, type Gatha } from './gathas';
 import { PIRITH_LIST, type Pirith } from './pirith';
 
 export type Track = {
@@ -8,9 +7,6 @@ export type Track = {
   url: string;
   seconds: number;
 };
-
-// Generated bell tones, for testing only. Replace with licensed recordings before release.
-const SAMPLES = 'https://raw.githubusercontent.com/harindujayakody/bo-sewana/main/samples';
 
 // shortcut: R2's test address, which Cloudflare limits. Move to a custom domain before release.
 export const R2 = 'https://pub-bb82bec40ee04a9a86a1a7c9d8d5120a.r2.dev';
@@ -60,19 +56,41 @@ export const TRACKS: Track[] = [
   },
 ];
 
+export const GATHA_TRACKS: Track[] = [
+  {
+    id: 'gatha-pansil',
+    title: 'තෙරුවන් නැමදීම සහ පන්සිල්',
+    theme: 'සදහම් තිලිණ',
+    url: `${R2}/gatha/gatha-pansil.m4a`,
+    seconds: 322,
+  },
+  {
+    id: 'gatha-ithipiso',
+    title: 'බුදු ගුණ වන්දනාව (108 වරක්)',
+    theme: 'පූජ්‍ය කිරිබත්ගොඩ ඤාණානන්ද හිමි',
+    url: `${R2}/gatha/gatha-ithipiso.m4a`,
+    seconds: 4179,
+  },
+  {
+    id: 'gatha-rathnamali',
+    title: 'රත්නමාලි ගාථා රත්නය',
+    theme: 'ගාථා',
+    url: `${R2}/gatha/gatha-rathnamali.m4a`,
+    seconds: 428,
+  },
+  {
+    id: 'gatha-chaththa',
+    title: 'ඡත්ත මානවක ගාථා',
+    theme: 'සිංහල තේරුම සමඟ',
+    url: `${R2}/gatha/gatha-chaththa.m4a`,
+    seconds: 236,
+  },
+];
+
 /** Only pirith with a recording. The rest are shown as coming soon. */
 export const PIRITH: Track[] = Object.entries<Pirith>(PIRITH_LIST).flatMap(
   ([id, { title, seconds }]) =>
     seconds ? [{ id, title, theme: 'පිරිත්', url: `${R2}/pirith/${id}.m4a`, seconds }] : []
 );
 
-// shortcut: every gatha plays the same bell tone, until each has its own recording.
-export const gathaTrack = ({ id, title }: Gatha): Track => ({
-  id,
-  title,
-  theme: 'ගාථා · නියැදි හඬ',
-  url: `${SAMPLES}/sample-3.mp3`,
-  seconds: 120,
-});
-
-export const ALL_TRACKS = [...TRACKS, ...PIRITH, ...ALL_GATHAS.map(gathaTrack)];
+export const ALL_TRACKS = [...TRACKS, ...GATHA_TRACKS, ...PIRITH];
