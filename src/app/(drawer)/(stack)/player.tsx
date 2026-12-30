@@ -23,7 +23,7 @@ export default function PlayerScreen() {
   const [dragging, setDragging] = useState<number | null>(null);
   if (!track) return <Redirect href="/kavi-bana" />;
 
-  const art = ART[track.art ?? track.id];
+  const art = ART[track.id];
   const shown = dragging ?? position;
   const width = Math.min(area.width, area.height * pictureShape(art));
 

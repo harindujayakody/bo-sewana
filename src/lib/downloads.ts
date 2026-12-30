@@ -14,9 +14,12 @@ const fileFor = (track: Track) =>
   new File(folder, `${track.id}${track.url.slice(track.url.lastIndexOf('.'))}`);
 const tasks = new Map<string, DownloadTask>();
 
+// Read once: asking for each file in turn slows the app's start.
+const saved = new Set(folder.exists ? folder.list().map((file) => file.name) : []);
+
 const store = createStore<Record<string, Download | undefined>>(
   Object.fromEntries(
-    ALL_TRACKS.filter((track) => fileFor(track).exists).map((track) => [
+    ALL_TRACKS.filter((track) => saved.has(fileFor(track).name)).map((track) => [
       track.id,
       { status: 'done' },
     ])

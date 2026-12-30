@@ -21,6 +21,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Splash screen, drawer, page transitions, home screen
 - [x] Bottom bar with four labelled tabs and a play button in the middle, on every page
 - [x] Middle button goes home on gatha, kavi bana and pirith pages, where the mini-player has its own play button
+- [x] Speed: only the cards that change redraw while audio plays, and less work at start
 - [x] Bottom bar redesigned: one red button, plain tabs with the open one in red, and a rounded mini-player
 - [x] Front page as a masonry grid of eight scenes that fit one screen, with opening and press animations
 - [x] A picture for each Poya on the front page and Poya page, changing by date
@@ -47,7 +48,7 @@ Update this file in every commit that moves a phase forward.
 
 - [x] Player with play, pause, skip and seek
 - [x] Player redesigned as one white page that never scrolls, with cards to match
-- [x] Pirith section, opened from the front page: 15 main pirith and eight categories, 57 in all
+- [x] Pirith page redesigned: a pirith for today, eight filters, the 12 recorded pirith, and the other 45 marked ළඟදීම
 - [x] Supplied pictures for the 12 main pirith
 - [x] First 12 pirith recordings, evened out in volume and hosted on Cloudflare R2
 - [x] First two kavi bana, by Badulle Samitha Thero, with their own pictures
@@ -59,7 +60,7 @@ Update this file in every commit that moves a phase forward.
 - [x] Mini-player above the bottom bar, with a close button
 - [x] Download for offline listening
 - [x] Background play and lock-screen controls
-- [ ] Replace the sample tones of the other 45 pirith with licensed recordings
+- [ ] Add licensed recordings of the other 45 pirith
 - [ ] Move recordings from this repo to proper file hosting
 
 ## 4. Poya days

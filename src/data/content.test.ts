@@ -4,7 +4,7 @@ import { test } from 'node:test';
 
 import { ALL_GATHAS } from './gathas.ts';
 import { CONTACTS, INFO_PAGES } from './info-pages.ts';
-import { MAIN_PIRITH, PIRITH_CATEGORIES, PIRITH_LIST } from './pirith.ts';
+import { PIRITH_CATEGORIES, PIRITH_LIST } from './pirith.ts';
 import { POYA_DAYS, poyaPicture } from './poya.ts';
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
@@ -23,18 +23,18 @@ test('every gatha, track and book has its picture', () => {
   }
 });
 
-test('every pirith has a picture, and is in the main list or a category', () => {
+test('every recorded pirith has a picture, and categories only name real ones', () => {
   const art = read('./art.ts');
-  const listed = new Set<string>([
-    ...MAIN_PIRITH,
-    ...PIRITH_CATEGORIES.flatMap((item) => item.pirith),
-  ]);
-  for (const [id, pirith] of Object.entries(PIRITH_LIST)) {
-    const picture = 'art' in pirith ? pirith.art : id;
-    assert.ok(art.includes(`/${picture}.webp'`), id);
-    assert.ok(listed.delete(id), id);
+  const recorded = Object.entries(PIRITH_LIST).filter(([, pirith]) => 'seconds' in pirith);
+  assert.equal(recorded.length, 12);
+  for (const [id] of recorded) assert.ok(art.includes(`/${id}.webp'`), id);
+  for (const { id, pirith } of PIRITH_CATEGORIES) {
+    for (const name of pirith) assert.ok(name in PIRITH_LIST, name);
+    assert.ok(
+      recorded.some(([name]) => (pirith as string[]).includes(name)),
+      `${id} has audio`
+    );
   }
-  assert.deepEqual([...listed], [], 'categories only name pirith that exist');
 });
 
 test('every Poya has its picture', () => {

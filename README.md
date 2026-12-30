@@ -55,7 +55,7 @@ that sets them; iOS does not allow this.
 Lit pictures on plain white screens. Colours are in `src/lib/palette.json` and the
 shared card is `src/components/art-card.tsx`. Pictures for gathas, audio and books are in `assets/art`,
 listed in `src/data/art.ts`. Front page and Poya pictures are in `assets/scenes`, compressed from
-the supplied artwork. Headings use Noto Serif Sinhala and the
+the supplied artwork (the Poya originals are in Git history, up to PR 44). Headings use Noto Serif Sinhala and the
 rest Noto Sans Sinhala: other bold Sinhala fonts
 we tried drop the mark in "ෝ", which misspells words.
 

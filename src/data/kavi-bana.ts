@@ -1,5 +1,5 @@
 import { ALL_GATHAS, type Gatha } from './gathas';
-import { PIRITH_LIST, type Pirith, type PirithId } from './pirith';
+import { PIRITH_LIST, type Pirith } from './pirith';
 
 export type Track = {
   id: string;
@@ -7,8 +7,6 @@ export type Track = {
   theme: string;
   url: string;
   seconds: number;
-  /** Whose picture it uses, when it has none of its own. */
-  art?: string;
 };
 
 // Generated bell tones, for testing only. Replace with licensed recordings before release.
@@ -62,27 +60,11 @@ export const TRACKS: Track[] = [
   },
 ];
 
-export const pirithTracks = (ids: readonly PirithId[]): Track[] =>
-  ids.map((id) => {
-    const pirith: Pirith = PIRITH_LIST[id];
-    return pirith.seconds
-      ? {
-          id,
-          ...pirith,
-          theme: 'පිරිත්',
-          url: `${RECORDINGS}/pirith/${id}.m4a`,
-          seconds: pirith.seconds,
-        }
-      : {
-          id,
-          ...pirith,
-          theme: 'පිරිත් · නියැදි හඬ',
-          url: `${SAMPLES}/sample-1.mp3`,
-          seconds: 150,
-        };
-  });
-
-export const PIRITH = pirithTracks(Object.keys(PIRITH_LIST) as PirithId[]);
+/** Only pirith with a recording. The rest are shown as coming soon. */
+export const PIRITH: Track[] = Object.entries<Pirith>(PIRITH_LIST).flatMap(
+  ([id, { title, seconds }]) =>
+    seconds ? [{ id, title, theme: 'පිරිත්', url: `${RECORDINGS}/pirith/${id}.m4a`, seconds }] : []
+);
 
 // shortcut: every gatha plays the same bell tone, until each has its own recording.
 export const gathaTrack = ({ id, title }: Gatha): Track => ({
