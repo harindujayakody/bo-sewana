@@ -32,7 +32,14 @@ export default function PlayerScreen() {
     <View className="flex-1 gap-4 px-6 pb-4">
       <Stack.Screen
         options={{
-          headerRight: () => <ShareButton title={track.title} path={`listen/${track.id}`} />,
+          headerRight: () => (
+            <ShareButton
+              title={track.title}
+              note={track.theme}
+              art={art}
+              path={`listen/${track.id}`}
+            />
+          ),
         }}
       />
       <View
