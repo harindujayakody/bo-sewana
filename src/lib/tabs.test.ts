@@ -11,13 +11,13 @@ test('pages light up the tab they belong to', () => {
   assert.equal(trackTab('kavi-yashodhara'), '/kavi-bana');
   assert.equal(trackTab('pirith-ratana'), '/pirith');
   assert.equal(trackTab('gatha-pansil'), '/gathas');
-  assert.equal(tabFor('/book/book-kisa'), '/books');
+  assert.equal(tabFor('/book/book-puja'), '/books');
   assert.equal(tabFor('/places'), '/');
 });
 
 test('only the four main pages count as tab pages', () => {
   assert.equal(isTabPage('/books'), true);
-  assert.equal(isTabPage('/book/book-kisa'), false);
+  assert.equal(isTabPage('/book/book-puja'), false);
 });
 
 test('the middle button goes home on audio pages and plays on the others', () => {

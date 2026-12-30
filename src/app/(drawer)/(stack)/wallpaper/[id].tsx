@@ -68,7 +68,14 @@ function Viewer({ wallpaper: { id, title, preview } }: { wallpaper: Wallpaper })
       <Stack.Screen
         options={{
           title,
-          headerRight: () => <ShareButton title={title} path={`wallpaper/${id}`} />,
+          headerRight: () => (
+            <ShareButton
+              title={title}
+              art={{ image: preview, color: colors.foreground }}
+              shape={0.8}
+              path={`wallpaper/${id}`}
+            />
+          ),
         }}
       />
       {/* The preview shows at once, and the full picture takes its place when it arrives. */}

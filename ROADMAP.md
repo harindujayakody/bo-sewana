@@ -11,7 +11,7 @@ Update this file in every commit that moves a phase forward.
 | 3. Kavi bana and pirith audio | 18 recordings in, more needed |
 | 4. Poya days | Done for Android |
 | 5. Map and wallpapers | Done for Android |
-| 6. Books | Done, stories need a monk's check |
+| 6. Books | Two gatha books done |
 | 7. Play Store release | Next |
 | 8. iOS | Later |
 
@@ -79,8 +79,9 @@ Update this file in every commit that moves a phase forward.
 
 ## 6. Books
 
-- [x] Three bana stories and two gatha books, with text-size buttons
-- [ ] Stories checked by a monk
+- [x] Two gatha books, with text-size buttons (the three bana stories were removed)
+- [x] පූජා ගාථා පොත in five chapters, with a contents page
+- [x] Pages turn like paper, with the ඊළඟ button or a swipe
 - [ ] More books
 - [ ] Videos (the front page card says coming soon)
 
@@ -88,6 +89,7 @@ Update this file in every commit that moves a phase forward.
 
 - [x] Share button for audio, gathas, books and wallpapers, with a web page behind every link
 - [ ] Play signing key in `docs/.well-known/assetlinks.json`, so shared links open straight in the app
+- [x] Picture cards for sharing, with the verse, the app's name and the link
 - [x] Clear downloads in settings
 - [x] Privacy, ads, terms, data deletion, contact, credits and about pages in the app, stored on the phone
 - [x] Privacy, terms and about in the side menu

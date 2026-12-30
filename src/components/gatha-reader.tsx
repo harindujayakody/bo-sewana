@@ -18,7 +18,14 @@ export function GathaReader({ gatha }: { gatha: Gatha }) {
     <View className="flex-1">
       <Stack.Screen
         options={{
-          headerRight: () => <ShareButton title={gatha.title} path={`gatha/${gatha.id}`} />,
+          headerRight: () => (
+            <ShareButton
+              title={gatha.title}
+              verse={gatha.lines}
+              art={art}
+              path={`gatha/${gatha.id}`}
+            />
+          ),
         }}
       />
       <ScrollView className="flex-1" contentContainerClassName="gap-7 px-4 pb-10 pt-2">
