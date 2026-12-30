@@ -93,7 +93,7 @@ Update this file in every commit that moves a phase forward.
 ## 7. Play Store release
 
 - [x] Share button for audio, gathas, books and wallpapers, with a web page behind every link
-- [ ] Play signing key in `docs/.well-known/assetlinks.json`, so shared links open straight in the app
+- [x] Play signing key in `docs/.well-known/assetlinks.json`, so shared links open straight in the app
 - [x] Share screen closes with a drag down
 - [x] Picture cards for sharing, with the verse, the app's name and the link
 - [x] Clear downloads in settings
@@ -108,7 +108,8 @@ Update this file in every commit that moves a phase forward.
 - [x] Signed .aab and .apk, checked against Google Play's 16 KB rule
 - [x] Store screenshots, feature graphic and promo video, made from the signed app
 - [x] Store listing drafted in Play Console in English and Sinhala, with phone and tablet screenshots (text in `store/listing`)
-- [ ] Upload the .aab to the closed test draft, then choose countries and testers
+- [x] Upload the .aab to the closed test draft
+- [ ] Choose countries and testers for the closed test
 - [ ] App content forms: content rating, advertising ID and background audio
 
 ## 8. iOS
