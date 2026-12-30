@@ -6,8 +6,10 @@ import { useColors } from '@/lib/theme';
 
 import { PlayPauseIcon } from './play-pause-icon';
 
-const SIZE = 66;
-const STROKE = 4;
+/** Shared with the Home button that takes its place on audio pages. */
+export const MIDDLE_SIZE = 58;
+const SIZE = MIDDLE_SIZE;
+const STROKE = 3;
 const RADIUS = (SIZE - STROKE) / 2;
 const LENGTH = 2 * Math.PI * RADIUS;
 
@@ -46,7 +48,9 @@ export function PlayButton() {
           fill="none"
         />
       </Svg>
-      <View className="h-[52px] w-[52px] items-center justify-center rounded-full bg-primary">
+      <View
+        className="items-center justify-center rounded-full bg-primary"
+        style={{ width: SIZE - 10, height: SIZE - 10 }}>
         <PlayPauseIcon playing={playing} size={26} color={colors['primary-foreground']} />
       </View>
     </Pressable>

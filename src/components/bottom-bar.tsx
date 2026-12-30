@@ -1,5 +1,6 @@
 import { router, usePathname } from 'expo-router';
 import type { LucideIcon } from 'lucide-react-native';
+import AudioLines from 'lucide-react-native/icons/audio-lines';
 import BookOpen from 'lucide-react-native/icons/book-open';
 import Flower2 from 'lucide-react-native/icons/flower-2';
 import Headphones from 'lucide-react-native/icons/headphones';
@@ -7,87 +8,97 @@ import House from 'lucide-react-native/icons/house';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { isAudioPage, isTabPage, tabFor, type TabPath } from '@/lib/tabs';
+import { usePlayer } from '@/lib/player';
+import { isAudioPage, isTabPage, tabFor, trackTab, type TabPath } from '@/lib/tabs';
 import { useColors } from '@/lib/theme';
-import { cn } from '@/lib/utils';
 
 import { MiniPlayer } from './mini-player';
-import { PlayButton } from './play-button';
+import { MIDDLE_SIZE, PlayButton } from './play-button';
 import { Text } from './ui/text';
 
 /** On every page. The mini-player rests on top of it on the main pages and the audio ones. */
 export function BottomBar() {
   const { bottom } = useSafeAreaInsets();
   const pathname = usePathname();
+  const { track } = usePlayer();
   const audioPage = isAudioPage(pathname);
+  const current = pathname === '/player' && track ? trackTab(track.id) : tabFor(pathname);
+
+  function open(href: TabPath) {
+    if (pathname === href) return;
+    // Closes any open page on the way, so pages never pile up. Pirith opens over the main pages.
+    if (href === '/pirith' && isTabPage(pathname)) router.navigate(href);
+    else router.dismissTo(href);
+  }
+
+  const tab = (href: TabPath, label: string, icon: LucideIcon) => (
+    <Tab label={label} icon={icon} focused={current === href} onPress={() => open(href)} />
+  );
 
   return (
-    <View>
+    <View className="bg-card">
       {(isTabPage(pathname) || audioPage) && pathname !== '/player' && (
         <MiniPlayer playable={audioPage} />
       )}
       <View
         accessibilityRole="tablist"
-        className="flex-row items-center border-t border-border bg-card px-1 pt-2"
-        style={{ paddingBottom: bottom + 4 }}>
-        <Tab href="/" label="මුල් පිටුව" icon={House} />
-        <Tab href="/gathas" label="ගාථා" icon={Flower2} />
-        {audioPage ? <HomeButton /> : <PlayButton />}
-        <Tab href="/kavi-bana" label="කවි බණ" icon={Headphones} />
-        <Tab href="/books" label="පොත්" icon={BookOpen} />
+        className="flex-row items-center border-t border-border px-1"
+        style={{ paddingTop: 6, paddingBottom: bottom + 2 }}>
+        {/* Home is the middle button on audio pages, so its tab makes room for pirith. */}
+        {audioPage ? tab('/pirith', 'පිරිත්', AudioLines) : tab('/', 'මුල් පිටුව', House)}
+        {tab('/gathas', 'ගාථා', Flower2)}
+        {audioPage ? <HomeButton onPress={() => open('/')} /> : <PlayButton />}
+        {tab('/kavi-bana', 'කවි බණ', Headphones)}
+        {tab('/books', 'පොත්', BookOpen)}
       </View>
     </View>
   );
 }
 
 /** Takes the place of the play button on audio pages, at the same size. */
-function HomeButton() {
+function HomeButton({ onPress }: { onPress: () => void }) {
   const colors = useColors();
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel="මුල් පිටුව"
-      onPress={() => router.dismissTo('/')}
-      className="items-center justify-center active:scale-95"
-      style={{ width: 66, height: 66 }}>
-      <View className="h-[52px] w-[52px] items-center justify-center rounded-full bg-primary">
-        <House size={26} color={colors['primary-foreground']} />
-      </View>
+      onPress={onPress}
+      className="items-center justify-center rounded-full bg-primary active:scale-95"
+      style={{ width: MIDDLE_SIZE, height: MIDDLE_SIZE }}>
+      <House size={26} color={colors['primary-foreground']} />
     </Pressable>
   );
 }
 
-function Tab({ href, label, icon: Icon }: { href: TabPath; label: string; icon: LucideIcon }) {
+function Tab({
+  label,
+  icon: Icon,
+  focused,
+  onPress,
+}: {
+  label: string;
+  icon: LucideIcon;
+  focused: boolean;
+  onPress: () => void;
+}) {
   const colors = useColors();
-  const pathname = usePathname();
-  const focused = tabFor(pathname) === href;
+  const color = focused ? colors.primary : colors['muted-foreground'];
 
   return (
     <Pressable
       accessibilityRole="tab"
       accessibilityState={{ selected: focused }}
-      onPress={() => {
-        // Closes any open page on the way, so pages never pile up.
-        if (pathname !== href) router.dismissTo(href);
-      }}
-      className="min-h-16 flex-1 items-center active:opacity-70">
-      {/* Always has a colour: Android drops the rounded corners when one is added later. */}
-      <View className={`rounded-2xl px-4 py-1 ${focused ? 'bg-primary' : 'bg-card'}`}>
-        <Icon
-          size={26}
-          color={focused ? colors['primary-foreground'] : colors['muted-foreground']}
-        />
-      </View>
-      {/* Capped so four labels and the play button still fit side by side at the largest text sizes. */}
+      onPress={onPress}
+      className="min-h-14 flex-1 items-center justify-center active:opacity-70">
+      <Icon size={26} color={color} strokeWidth={focused ? 2.5 : 1.8} />
+      {/* Capped so four labels and the middle button still fit side by side at the largest text sizes. */}
       <Text
         variant="label"
         numberOfLines={1}
         maxFontSizeMultiplier={1.15}
-        className={cn(
-          'font-sans-semibold text-[12px] leading-[20px]',
-          !focused && 'text-muted-foreground'
-        )}>
+        className={focused ? 'font-sans-semibold' : undefined}
+        style={{ color, fontSize: 13, lineHeight: 22 }}>
         {label}
       </Text>
     </Pressable>

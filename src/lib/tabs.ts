@@ -1,11 +1,12 @@
 export const TAB_PATHS = ['/', '/gathas', '/kavi-bana', '/books'] as const;
-export type TabPath = (typeof TAB_PATHS)[number];
+/** Pirith has a tab of its own, though its page opens over the four main ones. */
+export type TabPath = (typeof TAB_PATHS)[number] | '/pirith';
 
 const SECTIONS: Record<string, TabPath> = {
   gathas: '/gathas',
   gatha: '/gathas',
   'kavi-bana': '/kavi-bana',
-  player: '/kavi-bana',
+  pirith: '/pirith',
   books: '/books',
   book: '/books',
 };
@@ -13,6 +14,12 @@ const SECTIONS: Record<string, TabPath> = {
 /** The tab a page belongs to. Pages without a tab of their own are opened from home. */
 export function tabFor(pathname: string): TabPath {
   return SECTIONS[pathname.split('/')[1]] ?? '/';
+}
+
+/** The tab a recording belongs to, for the player page. */
+export function trackTab(id: string): TabPath {
+  if (id.startsWith('kavi-')) return '/kavi-bana';
+  return id.startsWith('pirith-') ? '/pirith' : '/gathas';
 }
 
 const AUDIO_SECTIONS = ['gathas', 'gatha', 'kavi-bana', 'pirith', 'player'];
