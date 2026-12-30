@@ -48,7 +48,7 @@ export const TRACKS: Track[] = [
   },
   {
     id: 'kavi-budu-hamuduruwane',
-    title: 'බුදු හාමුදුරුවනේ',
+    title: 'බුදු සමිදේ',
     theme: 'පූජ්‍ය පන්නිපිටියේ සුසීල හිමි',
     url: `${RECORDINGS}/kavi-bana/kavi-budu-hamuduruwane.m4a`,
     seconds: 1938,
